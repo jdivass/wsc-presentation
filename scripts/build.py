@@ -30,7 +30,7 @@ def results_table(rows):
 
 def scenario_chart(rows):
     labels = {'r2': 'Reference scenario', 'a2': 'Hub closure', 'a3': 'Scarce fleet, +40% demand', 'h3': 'Long closure + overlapping events'}
-    chart = ['<div class="chart" role="img" aria-label="Default and v3 loss by scenario; lower is better.">']
+    chart = ['<div class="chart" role="group" aria-label="Default and v3 loss by scenario; lower is better.">']
     for key, label in labels.items():
         row = next(r for r in rows if r['scenario'] == key and r['seed'] == 2026)
         chart.append(f'<div class="row"><div class="name">{label}</div><div class="track"><div class="zero"></div>')

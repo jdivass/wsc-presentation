@@ -4,7 +4,7 @@ html,body{height:100%;background:var(--deep);color:var(--foam);font-family:Inter
 #stage{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(1200px 700px at 70% 15%,#0f3a60 0%,var(--ocean) 55%,var(--deep) 100%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px;pointer-events:none;animation:gridmove 40s linear infinite}
 @keyframes gridmove{to{background-position:80px 80px}}
-.waves{position:absolute;left:0;right:0;bottom:0;height:130px;opacity:.6;pointer-events:none}
+.waves{width:100%;position:absolute;left:0;right:0;bottom:0;height:130px;opacity:.6;pointer-events:none}
 .waves path{animation:drift 14s linear infinite}.waves path:nth-child(2){animation-duration:22s}
 @keyframes drift{to{transform:translateX(-800px)}}
 #bubbles{position:absolute;inset:0;pointer-events:none}
@@ -105,7 +105,7 @@ table.t td{padding:16px 18px;text-align:right;border-bottom:1px solid #ffffff12}
 .reveal .slides svg { max-width:100%; }
 .reveal .slides section .source { position:absolute; left:100px; bottom:40px; margin:0; color:var(--mist); font-size:15px; }
 .reveal .slides .kicker { font-size:17px; }
-.reveal .slides .cover { padding-bottom:30px; }
+.reveal .slides .cover { height:calc(100% - 40px); padding-bottom:30px; }
 .reveal .slides .cover h1 { font-size:92px; }
 .reveal .slides .cover .subtitle { font-size:62px; line-height:1.12; }
 .reveal .slides .team { margin-top:26px; color:var(--mist); font-size:22px; line-height:1.5; }
@@ -175,3 +175,5 @@ table.t td{padding:16px 18px;text-align:right;border-bottom:1px solid #ffffff12}
 }
 #dependency-message { position:fixed; z-index:100; inset:20px 20px auto; padding:24px; background:var(--navy); border:1px solid var(--amber); font-size:20px; }
 .dependency-error #stage { display:none; }
+
+.reveal:not(.overview) .slide:not(.present) .vessel svg { animation-play-state:paused; }

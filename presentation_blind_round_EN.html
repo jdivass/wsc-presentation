@@ -47,7 +47,7 @@
       <div class="stat r d3"><div class="n" data-count="9">9</div><div class="l">liner services sailing in loops</div></div>
       <div class="stat r d4"><div class="n" data-count="41">41</div><div class="l">container vessels</div></div>
     </div>
-    <svg class="r d2" viewBox="0 0 900 470" style="width:100%"><g id="routes" fill="none" stroke-width="3" stroke-linecap="round"></g><g id="ports"></g><g id="movers"></g></svg>
+    <svg role="img" aria-label="Schematic connections between the 20 base-network ports" class="r d2" viewBox="0 0 900 470" style="width:100%"><g id="routes" fill="none" stroke-width="3" stroke-linecap="round"></g><g id="ports"></g><g id="movers"></g></svg>
   </div><div class="stats">
 <article class="stat r d1"><h3>Four decisions</h3><p class="l">Assign berths · create alternative routes · book cargo · replan bookings.</p></article>
 </div>
@@ -352,7 +352,7 @@
 <section class="slide" id="scenario-results" aria-label="Lower loss across very different conditions" data-speaker="Marcelo">
   <div class="kicker">Marcelo · WSC 2026</div>
   <h2 id="scenario-results-title">Lower loss across very different conditions</h2>
-  <div class="legend"><span><i style="background:var(--coral)"></i>Default with disruptions</span><span><i style="background:var(--teal)"></i>Final strategy v3</span><span>Lower is better</span></div><div class="chart" role="img" aria-label="Default and v3 loss by scenario; lower is better.">
+  <div class="legend"><span><i style="background:var(--coral)"></i>Default with disruptions</span><span><i style="background:var(--teal)"></i>Final strategy v3</span><span>Lower is better</span></div><div class="chart" role="group" aria-label="Default and v3 loss by scenario; lower is better.">
 <div class="row"><div class="name">Reference scenario</div><div class="track"><div class="zero"></div>
 <div class="b def" style="width:11.062%"><em>+34.57</em></div>
 <div class="b v3" style="width:9.155%"><em>−28.61</em></div>
@@ -470,7 +470,7 @@
 <section class="slide appendix" id="parameters-routing" aria-label="Delivered parameters: prediction and routing" data-speaker="Technical backup">
   <div class="kicker">Technical backup · WSC 2026</div>
   <h2 id="parameters-routing-title">Delivered parameters: prediction and routing</h2>
-  <table class="t compact"><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>wait_fraction</td><td>0.78</td><td>Average waiting model</td></tr><tr><td>berth_call_days</td><td>0.334 days</td><td>Nominal port call</td></tr><tr><td>replan thresholds</td><td>1 / 2 days</td><td>Live / average minimum gain</td></tr><tr><td>origin_buffer_days</td><td>0.02 days</td><td>Origin connection margin</td></tr><tr><td>transfer buffer</td><td>0.25 + 0.01 × days ahead</td><td>Connection uncertainty</td></tr><tr><td>detour gain / lead / legs</td><td>1 day / 3 days / 8 legs</td><td>Detour acceptance and search</td></tr><tr><td>live error cutoff</td><td>1.5 days after 60 arrivals</td><td>Disable unreliable predictions</td></tr><tr><td>tree age / horizon</td><td>0.5 / 200 days</td><td>Cache lifetime / vessel projection</td></tr></tbody></table><p class="caption">Queues: moving average α=0.05, bounded −0.5 to 3 days. Port-call duration: α=0.2. Berth waiting weight: 3,612.</p>
+  <table class="t compact"><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>wait_fraction</td><td>0.78</td><td>Average waiting model</td></tr><tr><td>berth_call_days</td><td>0.334 days</td><td>Nominal port call</td></tr><tr><td>replan thresholds</td><td>1 / 2 days</td><td>Live / average minimum gain</td></tr><tr><td>origin_buffer_days</td><td>0.02 days</td><td>Origin connection margin</td></tr><tr><td>transfer buffer</td><td>0.25 + 0.01 × days ahead</td><td>Connection uncertainty</td></tr><tr><td>detour gain / lead / legs</td><td>1 day / 3 days / 8 legs</td><td>Detour acceptance and search</td></tr><tr><td>live error cutoff</td><td>1.5 days after 60 arrivals</td><td>Disable unreliable predictions</td></tr><tr><td>tree age / horizon</td><td>0.5 / 200 days</td><td>Cache lifetime / vessel projection</td></tr></tbody></table><p class="caption">All component switches are enabled. Queues: moving average α=0.05, bounded −0.5 to 3 days. Port-call duration: α=0.2. Berth waiting weight: 3,612.</p>
   <p class="source">Technical report · pp. 7, 8, 10</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
 
