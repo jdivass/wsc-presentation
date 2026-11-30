@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'presentation_blind_round_EN.html'
+OUTPUTS = (ROOT / 'index.html', ROOT / 'presentation_blind_round_EN.html')
 
 
 def read_json(name):
@@ -97,10 +97,13 @@ def main():
     parser.add_argument('--check', action='store_true', help='Validate sources and ensure generated HTML is current')
     args = parser.parse_args()
     output, deck = build()
-    if args.check:
-        assert OUTPUT.read_text() == output, 'Generated HTML is stale; run python3 scripts/build.py'
-    else:
-        OUTPUT.write_text(output)
+    for destination in OUTPUTS:
+        if args.check:
+            assert destination.is_file() and destination.read_text() == output, (
+                f'{destination.name} is missing or stale; run python3 scripts/build.py'
+            )
+        else:
+            destination.write_text(output)
     main_count = sum(not s['appendix'] for s in deck['slides'])
     print(f'Validated {main_count} main slides + {len(deck["slides"]) - main_count} backup slides; complete script in order; 15 result rows.')
 

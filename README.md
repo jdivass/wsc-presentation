@@ -15,7 +15,7 @@ python3 scripts/build.py
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000/presentation_blind_round_EN.html>.
+Open <http://localhost:8000/>. The build generates `index.html` so the server root opens the presentation. The existing `presentation_blind_round_EN.html` URL also works.
 
 - **Left / Right / Space**: navigate.
 - **S**: speaker view with the script, slide previews and timer; allow its popup.
@@ -46,7 +46,8 @@ assets/
   images/uvg-logo.jpg    Local university logo
 scripts/
   build.py              Deterministic assembly and source validation
-presentation_blind_round_EN.html  Generated deck, committed for direct serving
+index.html                       Generated deck served at the site root
+presentation_blind_round_EN.html  Identical generated deck at the original URL
 ```
 
 Edit the source fragments, manifest or data, then run `python3 scripts/build.py`. Do not edit the generated deck directly. Notes are attached by paragraph ID; technical report page references appear on each slide and in its notes. Chart values and complete result tables are generated from `content/results.json`.
