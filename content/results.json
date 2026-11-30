@@ -1,0 +1,125 @@
+{
+  "source": "Technical report, page 13, Table 9",
+  "rows": [
+    {
+      "scenario": "r2",
+      "seed": 2026,
+      "default": 34.57,
+      "original": -15.94,
+      "v2": -21.35,
+      "v3": -28.61
+    },
+    {
+      "scenario": "r2",
+      "seed": 2027,
+      "default": null,
+      "original": -16.43,
+      "v2": -27.6,
+      "v3": -32.9
+    },
+    {
+      "scenario": "r2",
+      "seed": 2028,
+      "default": null,
+      "original": -16.86,
+      "v2": -23.04,
+      "v3": -34.41
+    },
+    {
+      "scenario": "a1",
+      "seed": 2026,
+      "default": 46.74,
+      "original": -30.3,
+      "v2": -42.52,
+      "v3": -48.56
+    },
+    {
+      "scenario": "a2",
+      "seed": 2026,
+      "default": 83.55,
+      "original": 11.27,
+      "v2": -12.24,
+      "v3": -35.26
+    },
+    {
+      "scenario": "a3",
+      "seed": 2026,
+      "default": 17.42,
+      "original": -59.64,
+      "v2": -93.9,
+      "v3": -108.86
+    },
+    {
+      "scenario": "a5",
+      "seed": 2026,
+      "default": 40.15,
+      "original": -37.6,
+      "v2": -44.71,
+      "v3": -58.59
+    },
+    {
+      "scenario": "a6",
+      "seed": 2026,
+      "default": 29.72,
+      "original": -0.86,
+      "v2": -10.63,
+      "v3": -26.62
+    },
+    {
+      "scenario": "a7",
+      "seed": 2026,
+      "default": 15.61,
+      "original": -44.42,
+      "v2": -58.02,
+      "v3": -62.73
+    },
+    {
+      "scenario": "a8",
+      "seed": 2026,
+      "default": -0.11,
+      "original": -20.64,
+      "v2": -21.35,
+      "v3": -29.22
+    },
+    {
+      "scenario": "h2",
+      "seed": 2026,
+      "default": null,
+      "original": null,
+      "v2": -12.19,
+      "v3": -26.58
+    },
+    {
+      "scenario": "h3",
+      "seed": 2026,
+      "default": 123.13,
+      "original": 48.05,
+      "v2": 40.54,
+      "v3": -4.27
+    },
+    {
+      "scenario": "a1",
+      "seed": 2027,
+      "default": null,
+      "original": null,
+      "v2": -28.27,
+      "v3": -34.67
+    },
+    {
+      "scenario": "a2",
+      "seed": 2027,
+      "default": null,
+      "original": null,
+      "v2": 0.74,
+      "v3": -35.16
+    },
+    {
+      "scenario": "a6",
+      "seed": 2027,
+      "default": null,
+      "original": null,
+      "v2": -5.48,
+      "v3": -24.95
+    }
+  ]
+}

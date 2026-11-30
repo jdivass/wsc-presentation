@@ -1,0 +1,11 @@
+<svg class="r d2" viewBox="0 0 1380 430" style="width:100%">
+    <line x1="80" y1="250" x2="1300" y2="250" stroke="#2a5a85" stroke-width="4"/>
+    <text x="80" y="300" fill="#9fb9cf" font-size="22">today</text><text x="1300" y="300" fill="#9fb9cf" font-size="22" text-anchor="end">time →</text>
+    <g><rect x="-18" y="-18" width="36" height="36" rx="4" fill="#ffc24b"/><animateTransform attributeName="transform" type="translate" values="120 120;120 120;470 200;470 200" keyTimes="0;.35;.6;1" dur="6s" repeatCount="indefinite"/></g>
+    <text x="120" y="80" fill="#ffc24b" font-size="22" text-anchor="middle">container ready</text>
+    <g><use href="#ship" x="-70" y="-35" width="140" height="70"/><animateTransform attributeName="transform" type="translate" values="1150 215;470 215;470 215;-200 215" keyTimes="0;.5;.7;1" dur="6s" repeatCount="indefinite"/></g>
+    <g opacity=".45"><use href="#shipempty" x="-70" y="-35" width="140" height="70"/><animateTransform attributeName="transform" type="translate" values="1500 215;900 215;900 215;700 215" keyTimes="0;.5;.7;1" dur="6s" repeatCount="indefinite"/></g>
+    <text x="470" y="360" fill="#2ee6c5" font-size="26" text-anchor="middle" font-family="Space Grotesk">actual first departure: booked</text>
+    <text x="1000" y="360" fill="#9fb9cf" font-size="22" text-anchor="middle">"average" schedule: would wait longer</text>
+  </svg>
+  <p class="lead r d3">The strategy projects every vessel's next port calls (up to 200 days ahead) and switches back to averages if prediction error exceeds 1.5 days after 60 arrivals.</p><p class="caption">Fallback: wait 0.78 × the vessel interval. Buffers: 0.02 days at origin; 0.25 + 0.01 × days ahead at transfers.</p>

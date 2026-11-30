@@ -1,0 +1,12 @@
+<svg class="r d2" viewBox="0 0 1380 470" style="width:100%">
+    <path d="M150 340 L1230 340" stroke="#ff6b5e" stroke-width="6" stroke-dasharray="14 12" fill="none" class="pulse"/>
+    <text x="690" y="395" fill="#ff6b5e" font-size="30" text-anchor="middle" font-family="Space Grotesk">congested leg × 5</text>
+    <path id="detour" d="M150 340 C 350 60, 600 100, 690 120 S 1050 70, 1230 340" stroke="#2ee6c5" stroke-width="6" fill="none" stroke-dasharray="2000" stroke-dashoffset="2000" class="draw"/>
+    <text x="690" y="85" fill="#2ee6c5" font-size="30" text-anchor="middle" font-family="Space Grotesk">detour with existing legs</text>
+    <circle cx="150" cy="340" r="16" fill="#e8f3fb"/><text x="150" y="400" fill="#9fb9cf" font-size="24" text-anchor="middle">Port A</text>
+    <circle cx="1230" cy="340" r="16" fill="#e8f3fb"/><text x="1230" y="400" fill="#9fb9cf" font-size="24" text-anchor="middle">Port B</text>
+    <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
+    <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" begin="1.7s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
+    <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" begin="3.4s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
+  </svg>
+  <p class="lead r d3">Rule: detour if the alternative (port calls + 1 day of margin) is faster. It starts 3 days early and the waiting cargo moves to the variant; onboard cargo follows its own vessel.</p>

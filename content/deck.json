@@ -1,0 +1,552 @@
+{
+  "title": "The Blind Round · WSC 2026",
+  "script_duration": "20:00",
+  "speakers": {
+    "Omar": "2:45",
+    "Andrés": "3:30",
+    "Julián": "6:00",
+    "Alejandro": "3:00",
+    "Marcelo": "4:45"
+  },
+  "slides": [
+    {
+      "id": "welcome",
+      "title": "The Blind Round",
+      "speaker": "Omar",
+      "script": [
+        2,
+        3
+      ],
+      "report_pages": [
+        3,
+        5
+      ],
+      "file": "content/slides/welcome.html",
+      "appendix": false
+    },
+    {
+      "id": "challenge",
+      "title": "Run a global shipping line inside a simulator",
+      "speaker": "Omar",
+      "script": [
+        4
+      ],
+      "report_pages": [
+        3,
+        4
+      ],
+      "file": "content/slides/challenge.html",
+      "appendix": false
+    },
+    {
+      "id": "observations",
+      "title": "Four observations shaped our ideas",
+      "speaker": "Omar",
+      "script": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "report_pages": [
+        4
+      ],
+      "file": "content/slides/observations.html",
+      "appendix": false
+    },
+    {
+      "id": "loss",
+      "title": "Beat the disruption-free baseline",
+      "speaker": "Omar",
+      "script": [
+        10,
+        11
+      ],
+      "report_pages": [
+        4
+      ],
+      "file": "content/slides/loss.html",
+      "appendix": false
+    },
+    {
+      "id": "starting-point",
+      "title": "Our Round 2 strategy could not play blind",
+      "speaker": "Andrés",
+      "script": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "report_pages": [
+        5
+      ],
+      "file": "content/slides/starting-point.html",
+      "appendix": false
+    },
+    {
+      "id": "principles",
+      "title": "General, anticipatory and able to fail safely",
+      "speaker": "Andrés",
+      "script": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "report_pages": [
+        5,
+        6
+      ],
+      "file": "content/slides/principles.html",
+      "appendix": false
+    },
+    {
+      "id": "architecture",
+      "title": "Shared knowledge, independent components",
+      "speaker": "Andrés",
+      "script": [
+        21
+      ],
+      "report_pages": [
+        6
+      ],
+      "file": "content/slides/architecture.html",
+      "appendix": false
+    },
+    {
+      "id": "versions",
+      "title": "Each version addresses an observed weakness",
+      "speaker": "Andrés",
+      "script": [
+        22,
+        23
+      ],
+      "report_pages": [
+        6,
+        9,
+        12
+      ],
+      "file": "content/slides/versions.html",
+      "appendix": false
+    },
+    {
+      "id": "understanding",
+      "title": "Read the network before making decisions",
+      "speaker": "Julián",
+      "script": [
+        25,
+        26,
+        27
+      ],
+      "report_pages": [
+        7
+      ],
+      "file": "content/slides/understanding.html",
+      "appendix": false
+    },
+    {
+      "id": "detours",
+      "title": "If a leg becomes slower, evaluate a detour",
+      "speaker": "Julián",
+      "script": [
+        28
+      ],
+      "report_pages": [
+        7
+      ],
+      "file": "content/slides/detours.html",
+      "appendix": false
+    },
+    {
+      "id": "prediction",
+      "title": "Book the vessel the cargo can actually catch",
+      "speaker": "Julián",
+      "script": [
+        29,
+        30,
+        31
+      ],
+      "report_pages": [
+        7,
+        8
+      ],
+      "file": "content/slides/prediction.html",
+      "appendix": false
+    },
+    {
+      "id": "routing",
+      "title": "Choose the earliest arrival, then book the path",
+      "speaker": "Julián",
+      "script": [
+        32
+      ],
+      "report_pages": [
+        8
+      ],
+      "file": "content/slides/routing.html",
+      "appendix": false
+    },
+    {
+      "id": "replanning",
+      "title": "Revise a booking when the gain is meaningful",
+      "speaker": "Julián",
+      "script": [
+        33
+      ],
+      "report_pages": [
+        8
+      ],
+      "file": "content/slides/replanning.html",
+      "appendix": false
+    },
+    {
+      "id": "berths",
+      "title": "Give the free berth to the highest-priority vessel",
+      "speaker": "Julián",
+      "script": [
+        34
+      ],
+      "report_pages": [
+        8
+      ],
+      "file": "content/slides/berths.html",
+      "appendix": false
+    },
+    {
+      "id": "spacing",
+      "title": "Bunched vessels mean waiting cargo",
+      "speaker": "Julián",
+      "script": [
+        35
+      ],
+      "report_pages": [
+        8,
+        9
+      ],
+      "file": "content/slides/spacing.html",
+      "appendix": false
+    },
+    {
+      "id": "recovery",
+      "title": "After a long closure, the fleet leaves as a pack",
+      "speaker": "Julián",
+      "script": [
+        36,
+        37,
+        38
+      ],
+      "report_pages": [
+        9
+      ],
+      "file": "content/slides/recovery.html",
+      "appendix": false
+    },
+    {
+      "id": "bench",
+      "title": "Ten scenarios, each with its own baseline",
+      "speaker": "Alejandro",
+      "script": [
+        40,
+        41
+      ],
+      "report_pages": [
+        10,
+        11
+      ],
+      "file": "content/slides/bench.html",
+      "appendix": false
+    },
+    {
+      "id": "method",
+      "title": "Reward consistency and investigate the weakest case",
+      "speaker": "Alejandro",
+      "script": [
+        42,
+        43
+      ],
+      "report_pages": [
+        11,
+        14
+      ],
+      "file": "content/slides/method.html",
+      "appendix": false
+    },
+    {
+      "id": "experiments",
+      "title": "Ideas that looked promising were rejected",
+      "speaker": "Alejandro",
+      "script": [
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "report_pages": [
+        12
+      ],
+      "file": "content/slides/experiments.html",
+      "appendix": false
+    },
+    {
+      "id": "accepted",
+      "title": "Two changes together solve the stress case",
+      "speaker": "Alejandro",
+      "script": [
+        49,
+        50,
+        51
+      ],
+      "report_pages": [
+        9,
+        12
+      ],
+      "file": "content/slides/accepted.html",
+      "appendix": false
+    },
+    {
+      "id": "reference-results",
+      "title": "The general strategy also wins on the reference case",
+      "speaker": "Marcelo",
+      "script": [
+        53,
+        54,
+        55
+      ],
+      "report_pages": [
+        5,
+        13
+      ],
+      "file": "content/slides/reference-results.html",
+      "appendix": false
+    },
+    {
+      "id": "scenario-results",
+      "title": "Lower loss across very different conditions",
+      "speaker": "Marcelo",
+      "script": [
+        56
+      ],
+      "report_pages": [
+        13
+      ],
+      "file": "content/slides/scenario-results.html",
+      "appendix": false
+    },
+    {
+      "id": "summary",
+      "title": "Improvement survives all three comparisons",
+      "speaker": "Marcelo",
+      "script": [
+        57,
+        58,
+        59
+      ],
+      "report_pages": [
+        13
+      ],
+      "file": "content/slides/summary.html",
+      "appendix": false
+    },
+    {
+      "id": "lessons",
+      "title": "What the simulator taught us",
+      "speaker": "Marcelo",
+      "script": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "report_pages": [
+        5,
+        9,
+        14
+      ],
+      "file": "content/slides/lessons.html",
+      "appendix": false
+    },
+    {
+      "id": "limitations",
+      "title": "What remains to be tested",
+      "speaker": "Marcelo",
+      "script": [
+        64,
+        65
+      ],
+      "report_pages": [
+        14
+      ],
+      "file": "content/slides/limitations.html",
+      "appendix": false
+    },
+    {
+      "id": "closing",
+      "title": "Simulate to sail better",
+      "speaker": "Marcelo",
+      "script": [
+        66,
+        67
+      ],
+      "report_pages": [
+        14
+      ],
+      "file": "content/slides/closing.html",
+      "appendix": false
+    },
+    {
+      "id": "backup-index",
+      "title": "Technical backup",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        2
+      ],
+      "file": "content/appendix/backup-index.html",
+      "appendix": true
+    },
+    {
+      "id": "simulator-rules",
+      "title": "Simulator callbacks and timing rules",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        3,
+        4
+      ],
+      "file": "content/appendix/simulator-rules.html",
+      "appendix": true
+    },
+    {
+      "id": "base-network",
+      "title": "Base network: 20 ports, 9 services, 41 vessels",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        3
+      ],
+      "file": "content/appendix/base-network.html",
+      "appendix": true
+    },
+    {
+      "id": "round-two-events",
+      "title": "The known Round 2 scenario",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        5
+      ],
+      "file": "content/appendix/round-two-events.html",
+      "appendix": true
+    },
+    {
+      "id": "parameters-routing",
+      "title": "Delivered parameters: prediction and routing",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        7,
+        8,
+        10
+      ],
+      "file": "content/appendix/parameters-routing.html",
+      "appendix": true
+    },
+    {
+      "id": "parameters-spacing",
+      "title": "Delivered parameters: vessel spacing",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        8,
+        9,
+        10
+      ],
+      "file": "content/appendix/parameters-spacing.html",
+      "appendix": true
+    },
+    {
+      "id": "scenarios-a",
+      "title": "Test bench: reference and team cases",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        11
+      ],
+      "file": "content/appendix/scenarios-a.html",
+      "appendix": true
+    },
+    {
+      "id": "scenarios-b",
+      "title": "Test bench: changed networks and stress cases",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        11
+      ],
+      "file": "content/appendix/scenarios-b.html",
+      "appendix": true
+    },
+    {
+      "id": "all-experiments",
+      "title": "Additional experiments and rejected combinations",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        12,
+        13
+      ],
+      "file": "content/appendix/all-experiments.html",
+      "appendix": true
+    },
+    {
+      "id": "results-a",
+      "title": "Complete results · reference and team cases",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        13
+      ],
+      "file": "content/appendix/results-a.html",
+      "appendix": true
+    },
+    {
+      "id": "results-b",
+      "title": "Complete results · stress and additional seeds",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        13
+      ],
+      "file": "content/appendix/results-b.html",
+      "appendix": true
+    },
+    {
+      "id": "development",
+      "title": "Development from October 8 to delivery",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        12
+      ],
+      "file": "content/appendix/development.html",
+      "appendix": true
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery, reproducibility and working method",
+      "speaker": "Technical backup",
+      "script": [],
+      "report_pages": [
+        6,
+        11,
+        13,
+        14
+      ],
+      "file": "content/appendix/delivery.html",
+      "appendix": true
+    }
+  ]
+}
