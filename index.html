@@ -32,10 +32,10 @@
   
   <div class="cover"><img class="logo pop" src="assets/images/uvg-logo.jpg" alt="Universidad del Valle de Guatemala"><h1>The <span class="hl">Blind</span> Round</h1><h1 class="subtitle">A container network that<br><span class="hl">recovers on its own</span></h1><p class="lead">A general strategy for routing cargo, assigning berths and spacing vessels.</p><p class="team">Omar · Andrés · Julián · Alejandro · Marcelo<br>Universidad del Valle de Guatemala</p></div><div class="convoy" aria-hidden="true"><svg><use href="#ship"/></svg><svg><use href="#ship"/></svg><svg><use href="#ship"/></svg></div>
   <p class="source">Technical report · pp. 3, 5</p>
-  <aside class="notes"><p><strong>Omar · total speaking time 2:45</strong></p>
-<p data-script-paragraph="2">Good afternoon everyone,  we appreciate your time. We are a team from Universidad del Valle de Guatemala. My name is Omar, and with me are Andrés, Alejandro, Marcelo and Julián</p>
+  <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:45</strong></p>
+<p data-script-paragraph="2">Good morning, and thank you for your attention. We are a team from Universidad del Valle de Guatemala. My name is Omar, and with me are Andrés, Julián, Alejandro and Marcelo.</p>
 <p data-script-paragraph="3">Today we present how we developed our response strategy: the problems we identified, the ideas behind our solutions, how we tested them and what we obtained. Andrés will describe our development path, Julián the strategy, Alejandro our experiments and Marcelo the results.</p>
-<p class="note-source">Technical report: pp. 3, 5. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 3, 5. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="challenge" aria-label="Run a global shipping line inside a simulator" data-speaker="Omar">
@@ -52,9 +52,9 @@
 <article class="stat r d1"><h3>Four decisions</h3><p class="l">Assign berths · create alternative routes · book cargo · replan bookings.</p></article>
 </div>
   <p class="source">Technical report · pp. 3, 4</p>
-  <aside class="notes"><p><strong>Omar · total speaking time 2:45</strong></p>
+  <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:45</strong></p>
 <p data-script-paragraph="4">As you know, the challenge asks how a global container shipping network should respond to port closures and slower sailing legs. Our strategy acts on four decisions: which waiting vessel takes a free berth, when to create alternative routes, how to book each shipment, and when to change those bookings.</p>
-<p class="note-source">Technical report: pp. 3, 4. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 3, 4. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="observations" aria-label="Four observations shaped our ideas" data-speaker="Omar">
@@ -67,13 +67,13 @@
 <article class="stat r d4"><h3>Keep cargo moving</h3><p class="l">A failed booking can stall cargo until a disruption ends.</p></article>
 </div>
   <p class="source">Technical report · pp. 4</p>
-  <aside class="notes"><p><strong>Omar · total speaking time 2:45</strong></p>
+  <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:45</strong></p>
 <p data-script-paragraph="5">Before proposing solutions, we studied how the simulated network behaves. Four observations shaped our ideas.</p>
 <p data-script-paragraph="6">First, disruptions are described in plans that our strategy can read in advance. This means we do not have to wait for a problem to appear. We can prepare for it.</p>
 <p data-script-paragraph="7">Second, vessels on each route are released every seven days, regardless of the length of the loop. As a result, the gaps between vessels become uneven. In one reference scenario, they ranged from 0.4 to 7 days. Some cargo may then wait a long time for the next vessel.</p>
 <p data-script-paragraph="8">Third, vessel capacity is rarely a constraint, because utilization is about 3.5 percent. We therefore looked for improvements mainly in routing and timing.</p>
 <p data-script-paragraph="9">Fourth, if a booking cannot be made, the cargo may remain stopped for a long time. A reliable strategy must always give cargo a workable plan.</p>
-<p class="note-source">Technical report: pp. 4. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 4. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="loss" aria-label="Beat the disruption-free baseline" data-speaker="Omar">
@@ -85,10 +85,10 @@
 <article class="stat r d3"><h3>Lower is better</h3><p class="l">Negative loss means faster cargo than the disruption-free baseline.</p></article>
 </div>
   <p class="source">Technical report · pp. 4</p>
-  <aside class="notes"><p><strong>Omar · total speaking time 2:45</strong></p>
+  <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:45</strong></p>
 <p data-script-paragraph="10">We evaluate performance with the loss measure, which is based on transit time weighted by cargo volume. It compares our strategy with a baseline: the default strategy under the same conditions, but without disruptions. A lower loss is better. A negative loss means that cargo arrives faster than in that disruption-free baseline.</p>
 <p data-script-paragraph="11">Andrés will now explain how our solution evolved.</p>
-<p class="note-source">Technical report: pp. 4. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 4. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="starting-point" aria-label="Our Round 2 strategy could not play blind" data-speaker="Andrés">
@@ -106,12 +106,12 @@
     </div>
   </div>
   <p class="source">Technical report · pp. 5</p>
-  <aside class="notes"><p><strong>Andrés · total speaking time 3:30</strong></p>
+  <aside class="notes"><p><strong>Andrés · starts at 2:45 · total speaking time 3:30</strong></p>
 <p data-script-paragraph="13">Thank you, Omar.</p>
 <p data-script-paragraph="14">Our starting point was a solution designed for one known disruption scenario. It diverted a particular service around its congested leg, gave berth priority according to the age of the cargo, and used parameters adjusted for specific routes. It performed well on that scenario.</p>
 <p data-script-paragraph="15">However, it had a basic weakness. To avoid harmful decisions elsewhere, it was active only when the disruptions matched that scenario exactly. In any other situation, it switched off and behaved like the default strategy. In our seven varied test cases, it produced exactly the default results, with an average loss of plus 33.30.</p>
 <p data-script-paragraph="16">This was the most important lesson of our development. Knowing one scenario very well is not the same as knowing how to respond to disruptions. The ports, routes, fleet, demand and events could all be different. We decided to design a new, general strategy.</p>
-<p class="note-source">Technical report: pp. 5. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 5. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="principles" aria-label="General, anticipatory and able to fail safely" data-speaker="Andrés">
@@ -123,12 +123,12 @@
 <article class="stat r d3"><h3>Safe failure</h3><p class="l">Disable the failing component and return the affected decision to the default.</p></article>
 </div>
   <p class="source">Technical report · pp. 5, 6</p>
-  <aside class="notes"><p><strong>Andrés · total speaking time 3:30</strong></p>
+  <aside class="notes"><p><strong>Andrés · starts at 2:45 · total speaking time 3:30</strong></p>
 <p data-script-paragraph="17">We established three principles.</p>
 <p data-script-paragraph="18">The first principle is generality. The strategy contains no port names, route identifiers or dates. Everything it knows is deduced from the information describing the current network. If a route is renamed or a service disappears, the same reasoning still applies.</p>
 <p data-script-paragraph="19">The second principle is anticipation. The strategy reads all disruption plans in advance, and interprets them with the same rules that the simulated network follows. Its decisions can therefore consider what will happen during a voyage, and not only what is happening today.</p>
 <p data-script-paragraph="20">The third principle is safe failure. If one component has an error, only that component is switched off. The default strategy takes over the affected decision, and the simulation continues.</p>
-<p class="note-source">Technical report: pp. 5, 6. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 5, 6. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="architecture" aria-label="Shared knowledge, independent components" data-speaker="Andrés">
@@ -140,9 +140,9 @@
 <article class="stat r d3"><h3>Dependent predictions</h3><p class="l">A tracking or route failure also disables the live model and clears routing trees.</p></article>
 </div>
   <p class="source">Technical report · pp. 6</p>
-  <aside class="notes"><p><strong>Andrés · total speaking time 3:30</strong></p>
+  <aside class="notes"><p><strong>Andrés · starts at 2:45 · total speaking time 3:30</strong></p>
 <p data-script-paragraph="21">These principles also shaped the structure of the solution. All parameters are kept in one configuration, so each idea can be adjusted or switched off during experiments. A shared record holds what the strategy knows about routes, disruptions and vessel movements. Around it, separate components handle initialization, route changes, vessel tracking, cargo routing, replanning and vessel spacing. Each has its own failure switch. If vessel tracking or route changes fail, detailed prediction is also disabled, because it depends on them.</p>
-<p class="note-source">Technical report: pp. 6. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 6. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="versions" aria-label="Each version addresses an observed weakness" data-speaker="Andrés">
@@ -154,26 +154,26 @@
 <article class="stat r d3"><h3>Version 3</h3><p class="l">Relax spacing limits for nearly empty vessels and resume sooner after disruption.</p></article>
 </div>
   <p class="source">Technical report · pp. 6, 9, 12</p>
-  <aside class="notes"><p><strong>Andrés · total speaking time 3:30</strong></p>
+  <aside class="notes"><p><strong>Andrés · starts at 2:45 · total speaking time 3:30</strong></p>
 <p data-script-paragraph="22">The solution then grew in three versions. The first established general routing based on arrival time, with vessel tracking, detours, replanning and berth priority. The second added spacing between vessels. The third refined that spacing after we analyzed our most difficult case. Each version started from a specific weakness observed in the previous one or in our tests.</p>
 <p data-script-paragraph="23">Julián will now explain how the complete strategy works.</p>
-<p class="note-source">Technical report: pp. 6, 9, 12. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 6, 9, 12. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="understanding" aria-label="Read the network before making decisions" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 01 · Understand the network</div>
   <h2 id="understanding-title">Read the network before making decisions</h2>
   <div class="steps"><span>01 Understand</span><span>02 Predict</span><span>03 Route cargo</span><span>04 Manage vessels</span></div><div class="two"><div class="box r d1"><h3>Disruption windows</h3><ul class="clean"><li>Read slowed legs and berth closures in plan order.</li><li>A port closes only when <b>all</b> berths are closed.</li><li>Use integer days, matching the simulator.</li></ul></div><div class="box r d2"><h3>Route information</h3><ul class="clean"><li>Legs, ports, vessel speed and fleet size.</li><li>Loop duration includes port calls.</li><li>Expected interval = loop duration ÷ number of vessels.</li></ul></div></div>
   <p class="source">Technical report · pp. 7</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="25">Thank you, Andrés.</p>
 <p data-script-paragraph="26">The central idea of our strategy is this: understand what is going to happen in the network, estimate when cargo can arrive through each available option, and revise that decision when better information appears. I will explain it in four stages: understanding the network, predicting vessel movements, routing cargo, and managing vessels.</p>
 <p data-script-paragraph="27">The first stage is understanding the network. The strategy reads every disruption plan and builds time windows for slowed legs and closed ports. A port is considered closed only when all of its berths are closed. For every route, we also store its legs, speed, fleet, loop duration and the expected interval between vessels.</p>
-<p class="note-source">Technical report: pp. 7. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 7. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="detours" aria-label="If a leg becomes slower, evaluate a detour" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 01 · Understand the network</div>
   <h2 id="detours-title">If a leg becomes slower, evaluate a detour</h2>
   <svg class="r d2" viewBox="0 0 1380 470" style="width:100%">
     <path d="M150 340 L1230 340" stroke="#ff6b5e" stroke-width="6" stroke-dasharray="14 12" fill="none" class="pulse"/>
@@ -186,15 +186,15 @@
     <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" begin="1.7s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
     <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" begin="3.4s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
   </svg>
-  <p class="lead r d3">Rule: detour if the alternative (port calls + 1 day of margin) is faster. It starts 3 days early and the waiting cargo moves to the variant; onboard cargo follows its own vessel.</p>
+  <p class="lead r d3">Dijkstra searches existing legs, avoiding slow sections and closed ports. Accept a faster path including port calls + 1 day of margin; start 3 days early. Waiting bookings move to the variant; onboard cargo follows its own vessel.</p>
   <p class="source">Technical report · pp. 7</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="28">With that information, we plan detours. For each slowed leg, we use Dijkstra&#x27;s algorithm to search for an alternative path, over existing legs, that avoids slow sections and closed ports. We accept it only if it remains faster after counting the extra port calls and a one-day margin. The detour starts three days early, so that vessels departing just before the event are already diverted. Bookings move to the new route, while cargo already on board moves only when its own vessel changes route.</p>
-<p class="note-source">Technical report: pp. 7. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 7. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="prediction" aria-label="Book the vessel the cargo can actually catch" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 02 · Predict vessel movements</div>
   <h2 id="prediction-title">Book the vessel the cargo can actually catch</h2>
   <svg class="r d2" viewBox="0 0 1380 430" style="width:100%">
     <line x1="80" y1="250" x2="1300" y2="250" stroke="#2a5a85" stroke-width="4"/>
@@ -206,17 +206,18 @@
     <text x="470" y="360" fill="#2ee6c5" font-size="26" text-anchor="middle" font-family="Space Grotesk">actual first departure: booked</text>
     <text x="1000" y="360" fill="#9fb9cf" font-size="22" text-anchor="middle">"average" schedule: would wait longer</text>
   </svg>
-  <p class="lead r d3">The strategy projects every vessel's next port calls (up to 200 days ahead) and switches back to averages if prediction error exceeds 1.5 days after 60 arrivals.</p><p class="caption">Fallback: wait 0.78 × the vessel interval. Buffers: 0.02 days at origin; 0.25 + 0.01 × days ahead at transfers.</p>
+  <p class="lead r d3">At arrivals, update expected queues; at departures, update port-call duration and the next arrival. Moving averages refine a timeline up to <b class="hl">200 days</b> ahead.</p>
+  <p class="caption">If mean error exceeds <b>1.5 days after 60 arrivals</b>, fall back to waiting <b>0.78 × the vessel interval</b>. Connection margins grow with the prediction horizon.</p>
   <p class="source">Technical report · pp. 7, 8</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="29">The second stage is prediction. We follow every vessel. At each arrival, we compare our prediction with what actually happened and update the expected waiting time at that port. At each departure, we update the typical duration of the port call and estimate the next arrival. Moving averages allow the estimates to adapt gradually.</p>
 <p data-script-paragraph="30">From this information, we generate a timeline for each vessel, up to 200 days ahead. It includes slow legs, port closures, expected queues and planned route changes. We call this the live model. It tells us which specific vessel a shipment can realistically catch, with a small safety margin at the origin and a larger one at transshipments. That margin grows for connections further in the future, because they are less certain.</p>
 <p data-script-paragraph="31">We also keep a simpler average model, in which cargo waits a fraction, 0.78, of the interval between vessels and then sails the route. It acts as a safeguard. If, after 60 arrivals, the average prediction error exceeds one and a half days, the strategy turns off the live model by itself and relies on averages.</p>
-<p class="note-source">Technical report: pp. 7, 8. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 7, 8. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="routing" aria-label="Choose the earliest arrival, then book the path" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 03 · Route cargo</div>
   <h2 id="routing-title">Choose the earliest arrival, then book the path</h2>
   <p class="lead">A time-dependent Dijkstra tree labels every reachable port with its earliest cargo arrival.</p><div class="flow r"><div>Shipment ready<br><small>origin + time</small></div><span>→</span><div>Compare departures<br><small>wait + sail + transfer</small></div><span>→</span><div>Book the path<br><small>one booking per service used</small></div></div><div class="stats">
 <article class="stat r d1"><h3>Live or average</h3><p class="l">Use vessel predictions when available; fall back to route averages.</p></article>
@@ -224,23 +225,23 @@
 <article class="stat r d3"><h3>Short-lived cache</h3><p class="l">Expire at the first pickup, end of day or 0.5 days, whichever comes first.</p></article>
 </div>
   <p class="source">Technical report · pp. 8</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="32">The third stage is routing cargo. From each origin port, we build what we call an earliest-arrival tree. It is a time-dependent version of Dijkstra&#x27;s algorithm. Instead of looking for the shortest distance, it looks for the earliest time at which cargo can reach every other port, considering the departures of every route. For each new shipment, we follow the tree to its destination and convert that path into bookings, one for each service used.</p>
-<p class="note-source">Technical report: pp. 8. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 8. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="replanning" aria-label="Revise a booking when the gain is meaningful" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 03 · Route cargo</div>
   <h2 id="replanning-title">Revise a booking when the gain is meaningful</h2>
   <div class="two"><div class="box r d1"><h3>At each arrival</h3><ul class="clean"><li>Review continuing cargo onboard.</li><li>Review cargo waiting at the port.</li><li>Compare staying onboard with a transfer.</li></ul></div><div class="box r d2"><h3>Minimum arrival improvement</h3><div class="stats"><div><div class="big">1</div><p class="lead">day with live predictions</p></div><div><div class="big">2</div><p class="lead">days with averages</p></div></div></div></div>
   <p class="source">Technical report · pp. 8</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="33">Therefore, when a vessel arrives at a port, we review the cargo on board that continues its journey, and also the cargo waiting there. We compare the current plan with a new one, which may keep the cargo on the same vessel or transfer it. We make the change only if the new option arrives at least one day earlier, or two days when the live model is not available.</p>
-<p class="note-source">Technical report: pp. 8. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 8. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="berths" aria-label="Give the free berth to the highest-priority vessel" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 04 · Manage vessels</div>
   <h2 id="berths-title">Give the free berth to the highest-priority vessel</h2>
   <div class="formula">priority = Σ (TEU × cargo age in hours)<br>+ vessel waiting hours × <span class="hl">3,612</span></div><div class="stats">
 <article class="stat r d1"><h3>Cargo burden</h3><p class="l">Account for both cargo volume and how long it has waited.</p></article>
@@ -248,24 +249,24 @@
 <article class="stat r d3"><h3>Selection</h3><p class="l">Choose the highest score; ties follow the original list order.</p></article>
 </div>
   <p class="source">Technical report · pp. 8</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="34">The fourth stage is managing vessels, beginning with berth priority. When several vessels wait for a berth, each receives a score. It combines the volume of its cargo multiplied by the cargo&#x27;s age, and the waiting time of the vessel multiplied by a calibrated weight. The highest score berths first.</p>
-<p class="note-source">Technical report: pp. 8. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 8. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="spacing" aria-label="Bunched vessels mean waiting cargo" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 04 · Manage vessels</div>
   <h2 id="spacing-title">Bunched vessels mean waiting cargo</h2>
-  <p class="lead r d2">Vessels are released every 7 days regardless of loop length, leaving gaps from 0.4 to 7 days on the same route. A vessel running too close takes a slightly longer path until the gaps even out.</p>
-  <div class="lane r d3" id="laneA" style="margin-top:62px"><div class="lbl">One route, drawn as a line</div></div><div class="chips"><span class="chip">Measured minimum: <b>1.5 days</b></span><span class="chip">Extra delay cap: <b>2.5 days</b></span><span class="chip">Cooldown: <b>½ cycle</b></span></div><p class="caption">Choose the evenly spaced arrangement with least total delay; use a temporary path of up to four existing legs.</p>
+  <p class="lead r d2">Vessels are released every 7 days regardless of loop length, leaving gaps from 0.4 to 7 days on the same route. A vessel running too close takes a longer path for one section, then returns to its original route.</p>
+  <div class="lane r d3" id="laneA" style="margin-top:62px"><div class="lbl">One route, drawn as a line</div></div><div class="chips"><span class="chip">Measured minimum: <b>1.5 days</b></span><span class="chip">Extra delay cap: <b>2.5 days</b></span><span class="chip">Cooldown: <b>½ cycle</b></span></div><p class="caption">Choose the evenly spaced arrangement with least total delay. Limit delays to loaded cargo and suspend spacing around disruptions.</p>
   <p class="source">Technical report · pp. 8, 9</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="35">Next is vessel spacing. At each departure, we compare the predicted positions of the vessels on a route with an evenly spaced cycle, and we find the arrangement that requires the least total delay. When a vessel is too close to the one ahead, we assign it a slightly longer path for one section, after which it returns to its route. Because delaying a vessel also delays its cargo, we apply strict limits during the measured period and suspend spacing around disruptions.</p>
-<p class="note-source">Technical report: pp. 8, 9. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 8, 9. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="recovery" aria-label="After a long closure, the fleet leaves as a pack" data-speaker="Julián">
-  <div class="kicker">Julián · WSC 2026</div>
+  <div class="kicker">Julián · 04 · Manage vessels</div>
   <h2 id="recovery-title">After a long closure, the fleet leaves as a pack</h2>
   <p class="lead r d2">40-day closure of Tanger Med: 7 of 8 vessels left Rotterdam within two days. One carried <b class="hl">4,284 TEU</b>; the other six only <b class="warn">6–135 TEU</b>. The eighth came 40 days later.</p>
   <div class="lane r d3" id="laneB" style="margin-top:58px"><div class="lbl">Fix: vessels at or below half their usual load can be spaced more freely</div></div>
@@ -274,11 +275,11 @@
 <article class="stat r d2"><h3>Resume after ¼ cycle</h3><p class="l">Shorten the post-disruption protection from one full route cycle.</p></article>
 </div>
   <p class="source">Technical report · pp. 9</p>
-  <aside class="notes"><p><strong>Julián · total speaking time 6:00</strong></p>
+  <aside class="notes"><p><strong>Julián · starts at 6:15 · total speaking time 6:00</strong></p>
 <p data-script-paragraph="36">Our final improvement came from studying the worst case: a 40-day closure of the port of Tanger Med. When the port reopened, seven of the eight vessels on one service left Rotterdam within less than two days. Heading to Tanger Med, one carried 4,284 containers, measured in twenty-foot equivalent units, while the other six carried between 6 and 135. The eighth vessel came 40 days later. Our limits never separated that group.</p>
 <p data-script-paragraph="37">We introduced two changes. First, a vessel leaving with at most half of its usual load can be spaced more freely, because delaying it affects little cargo. Second, spacing resumes sooner after a disruption, after one quarter of a route cycle instead of a full cycle.</p>
 <p data-script-paragraph="38">Alejandro will now explain how we tested these ideas.</p>
-<p class="note-source">Technical report: pp. 9. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 9. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="bench" aria-label="Ten scenarios, each with its own baseline" data-speaker="Alejandro">
@@ -290,10 +291,10 @@
 <article class="stat r d3"><h3>Same seed</h3><p class="l">Compare each run against its own disruption-free default.</p></article>
 </div><div class="chips"><span class="chip">Hub closure</span><span class="chip">Scarce fleet + demand growth</span><span class="chip">Removed service</span><span class="chip">Renamed, slower network</span><span class="chip">Rapid shocks</span><span class="chip">Long closure + overlapping events</span></div>
   <p class="source">Technical report · pp. 10, 11</p>
-  <aside class="notes"><p><strong>Alejandro · total speaking time 3:00</strong></p>
+  <aside class="notes"><p><strong>Alejandro · starts at 12:15 · total speaking time 3:00</strong></p>
 <p data-script-paragraph="40">Thank you, Julián.</p>
 <p data-script-paragraph="41">To avoid optimizing for only one situation, we built a test bench with ten scenarios. They include our reference scenario, a major hub closure, a smaller fleet with higher demand, a different network structure, renamed routes with slower vessels, rapid short shocks, and a stress case with a long closure and overlapping events. Each run has 140 days of warm-up and 360 measured days, and is compared with its own disruption-free baseline.</p>
-<p class="note-source">Technical report: pp. 10, 11. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 10, 11. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="method" aria-label="Reward consistency and investigate the weakest case" data-speaker="Alejandro">
@@ -301,24 +302,24 @@
   <h2 id="method-title">Reward consistency and investigate the weakest case</h2>
   <div class="formula compact-formula">robust score = mean + 0.35 × standard deviation<br>+ 0.25 × max(0, worst − mean)</div><div class="steps"><span>Measure</span><span>Diagnose</span><span>Switchable change</span><span>Sensitive cases</span><span>Full bench + seed</span></div><p class="lead">Only adopt the change after it survives comparisons across conditions.</p>
   <p class="source">Technical report · pp. 11, 14</p>
-  <aside class="notes"><p><strong>Alejandro · total speaking time 3:00</strong></p>
+  <aside class="notes"><p><strong>Alejandro · starts at 12:15 · total speaking time 3:00</strong></p>
 <p data-script-paragraph="42">To compare versions, we used a robust score. It starts with the average loss, and adds penalties for variation between scenarios and for the distance between the average and the worst case. Lower is better. This favors strategies that are consistent, and not only good on average.</p>
 <p data-script-paragraph="43">Our method was always the same. We measured performance and diagnosed the weakest case. We then proposed a change that could be switched off. We tested it first on the most sensitive scenarios, then on the rest and with another random seed. Only then did we adopt it.</p>
-<p class="note-source">Technical report: pp. 11, 14. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 11, 14. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="experiments" aria-label="Ideas that looked promising were rejected" data-speaker="Alejandro">
   <div class="kicker">Alejandro · WSC 2026</div>
   <h2 id="experiments-title">Ideas that looked promising were rejected</h2>
-  <table class="t compact"><thead><tr><th scope="col">Experiment on v2</th><th scope="col">Observed loss</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>Spacing without disruption guards</td><td>r2 −10.90 vs −21.35</td><td>Reject: ~12 points worse</td></tr><tr><td>Minimum spacing delay: 1 day</td><td>r2 −25.96; a2 −11.60</td><td>Reject: worse hub recovery</td></tr><tr><td>Cooldown: ¼ cycle</td><td>r2 −24.12; a2 +0.15</td><td>Reject: worse hub recovery</td></tr><tr><td>Transfer buffer: 0.1 days</td><td>r2 −19.19 vs −21.35</td><td>Reject</td></tr><tr><td>Fixed departure calendar</td><td>r2 +60.34; a1 +24.79; a7 +16.02</td><td>Reject</td></tr></tbody></table><p class="caption">Seed 2026. Lower loss is better. Full experiment table in the backup slides.</p>
+  <table class="t compact"><thead><tr><th scope="col">Experiment on v2</th><th scope="col">Observed loss</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>Spacing without disruption guards</td><td>r2 −10.90 vs −21.35</td><td>Reject: weak closure recovery</td></tr><tr><td>Minimum spacing delay: 1 day</td><td>r2 −25.96; a2 −11.60</td><td>Reject: worse hub recovery</td></tr><tr><td>Cooldown: ¼ cycle</td><td>r2 −24.12; a2 +0.15</td><td>Reject: worse hub recovery</td></tr><tr><td>Transfer buffer: 0.1 days</td><td>r2 −19.19 vs −21.35</td><td>Reject</td></tr><tr><td>Fixed departure calendar</td><td>r2 +60.34; a1 +24.79; a7 +16.02</td><td>Reject: assumes evenly spread vessels</td></tr></tbody></table><p class="caption">Seed 2026. Lower loss is better. The report attributes about 12 lost points to the period around the Piraeus closure.</p>
   <p class="source">Technical report · pp. 12</p>
-  <aside class="notes"><p><strong>Alejandro · total speaking time 3:00</strong></p>
+  <aside class="notes"><p><strong>Alejandro · starts at 12:15 · total speaking time 3:00</strong></p>
 <p data-script-paragraph="44">This discipline led us to reject several ideas that seemed reasonable.</p>
 <p data-script-paragraph="45">Spacing vessels throughout the year without protection performed poorly. It lost about 12 points around one port closure.</p>
 <p data-script-paragraph="46">A lower minimum delay for spacing, and a shorter waiting period between adjustments, each improved the reference scenario. However, both made the hub closure case worse.</p>
 <p data-script-paragraph="47">A smaller safety margin for transshipments also gave a weaker result on the reference scenario.</p>
 <p data-script-paragraph="48">Finally, we tested a fixed departure calendar. It produced positive losses in the cases evaluated, because it assumed that vessels were evenly distributed, and in practice they were not.</p>
-<p class="note-source">Technical report: pp. 12. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 12. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="accepted" aria-label="Two changes together solve the stress case" data-speaker="Alejandro">
@@ -328,25 +329,34 @@
 <article class="stat r d1"><h3>v2</h3><p class="l"><strong class="result bad">+40.54</strong>Stress case h3</p></article>
 <article class="stat r d2"><h3>Shorter protection alone</h3><p class="l"><strong class="result warn">+39.03</strong>Only a small improvement</p></article>
 <article class="stat r d3"><h3>Plus nearly empty spacing</h3><p class="l"><strong class="result hl">−4.27</strong>Accepted as v3</p></article>
-</div><p class="lead spaced">The combined change improves on v2 in all 15 scenario–seed combinations.</p>
+</div><p class="lead spaced">The combined change improves on v2 in all 15 scenario–seed combinations. Judge a change across conditions: an idea that helps one case can harm another.</p>
   <p class="source">Technical report · pp. 9, 12</p>
-  <aside class="notes"><p><strong>Alejandro · total speaking time 3:00</strong></p>
+  <aside class="notes"><p><strong>Alejandro · starts at 12:15 · total speaking time 3:00</strong></p>
 <p data-script-paragraph="49">The change we accepted combines two ideas. On its own, the shorter protection period after disruptions improved the stress case only slightly, from plus 40.54 to plus 39.03. When we combined it with the special treatment of nearly empty vessels, that case reached minus 4.27. The combination also improved on the previous version in all 15 combinations of scenario and random seed.</p>
 <p data-script-paragraph="50">The lesson is that a change must be judged across many conditions. An idea that helps one scenario can harm another.</p>
 <p data-script-paragraph="51">Marcelo will now present the complete results.</p>
-<p class="note-source">Technical report: pp. 9, 12. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 9, 12. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="reference-results" aria-label="The general strategy also wins on the reference case" data-speaker="Marcelo">
   <div class="kicker">Marcelo · WSC 2026</div>
   <h2 id="reference-results-title">The general strategy also wins on the reference case</h2>
-  <table class="t compact"><thead><tr><th scope="col">Strategy</th><th scope="col">Reference loss · seed 2026</th></tr></thead><tbody><tr><td>Default</td><td>+34.57</td></tr><tr><td>Earlier tailored Round 2 strategy</td><td>−4.43</td></tr><tr><td>Original general strategy</td><td>−15.94</td></tr><tr><td>v2 · vessel spacing</td><td>−21.35</td></tr><tr><td>v3 · final</td><td><strong class="hl">−28.61</strong></td></tr></tbody></table>
+  <table class="t compact">
+  <thead><tr><th scope="col">Strategy</th><th scope="col">Reference loss · seed 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Default</td><td>+34.57</td></tr>
+    <tr><td>Original general strategy</td><td>−15.94</td></tr>
+    <tr><td>v2 · vessel spacing</td><td>−21.35</td></tr>
+    <tr><td>v3 · final</td><td><strong class="hl">−28.61</strong></td></tr>
+  </tbody>
+</table>
+<p class="lead spaced">The general strategy also improves on the earlier tailored Round 2 solution, which reached <strong>−4.43</strong>.</p>
   <p class="source">Technical report · pp. 5, 13</p>
-  <aside class="notes"><p><strong>Marcelo · total speaking time 4:45</strong></p>
+  <aside class="notes"><p><strong>Marcelo · starts at 15:15 · total speaking time 4:45</strong></p>
 <p data-script-paragraph="53">Thank you, Alejandro.</p>
 <p data-script-paragraph="54">I will compare four strategies: the default; our first general version, which we call the original version; version two; and version three, our final solution. Remember that lower loss is better.</p>
 <p data-script-paragraph="55">We begin with our reference scenario. The default strategy obtained plus 34.57. The original version reached minus 15.94, version two minus 21.35, and version three minus 28.61. Each step was an improvement. It is also notable that this general strategy, with no port names, route names or dates, performed better on that scenario than our earlier tailored solution, which had reached minus 4.43.</p>
-<p class="note-source">Technical report: pp. 5, 13. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 5, 13. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="scenario-results" aria-label="Lower loss across very different conditions" data-speaker="Marcelo">
@@ -369,11 +379,11 @@
 <div class="b def" style="width:39.402%"><em>+123.13</em></div>
 <div class="b v3" style="width:1.366%"><em>−4.27</em></div>
 </div></div>
-<div class="chart-axis">← negative loss <span>0</span> positive loss →</div></div><p class="caption">Seed 2026. Baseline for loss is the default without disruptions. h3 includes the 40-day Tanger Med closure.</p>
+<div class="chart-axis">← negative loss <span>0</span> positive loss →</div></div><p class="caption">Seed 2026. The stress case includes the 40-day Tanger Med closure; v2 scored <b>+40.54</b> there. All losses use the disruption-free default as baseline.</p>
   <p class="source">Technical report · pp. 13</p>
-  <aside class="notes"><p><strong>Marcelo · total speaking time 4:45</strong></p>
+  <aside class="notes"><p><strong>Marcelo · starts at 15:15 · total speaking time 4:45</strong></p>
 <p data-script-paragraph="56">The same pattern appears in the other test cases. In the hub closure scenario, the loss moved from plus 83.55 with the default to minus 35.26 with version three. In the scarce fleet scenario, it moved from plus 17.42 to minus 108.86. In our stress case, which includes the long closure of Tanger Med, the default obtained plus 123.13, version two plus 40.54, and version three minus 4.27.</p>
-<p class="note-source">Technical report: pp. 13. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 13. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="summary" aria-label="Improvement survives all three comparisons" data-speaker="Marcelo">
@@ -381,11 +391,11 @@
   <h2 id="summary-title">Improvement survives all three comparisons</h2>
   <table class="t compact"><thead><tr><th scope="col">Comparison set</th><th scope="col">Original general</th><th scope="col">v2</th><th scope="col">v3</th></tr></thead><tbody><tr><td>Mean loss · 15 combinations</td><td>—</td><td>−24.00</td><td>−39.43</td></tr><tr><td>Mean loss · 11 common combinations</td><td>−16.67</td><td>−28.62</td><td>−42.73</td></tr><tr><td>Worst loss · 11 common combinations</td><td>+48.05</td><td>+40.54</td><td>−4.27</td></tr><tr><td>Robust score · 7 team cases, seed 2026</td><td>−8.68</td><td>−23.45</td><td>−37.08</td></tr></tbody></table><div class="chips"><span class="chip"><b>15 / 15</b> lower loss and more delivered cargo than v2</span><span class="chip">Parallel alternative score: <b>+4.18</b></span></div><p class="caption">The three comparison sets differ; their averages are not interchangeable.</p>
   <p class="source">Technical report · pp. 13</p>
-  <aside class="notes"><p><strong>Marcelo · total speaking time 4:45</strong></p>
+  <aside class="notes"><p><strong>Marcelo · starts at 15:15 · total speaking time 4:45</strong></p>
 <p data-script-paragraph="57">Across all 15 combinations of scenario and seed, version three outperformed version two in every one, and also moved more cargo to its destination. Its average loss was minus 39.43, compared with minus 24.00 for version two.</p>
 <p data-script-paragraph="58">We can also compare the three versions on the 11 combinations that all of them ran. The average improved from minus 16.67 with the original version, to minus 28.62 with version two, and to minus 42.73 with version three. The worst case improved from plus 48.05, to plus 40.54, and finally to minus 4.27. In other words, even the weakest result of our final version was better than the disruption-free baseline.</p>
 <p data-script-paragraph="59">Finally, on our seven varied test cases, the robust score improved from minus 8.68, to minus 23.45, to minus 37.08. For reference, the best alternative that our team developed in parallel, using automatic parameter optimization, reported a score of 4.18 on those same cases.</p>
-<p class="note-source">Technical report: pp. 13. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 13. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="lessons" aria-label="What the simulator taught us" data-speaker="Marcelo">
@@ -397,12 +407,12 @@
 <article class="stat r d3"><h3>Learn from the worst case</h3><p class="l">Individual departures exposed the nearly empty convoy hidden by averages.</p></article>
 </div>
   <p class="source">Technical report · pp. 5, 9, 14</p>
-  <aside class="notes"><p><strong>Marcelo · total speaking time 4:45</strong></p>
+  <aside class="notes"><p><strong>Marcelo · starts at 15:15 · total speaking time 4:45</strong></p>
 <p data-script-paragraph="60">These results reflect three ideas that guided our development.</p>
 <p data-script-paragraph="61">The first is generality. Because the strategy deduces its information from the current network, it can face very different conditions without being rewritten.</p>
 <p data-script-paragraph="62">The second is anticipation combined with revision. The strategy prepares for disruptions before they begin, and corrects its plans as vessel movements differ from its predictions.</p>
 <p data-script-paragraph="63">The third is learning from the worst case. Our final refinement came from tracing individual departures in the most difficult scenario. The average alone would not have shown us that vessels were travelling in a group, most of them nearly empty.</p>
-<p class="note-source">Technical report: pp. 5, 9, 14. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 5, 9, 14. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="limitations" aria-label="What remains to be tested" data-speaker="Marcelo">
@@ -410,10 +420,10 @@
   <h2 id="limitations-title">What remains to be tested</h2>
   <div class="two"><div class="box r d1"><h3>Limitations</h3><ul class="clean"><li>Results come from simulation and the tested conditions.</li><li>h3 recovery still loses about 17 points between days 120 and 210.</li><li>Only four scenarios have multiple seeds.</li></ul></div><div class="box r d2"><h3>Next steps</h3><ul class="clean"><li>Test a nearly empty threshold of 0.3–0.7.</li><li>Test zero protection after disruptions.</li><li>Validate every scenario with two seeds.</li></ul></div></div>
   <p class="source">Technical report · pp. 14</p>
-  <aside class="notes"><p><strong>Marcelo · total speaking time 4:45</strong></p>
+  <aside class="notes"><p><strong>Marcelo · starts at 15:15 · total speaking time 4:45</strong></p>
 <p data-script-paragraph="64">Our work has limitations. First, these are simulation results, and they depend on how similar new conditions are to those in our test bench. This is why we prioritized generality and worst-case performance. Second, recovery after a long closure is still costly: in the stress case, about 17 points are lost between days 120 and 210. Third, only four scenarios were tested with more than one seed.</p>
 <p data-script-paragraph="65">As next steps, we propose testing the threshold for nearly empty vessels between 0.3 and 0.7, testing a protection period of zero after disruptions, and validating all scenarios with two seeds.</p>
-<p class="note-source">Technical report: pp. 14. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 14. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide" id="closing" aria-label="Simulate to sail better" data-speaker="Marcelo">
@@ -421,10 +431,10 @@
   
   <div class="cover closing"><img class="logo" src="assets/images/uvg-logo.jpg" alt="Universidad del Valle de Guatemala"><h1>Simulate to<br><span class="hl glow">sail better</span></h1><p class="lead">General decisions · anticipation · replanning · safe failure</p><p class="team">Omar · Andrés · Julián · Alejandro · Marcelo</p><p class="lead">Thank you. Questions?</p><a class="appendix-link" href="#/backup-index">Technical backup slides →</a></div>
   <p class="source">Technical report · pp. 14</p>
-  <aside class="notes"><p><strong>Marcelo · total speaking time 4:45</strong></p>
+  <aside class="notes"><p><strong>Marcelo · starts at 15:15 · total speaking time 4:45</strong></p>
 <p data-script-paragraph="66">To conclude, we moved from a solution built for one known scenario to a general strategy that anticipates disruptions, replans cargo, manages vessels and fails safely. In our tests, it improved consistently, including in its most difficult case.</p>
 <p data-script-paragraph="67">On behalf of Omar, Andrés, Julián, Alejandro and myself, thank you for your attention. We will be pleased to answer your questions.</p>
-<p class="note-source">Technical report: pp. 14. Spoken text: WSC Script.docx.</p></aside>
+<p class="note-source">Technical report: pp. 14. Spoken text: Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026.</p></aside>
 </section>
 
 <section class="slide appendix" id="backup-index" aria-label="Technical backup" data-speaker="Technical backup">

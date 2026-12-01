@@ -14,6 +14,39 @@ def read_json(name):
     return json.loads((ROOT / 'content' / name).read_text())
 
 
+def seconds(value):
+    minutes, remainder = map(int, value.split(':'))
+    return minutes * 60 + remainder
+
+
+def validate_storyline(deck, paragraphs):
+    """Keep each speaker's paragraphs in one uninterrupted block before Q&A."""
+    owners = {}
+    speaker = None
+    for index, paragraph in enumerate(paragraphs):
+        heading = re.match(r'^\d\. ([^:]+):', paragraph)
+        if heading:
+            speaker = heading.group(1)
+        elif speaker:
+            owners[index] = speaker
+    main_slides = [slide for slide in deck['slides'] if not slide['appendix']]
+    assert deck['slides'][:len(main_slides)] == main_slides, 'Backup slides interrupt the script'
+    blocks = []
+    for slide in main_slides:
+        assert slide['script'], f'{slide["id"]} has no spoken text'
+        assert all(owners.get(i) == slide['speaker'] for i in slide['script']), (
+            f'{slide["id"]} assigns script paragraphs to the wrong speaker'
+        )
+        if not blocks or blocks[-1] != slide['speaker']:
+            blocks.append(slide['speaker'])
+    assert blocks == list(deck['speakers']), 'Each speaker must take the floor once, in script order'
+    elapsed = 0
+    for speaker, duration in deck['speakers'].items():
+        assert seconds(deck['speaker_starts'][speaker]) == elapsed, 'Speaker start time mismatch'
+        elapsed += seconds(duration)
+    assert elapsed == seconds(deck['script_duration']), 'Speaking slots do not match the total duration'
+
+
 def loss(value):
     return '—' if value is None else f'{value:+.2f}'.replace('-', '−')
 
@@ -45,7 +78,8 @@ def scenario_chart(rows):
 
 def build():
     deck = read_json('deck.json')
-    paragraphs = read_json('script.json')['paragraphs']
+    script = read_json('script.json')
+    paragraphs = script['paragraphs']
     results = read_json('results.json')['rows']
     ids = [s['id'] for s in deck['slides']]
     assert len(ids) == len(set(ids)), 'Duplicate slide IDs'
@@ -53,6 +87,7 @@ def build():
     expected = [i for i in range(2, len(paragraphs)) if not re.match(r'^\d\. ', paragraphs[i])]
     actual = [i for slide in deck['slides'] for i in slide['script']]
     assert actual == expected, 'The script has missing, duplicated or reordered paragraphs'
+    validate_storyline(deck, paragraphs)
     assert len(results) == 15 and len({(r['scenario'], r['seed']) for r in results}) == 15
     assert all(r['v3'] < r['v2'] for r in results), 'Result data contradicts the 15/15 claim'
     replacements = {
@@ -71,12 +106,14 @@ def build():
         section_class = 'slide appendix' if slide['appendix'] else 'slide'
         title_html = '' if slide['id'] in ('welcome', 'closing') else f'<h2 id="{slide["id"]}-title">{title}</h2>'
         duration = deck['speakers'].get(slide['speaker'])
-        timing_note = f' · total speaking time {duration}' if duration else ''
+        start = deck['speaker_starts'].get(slide['speaker'])
+        timing_note = f' · starts at {start} · total speaking time {duration}' if duration else ''
+        stage = html.escape(slide.get('stage', 'WSC 2026'))
         notes = f'<p><strong>{speaker}{timing_note}</strong></p>\n'
         notes += '\n'.join(f'<p data-script-paragraph="{i}">{html.escape(paragraphs[i])}</p>' for i in slide['script'])
-        notes += f'\n<p class="note-source">Technical report: pp. {pages}. ' + ('Supplementary material for questions.' if slide['appendix'] else 'Spoken text: WSC Script.docx.') + '</p>'
+        notes += f'\n<p class="note-source">Technical report: pp. {pages}. ' + ('Supplementary material for questions.' if slide['appendix'] else f'Spoken text: {html.escape(script["source"])}.') + '</p>'
         sections.append(f'''<section class="{section_class}" id="{slide['id']}" aria-label="{title}" data-speaker="{speaker}">
-  <div class="kicker">{speaker} · WSC 2026</div>
+  <div class="kicker">{speaker} · {stage}</div>
   {title_html}
   {body}
   <p class="source">Technical report · pp. {pages}</p>

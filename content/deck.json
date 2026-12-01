@@ -144,7 +144,8 @@
         7
       ],
       "file": "content/slides/understanding.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "01 · Understand the network"
     },
     {
       "id": "detours",
@@ -157,7 +158,8 @@
         7
       ],
       "file": "content/slides/detours.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "01 · Understand the network"
     },
     {
       "id": "prediction",
@@ -173,7 +175,8 @@
         8
       ],
       "file": "content/slides/prediction.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "02 · Predict vessel movements"
     },
     {
       "id": "routing",
@@ -186,7 +189,8 @@
         8
       ],
       "file": "content/slides/routing.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "03 · Route cargo"
     },
     {
       "id": "replanning",
@@ -199,7 +203,8 @@
         8
       ],
       "file": "content/slides/replanning.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "03 · Route cargo"
     },
     {
       "id": "berths",
@@ -212,7 +217,8 @@
         8
       ],
       "file": "content/slides/berths.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Manage vessels"
     },
     {
       "id": "spacing",
@@ -226,7 +232,8 @@
         9
       ],
       "file": "content/slides/spacing.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Manage vessels"
     },
     {
       "id": "recovery",
@@ -241,7 +248,8 @@
         9
       ],
       "file": "content/slides/recovery.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Manage vessels"
     },
     {
       "id": "bench",
@@ -548,5 +556,12 @@
       "file": "content/appendix/delivery.html",
       "appendix": true
     }
-  ]
+  ],
+  "speaker_starts": {
+    "Omar": "0:00",
+    "Andrés": "2:45",
+    "Julián": "6:15",
+    "Alejandro": "12:15",
+    "Marcelo": "15:15"
+  }
 }

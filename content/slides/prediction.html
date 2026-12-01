@@ -8,4 +8,5 @@
     <text x="470" y="360" fill="#2ee6c5" font-size="26" text-anchor="middle" font-family="Space Grotesk">actual first departure: booked</text>
     <text x="1000" y="360" fill="#9fb9cf" font-size="22" text-anchor="middle">"average" schedule: would wait longer</text>
   </svg>
-  <p class="lead r d3">The strategy projects every vessel's next port calls (up to 200 days ahead) and switches back to averages if prediction error exceeds 1.5 days after 60 arrivals.</p><p class="caption">Fallback: wait 0.78 × the vessel interval. Buffers: 0.02 days at origin; 0.25 + 0.01 × days ahead at transfers.</p>
+  <p class="lead r d3">At arrivals, update expected queues; at departures, update port-call duration and the next arrival. Moving averages refine a timeline up to <b class="hl">200 days</b> ahead.</p>
+  <p class="caption">If mean error exceeds <b>1.5 days after 60 arrivals</b>, fall back to waiting <b>0.78 × the vessel interval</b>. Connection margins grow with the prediction horizon.</p>

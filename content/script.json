@@ -1,9 +1,9 @@
 {
-  "source": "WSC Script.docx",
+  "source": "Simulation Challenge 2026: Presentation Script — user-provided revision, 29 November 2026",
   "paragraphs": [
-    "Presentation Script",
+    "Simulation Challenge 2026: Presentation Script",
     "1. Omar: Introduction and the problem (2:45)",
-    "Good afternoon everyone,  we appreciate your time. We are a team from Universidad del Valle de Guatemala. My name is Omar, and with me are Andrés, Alejandro, Marcelo and Julián",
+    "Good morning, and thank you for your attention. We are a team from Universidad del Valle de Guatemala. My name is Omar, and with me are Andrés, Julián, Alejandro and Marcelo.",
     "Today we present how we developed our response strategy: the problems we identified, the ideas behind our solutions, how we tested them and what we obtained. Andrés will describe our development path, Julián the strategy, Alejandro our experiments and Marcelo the results.",
     "As you know, the challenge asks how a global container shipping network should respond to port closures and slower sailing legs. Our strategy acts on four decisions: which waiting vessel takes a free berth, when to create alternative routes, how to book each shipment, and when to change those bookings.",
     "Before proposing solutions, we studied how the simulated network behaves. Four observations shaped our ideas.",
@@ -69,5 +69,7 @@
     "As next steps, we propose testing the threshold for nearly empty vessels between 0.3 and 0.7, testing a protection period of zero after disruptions, and validating all scenarios with two seeds.",
     "To conclude, we moved from a solution built for one known scenario to a general strategy that anticipates disruptions, replans cargo, manages vessels and fails safely. In our tests, it improved consistently, including in its most difficult case.",
     "On behalf of Omar, Andrés, Julián, Alejandro and myself, thank you for your attention. We will be pleased to answer your questions."
-  ]
+  ],
+  "author": "Julián",
+  "date": "2026-11-29"
 }

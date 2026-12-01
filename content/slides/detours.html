@@ -9,4 +9,4 @@
     <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" begin="1.7s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
     <g><use href="#ship" x="-40" y="-20" width="80" height="40"/><animateMotion dur="5s" begin="3.4s" repeatCount="indefinite" rotate="auto"><mpath href="#detour"/></animateMotion></g>
   </svg>
-  <p class="lead r d3">Rule: detour if the alternative (port calls + 1 day of margin) is faster. It starts 3 days early and the waiting cargo moves to the variant; onboard cargo follows its own vessel.</p>
+  <p class="lead r d3">Dijkstra searches existing legs, avoiding slow sections and closed ports. Accept a faster path including port calls + 1 day of margin; start 3 days early. Waiting bookings move to the variant; onboard cargo follows its own vessel.</p>
