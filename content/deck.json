@@ -26,7 +26,7 @@
     },
     {
       "id": "challenge",
-      "title": "Run a global shipping line inside a simulator",
+      "title": "Four decisions keep cargo moving",
       "speaker": "Omar",
       "script": [
         4
@@ -71,7 +71,7 @@
     },
     {
       "id": "starting-point",
-      "title": "Our Round 2 strategy could not play blind",
+      "title": "A strategy that only recognized one scenario",
       "speaker": "Andrés",
       "script": [
         13,
@@ -87,7 +87,7 @@
     },
     {
       "id": "principles",
-      "title": "General, anticipatory and able to fail safely",
+      "title": "Three principles for an unknown network",
       "speaker": "Andrés",
       "script": [
         17,
@@ -104,7 +104,7 @@
     },
     {
       "id": "architecture",
-      "title": "Shared knowledge, independent components",
+      "title": "Shared knowledge. Independent failure switches.",
       "speaker": "Andrés",
       "script": [
         21
@@ -117,7 +117,7 @@
     },
     {
       "id": "versions",
-      "title": "Each version addresses an observed weakness",
+      "title": "From routing to spacing to recovery",
       "speaker": "Andrés",
       "script": [
         22,
@@ -133,7 +133,7 @@
     },
     {
       "id": "understanding",
-      "title": "Read the network before making decisions",
+      "title": "When is a port actually closed?",
       "speaker": "Julián",
       "script": [
         25,
@@ -149,7 +149,7 @@
     },
     {
       "id": "detours",
-      "title": "If a leg becomes slower, evaluate a detour",
+      "title": "Sail around the delay, before it begins",
       "speaker": "Julián",
       "script": [
         28
@@ -163,7 +163,7 @@
     },
     {
       "id": "prediction",
-      "title": "Book the vessel the cargo can actually catch",
+      "title": "Predict the vessel the cargo can catch",
       "speaker": "Julián",
       "script": [
         29,
@@ -180,7 +180,7 @@
     },
     {
       "id": "routing",
-      "title": "Choose the earliest arrival, then book the path",
+      "title": "The earliest arrival can require a transfer",
       "speaker": "Julián",
       "script": [
         32
@@ -194,7 +194,7 @@
     },
     {
       "id": "replanning",
-      "title": "Revise a booking when the gain is meaningful",
+      "title": "A better connection must earn the change",
       "speaker": "Julián",
       "script": [
         33
@@ -208,7 +208,7 @@
     },
     {
       "id": "berths",
-      "title": "Give the free berth to the highest-priority vessel",
+      "title": "Which vessel should take the free berth?",
       "speaker": "Julián",
       "script": [
         34
@@ -222,7 +222,7 @@
     },
     {
       "id": "spacing",
-      "title": "Bunched vessels mean waiting cargo",
+      "title": "Spread departures to reduce waiting",
       "speaker": "Julián",
       "script": [
         35
@@ -237,7 +237,7 @@
     },
     {
       "id": "recovery",
-      "title": "After a long closure, the fleet leaves as a pack",
+      "title": "The worst case revealed a nearly empty convoy",
       "speaker": "Julián",
       "script": [
         36,
@@ -253,7 +253,7 @@
     },
     {
       "id": "bench",
-      "title": "Ten scenarios, each with its own baseline",
+      "title": "Ten different ways to challenge the strategy",
       "speaker": "Alejandro",
       "script": [
         40,
@@ -268,7 +268,7 @@
     },
     {
       "id": "method",
-      "title": "Reward consistency and investigate the weakest case",
+      "title": "A change has to survive more than one test",
       "speaker": "Alejandro",
       "script": [
         42,
@@ -283,7 +283,7 @@
     },
     {
       "id": "experiments",
-      "title": "Ideas that looked promising were rejected",
+      "title": "A gain in one scenario can hide a loss in another",
       "speaker": "Alejandro",
       "script": [
         44,
@@ -300,7 +300,7 @@
     },
     {
       "id": "accepted",
-      "title": "Two changes together solve the stress case",
+      "title": "The combination makes the difference",
       "speaker": "Alejandro",
       "script": [
         49,
@@ -316,7 +316,7 @@
     },
     {
       "id": "reference-results",
-      "title": "The general strategy also wins on the reference case",
+      "title": "Each version improves the reference case",
       "speaker": "Marcelo",
       "script": [
         53,
@@ -332,7 +332,7 @@
     },
     {
       "id": "scenario-results",
-      "title": "Lower loss across very different conditions",
+      "title": "The improvement holds under different disruptions",
       "speaker": "Marcelo",
       "script": [
         56
@@ -345,12 +345,10 @@
     },
     {
       "id": "summary",
-      "title": "Improvement survives all three comparisons",
+      "title": "15 comparisons. 15 improvements.",
       "speaker": "Marcelo",
       "script": [
-        57,
-        58,
-        59
+        57
       ],
       "report_pages": [
         13
@@ -359,8 +357,34 @@
       "appendix": false
     },
     {
+      "id": "common-results",
+      "title": "Every version improves the worst case",
+      "speaker": "Marcelo",
+      "script": [
+        58
+      ],
+      "report_pages": [
+        13
+      ],
+      "file": "content/slides/common-results.html",
+      "appendix": false
+    },
+    {
+      "id": "robust-results",
+      "title": "Consistency wins on the seven-case bench",
+      "speaker": "Marcelo",
+      "script": [
+        59
+      ],
+      "report_pages": [
+        13
+      ],
+      "file": "content/slides/robust-results.html",
+      "appendix": false
+    },
+    {
       "id": "lessons",
-      "title": "What the simulator taught us",
+      "title": "Three ideas to carry forward",
       "speaker": "Marcelo",
       "script": [
         60,
@@ -378,16 +402,28 @@
     },
     {
       "id": "limitations",
-      "title": "What remains to be tested",
+      "title": "Where the evidence is still limited",
       "speaker": "Marcelo",
       "script": [
-        64,
-        65
+        64
       ],
       "report_pages": [
         14
       ],
       "file": "content/slides/limitations.html",
+      "appendix": false
+    },
+    {
+      "id": "next-steps",
+      "title": "Three experiments to run next",
+      "speaker": "Marcelo",
+      "script": [
+        65
+      ],
+      "report_pages": [
+        14
+      ],
+      "file": "content/slides/next-steps.html",
       "appendix": false
     },
     {

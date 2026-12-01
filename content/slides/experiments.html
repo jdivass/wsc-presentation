@@ -1,1 +1,7 @@
-<table class="t compact"><thead><tr><th scope="col">Experiment on v2</th><th scope="col">Observed loss</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>Spacing without disruption guards</td><td>r2 −10.90 vs −21.35</td><td>Reject: weak closure recovery</td></tr><tr><td>Minimum spacing delay: 1 day</td><td>r2 −25.96; a2 −11.60</td><td>Reject: worse hub recovery</td></tr><tr><td>Cooldown: ¼ cycle</td><td>r2 −24.12; a2 +0.15</td><td>Reject: worse hub recovery</td></tr><tr><td>Transfer buffer: 0.1 days</td><td>r2 −19.19 vs −21.35</td><td>Reject</td></tr><tr><td>Fixed departure calendar</td><td>r2 +60.34; a1 +24.79; a7 +16.02</td><td>Reject: assumes evenly spread vessels</td></tr></tbody></table><p class="caption">Seed 2026. Lower loss is better. The report attributes about 12 lost points to the period around the Piraeus closure.</p>
+<figure class="story-figure">
+  {{visual:experiments}}
+  <figcaption>
+    <p class="visual-takeaway">We rejected improvements that made recovery worse elsewhere.</p>
+    <p class="visual-detail">Seed 2026. v2 reference: −21.35; hub: −12.24. No guards lost ~12 points around the Piraeus closure.</p>
+  </figcaption>
+</figure>

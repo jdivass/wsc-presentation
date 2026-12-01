@@ -1,5 +1,7 @@
-<p class="lead">A time-dependent Dijkstra tree labels every reachable port with its earliest cargo arrival.</p><div class="flow r"><div>Shipment ready<br><small>origin + time</small></div><span>→</span><div>Compare departures<br><small>wait + sail + transfer</small></div><span>→</span><div>Book the path<br><small>one booking per service used</small></div></div><div class="stats">
-<article class="stat r d1"><h3>Live or average</h3><p class="l">Use vessel predictions when available; fall back to route averages.</p></article>
-<article class="stat r d2"><h3>Active route</h3><p class="l">Translate the chosen path into bookings on the original route or its active variant.</p></article>
-<article class="stat r d3"><h3>Short-lived cache</h3><p class="l">Expire at the first pickup, end of day or 0.5 days, whichever comes first.</p></article>
-</div>
+<figure class="story-figure">
+  {{visual:routing}}
+  <figcaption>
+    <p class="visual-takeaway">Build an earliest-arrival tree, then create one booking per service used.</p>
+    <p class="visual-detail">Illustrative days and connections; these values explain the decision, not a measured run.</p>
+  </figcaption>
+</figure>

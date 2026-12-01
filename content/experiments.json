@@ -1,0 +1,9 @@
+{
+  "source": "Technical report, page 12, Table 8; losses at seed 2026",
+  "minimum_delay": {"r2": -25.96, "a2": -11.60},
+  "cooldown": {"r2": -24.12, "a2": 0.15},
+  "unprotected": {"r2": -10.90},
+  "transfer_buffer": {"r2": -19.19},
+  "calendar": {"r2": 60.34, "a1": 24.79, "a7": 16.02},
+  "shorter_protection": {"h3": 39.03}
+}

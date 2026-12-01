@@ -121,5 +121,28 @@
       "v2": -5.48,
       "v3": -24.95
     }
-  ]
+  ],
+  "summaries": {
+    "source": "Technical report, page 13, Table 10 (reported values, not recomputed from rounded rows)",
+    "mean_15": {
+      "v2": -24.0,
+      "v3": -39.43
+    },
+    "mean_11": {
+      "original": -16.67,
+      "v2": -28.62,
+      "v3": -42.73
+    },
+    "worst_11": {
+      "original": 48.05,
+      "v2": 40.54,
+      "v3": -4.27
+    },
+    "robust_7": {
+      "original": -8.68,
+      "v2": -23.45,
+      "v3": -37.08,
+      "parallel_alternative": 4.18
+    }
+  }
 }

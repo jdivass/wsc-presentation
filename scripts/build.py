@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from visuals import render_all
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = (ROOT / 'index.html', ROOT / 'presentation_blind_round_EN.html')
 
@@ -61,26 +63,14 @@ def results_table(rows):
     return header + '</tr></thead><tbody>' + '\n'.join(body) + '</tbody></table>'
 
 
-def scenario_chart(rows):
-    labels = {'r2': 'Reference scenario', 'a2': 'Hub closure', 'a3': 'Scarce fleet, +40% demand', 'h3': 'Long closure + overlapping events'}
-    chart = ['<div class="chart" role="group" aria-label="Default and v3 loss by scenario; lower is better.">']
-    for key, label in labels.items():
-        row = next(r for r in rows if r['scenario'] == key and r['seed'] == 2026)
-        chart.append(f'<div class="row"><div class="name">{label}</div><div class="track"><div class="zero"></div>')
-        for version, cls in [('default', 'def'), ('v3', 'v3')]:
-            # Leave room at both ends of a common signed axis for readable values.
-            width = abs(row[version]) / 125 * 40
-            chart.append(f'<div class="b {cls}" style="width:{width:.3f}%"><em>{loss(row[version])}</em></div>')
-        chart.append('</div></div>')
-    chart.append('<div class="chart-axis">← negative loss <span>0</span> positive loss →</div></div>')
-    return '\n'.join(chart)
-
 
 def build():
     deck = read_json('deck.json')
     script = read_json('script.json')
     paragraphs = script['paragraphs']
-    results = read_json('results.json')['rows']
+    result_data = read_json('results.json')
+    results = result_data['rows']
+    figures = render_all(result_data, read_json('experiments.json'))
     ids = [s['id'] for s in deck['slides']]
     assert len(ids) == len(set(ids)), 'Duplicate slide IDs'
     # Preserve every spoken paragraph, once, in the original speaking order.
@@ -91,10 +81,10 @@ def build():
     assert len(results) == 15 and len({(r['scenario'], r['seed']) for r in results}) == 15
     assert all(r['v3'] < r['v2'] for r in results), 'Result data contradicts the 15/15 claim'
     replacements = {
-        '{{scenario_chart}}': scenario_chart(results),
         '{{results_a}}': results_table(results[:8]),
         '{{results_b}}': results_table(results[8:]),
     }
+    replacements.update({f'{{{{visual:{key}}}}}': svg for key, svg in figures.items()})
     sections = []
     for slide in deck['slides']:
         body = (ROOT / slide['file']).read_text().strip()
@@ -103,7 +93,7 @@ def build():
         title = html.escape(slide['title'])
         speaker = html.escape(slide['speaker'])
         pages = ', '.join(map(str, slide['report_pages']))
-        section_class = 'slide appendix' if slide['appendix'] else 'slide'
+        section_class = 'slide appendix' if slide['appendix'] else 'slide visual-slide'
         title_html = '' if slide['id'] in ('welcome', 'closing') else f'<h2 id="{slide["id"]}-title">{title}</h2>'
         duration = deck['speakers'].get(slide['speaker'])
         start = deck['speaker_starts'].get(slide['speaker'])

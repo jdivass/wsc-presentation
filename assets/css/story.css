@@ -1,0 +1,73 @@
+/* Explanatory illustrations use the original ocean palette and shipping artwork. */
+.reveal .slides section.visual-slide {
+  padding: 56px 100px 80px;
+}
+.reveal .slides section.visual-slide h2 {
+  min-height: 112px;
+  max-width: 1400px;
+  margin: 0 0 8px;
+  font-size: 52px;
+  line-height: 1.08;
+  display: flex;
+  align-items: center;
+}
+.reveal .slides .story-figure {
+  margin: 0;
+  width: 1400px;
+}
+.reveal .slides .story-visual {
+  display: block;
+  width: 1400px;
+  height: 500px;
+  max-width: none;
+  overflow: visible;
+}
+.reveal .slides .visual-takeaway {
+  margin-top: 22px;
+  font: 500 27px/1.3 'Space Grotesk', Inter, sans-serif;
+  color: var(--foam);
+}
+.reveal .slides .visual-detail {
+  margin-top: 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--mist);
+  max-width: 1370px;
+}
+.reveal .slides .story-title {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin: 34px 0 20px;
+}
+.reveal .slides .story-title img {
+  width: 110px;
+  height: 110px;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px #0007;
+}
+.reveal .slides .story-title h1 {
+  font: 700 94px/1.1 'Space Grotesk', Inter, sans-serif;
+  margin: 0;
+}
+.reveal .slides .story-title p {
+  margin-top: 14px;
+  font-size: 35px;
+  color: var(--mist);
+}
+.reveal .slides .story-cover .story-visual { height: 300px; margin: 25px 0 30px; }
+.reveal .slides .speaker-line { display: flex; justify-content: space-between; gap: 30px; }
+.reveal .slides .speaker-line > span { flex: 1; padding: 16px 0; border-top: 2px solid var(--line); color: var(--teal); font-size: 27px; }
+.reveal .slides .speaker-line small { display: block; margin-top: 9px; font-size: 21px; color: var(--mist); }
+.reveal .slides .story-closing { text-align: center; padding-top: 70px; }
+.reveal .slides .story-closing h1 { font: 700 80px/1.15 'Space Grotesk', Inter, sans-serif; }
+.reveal .slides .story-closing .story-visual { height: 220px; margin: 28px 0 20px; }
+.reveal .slides .story-closing .lead { margin: 0 auto; }
+.reveal .slides .story-closing .team { font-size: 22px; }
+/* Override the earlier per-slide SVG heights for the new drawings. */
+#prediction.visual-slide .story-visual,
+#detours.visual-slide .story-visual { height: 500px; }
+@media print {
+  .story-visual { overflow: visible; }
+  .visual-slide { break-inside: avoid; }
+}
