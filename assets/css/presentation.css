@@ -151,7 +151,7 @@ table.t td{padding:16px 18px;text-align:right;border-bottom:1px solid #ffffff12}
 #challenge > .stats { margin-top:20px; }
 #challenge > .stats .stat { display:flex; align-items:center; gap:24px; }
 #challenge > .stats .l { margin:0; }
-#prediction > svg { height:370px; }
+#prediction > svg { height:330px; }
 #prediction .lead { font-size:25px; }
 #prediction .caption { margin-top:18px; }
 #detours > svg { height:440px; }

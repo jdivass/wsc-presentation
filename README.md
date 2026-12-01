@@ -2,9 +2,25 @@
 
 English Reveal.js presentation for Universidad del Valle de Guatemala. It preserves the original ocean palette, typography, translucent cards, shipping illustrations and animations.
 
-The **26 main slides** follow the five speakers in `WSC Script.docx`, with every spoken paragraph included once and in order in the speaker notes. The script allocates 20 minutes: Omar 2:45, Andrés 3:30, Julián 6:00, Alejandro 3:00 and Marcelo 4:45. Slides advance manually.
+The **26 main slides** follow the five speakers in the user-provided script revision dated November 29, 2026, with every spoken paragraph included once and in order in the speaker notes. The script allocates 20 minutes: Omar 2:45, Andrés 3:30, Julián 6:00, Alejandro 3:00 and Marcelo 4:45. Slides advance manually.
 
 The **13 backup slides** cover the technical report's simulator rules, network, Round 2 events, delivered parameters, scenarios, experiments, complete results, development history and delivery. A linked index follows the closing slide.
+
+## Storyline and rehearsal schedule
+
+| Speaker | Slides | Focus | Starts | Planned duration |
+| --- | --- | --- | --- | --- |
+| Omar | 1–4 | Challenge, four observations, loss measure | 0:00 | 2:45 |
+| Andrés | 5–8 | Tailored starting point, principles, architecture, three versions | 2:45 | 3:30 |
+| Julián | 9–16 | Understand → predict → route cargo → manage vessels | 6:15 | 6:00 |
+| Alejandro | 17–20 | Test bench, method, rejected ideas, accepted combination | 12:15 | 3:00 |
+| Marcelo | 21–26 | Results, lessons, limitations, next steps, closing | 15:15 | 4:45 |
+
+Speaker notes retain every spoken paragraph and handoff from the revised script. Each notes panel identifies its speaker's planned start and total slot. Timing is a rehearsal guide; slides advance manually.
+
+The script contains approximately 2,449 words (whitespace count), about 18:50 at 130 words per minute before pauses and slide changes. Julián's 779 words use almost the full six-minute slot; rehearse that section closely. Report details supplement the talk, with fuller technical tables after the closing slide.
+
+The storyline review corrected the opening greeting, kept Marcelo's four principal strategies in spoken order with the earlier tailored strategy as a separate comparison, made prediction updates and spacing safeguards explicit, and clarified that the reported ~12-point loss concerns the period around Piraeus's closure. All 15 data rows were checked against report Table 9; reported summary values follow Table 10.
 
 ## Run
 
@@ -33,7 +49,7 @@ For PDF export, open `presentation_blind_round_EN.html?print-pdf` and print to P
 ```text
 content/
   deck.json              Slide order, speaker, script paragraph IDs, report pages
-  script.json            Speaking text extracted from WSC Script.docx
+  script.json            Authoritative November 29 script text and provenance
   results.json           All 15 rows of report Table 9; null means not run
   slides/                One HTML fragment per main slide
   appendix/              One HTML fragment per technical backup slide
@@ -56,11 +72,11 @@ The network drawing shows schematic connections. The backup network table suppli
 
 ## Sources and comparison sets
 
-- `WSC Script.docx`: speaking order, wording and section durations.
+- User-provided “Simulation Challenge 2026: Presentation Script,” November 29, 2026, by Julián: authoritative speaking order, wording and section durations. This supersedes the older greeting in `WSC Script.docx`.
 - `Informe_Tecnico_Ronda_Final_WSC2026f.pdf`, dated November 14, 2026: technical details and reported results. Page numbers refer to the PDF's printed pages.
 - The original `presentation_blind_round_EN.html`: visual design and shipping artwork.
 
-The source documents are in the parent workspace. Their extracted speaking text and presentation data are committed here, so building does not require the original files.
+The original Word document and technical report are in the parent workspace. The updated speaking text and presentation data are committed here, so building does not require the original files.
 
 The report's three comparison sets remain distinct: all 15 combinations, the 11 combinations common to all three versions, and the seven team scenarios at seed 2026. Summary scores reproduce report Table 10. Recomputing a robust score from the rounded Table 9 values can differ by 0.01 from the reported score.
 
@@ -72,6 +88,6 @@ node --check assets/js/presentation.js
 node --check assets/js/diagrams.js
 ```
 
-The build checks script coverage and order, unique slide IDs, result rows, local assets, backup links and generated-file freshness. It also checks that all 15 recorded v3 losses improve on v2.
+The build checks script coverage and order, paragraph ownership, one uninterrupted block per speaker, planned start times, a 20-minute total, backup slides after the main talk, unique slide IDs, result rows, local assets, backup links and generated-file freshness. It also checks that all 15 recorded v3 losses improve on v2.
 
 Before presenting, verify keyboard navigation, small-window scaling, overview, speaker view and PDF layout in a browser with network access. Browser rendering and CDN loading could not be checked in the restricted editing environment.
