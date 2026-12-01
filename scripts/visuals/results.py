@@ -69,7 +69,7 @@ def robust(summaries):
     for i,(key,label,color) in enumerate([('original','Original general',SKY),('v2','Version 2',SKY),('v3','Version 3',TEAL),('parallel_alternative','Parallel alternative',CORAL)]):
         y=45+i*105;v=summaries['robust_7'][key];x=scale(v);z=scale(0)
         c.text(15,y+15,label,27,FOAM,600);c.rect(min(x,z),y-15,abs(x-z),40,color,color,5);c.text(x-15 if v<0 else x+15,y+15,num(v),31,color,700,'end' if v<0 else 'start')
-    c.text(700,498,'Mean + variability penalty + worst-case penalty',25,MIST,anchor='middle')
+    c.text(700,490,'Mean + variability penalty + worst-case penalty',25,MIST,anchor='middle')
     return c.finish()
 
 

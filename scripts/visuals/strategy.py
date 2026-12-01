@@ -44,7 +44,6 @@ def prediction():
     c.ship(740,140,115);c.line(800,185,800,275,TEAL,3);c.text(800,315,'First feasible vessel',23,TEAL,600,'middle')
     c.ship(1110,140,115,loaded=False);c.line(1170,190,1170,275,MIST,2);c.text(1170,315,'Later departure',23,MIST,anchor='middle')
     c.path('M570 145 Q685 65 800 143',TEAL,4,arrow=True);c.text(680,93,'Book',22,TEAL,600,'middle')
-    c.line(800,330,800,360,TEAL,2)
     c.rect(15,365,620,110,stroke=AMBER);c.text(325,407,'Check error after 60 arrivals',27,AMBER,600,'middle');c.text(325,447,'Mean error > 1.5 days?',25,FOAM,anchor='middle')
     c.line(635,420,780,420,AMBER,3,arrow=True);c.text(705,397,'YES',21,AMBER,600,'middle')
     c.rect(800,365,570,110,stroke=TEAL);c.text(1085,407,'Use average waiting time',27,TEAL,600,'middle');c.text(1085,447,'0.78 × interval between vessels',25,FOAM,anchor='middle')

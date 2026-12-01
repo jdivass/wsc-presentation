@@ -4,6 +4,7 @@ import argparse
 import html
 import json
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from visuals import render_all
@@ -71,6 +72,12 @@ def build():
     result_data = read_json('results.json')
     results = result_data['rows']
     figures = render_all(result_data, read_json('experiments.json'))
+    main_ids = {slide['id'] for slide in deck['slides'] if not slide['appendix']}
+    assert set(figures) == main_ids, 'Every main slide must have its own explanatory figure'
+    for key, markup in figures.items():
+        figure = ET.fromstring(markup)
+        description = figure.find('{http://www.w3.org/2000/svg}title')
+        assert description is not None and description.text, f'{key} lacks an accessible description'
     ids = [s['id'] for s in deck['slides']]
     assert len(ids) == len(set(ids)), 'Duplicate slide IDs'
     # Preserve every spoken paragraph, once, in the original speaking order.
@@ -88,6 +95,8 @@ def build():
     sections = []
     for slide in deck['slides']:
         body = (ROOT / slide['file']).read_text().strip()
+        if not slide['appendix']:
+            assert f'{{{{visual:{slide["id"]}}}}}' in body, f'{slide["id"]} omits its explanatory figure'
         for key, value in replacements.items():
             body = body.replace(key, value)
         title = html.escape(slide['title'])
