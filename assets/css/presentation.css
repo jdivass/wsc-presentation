@@ -4,7 +4,7 @@ html,body{height:100%;background:var(--deep);color:var(--foam);font-family:Inter
 #stage{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(1200px 700px at 70% 15%,#0f3a60 0%,var(--ocean) 55%,var(--deep) 100%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px;pointer-events:none;animation:gridmove 40s linear infinite}
 @keyframes gridmove{to{background-position:80px 80px}}
-.waves{width:100%;position:absolute;left:0;right:0;bottom:0;height:130px;opacity:.6;pointer-events:none}
+.waves{width:100%;position:absolute;left:0;right:0;bottom:0;height:130px;opacity:.6;pointer-events:none;overflow:hidden}
 .waves path{animation:drift 14s linear infinite}.waves path:nth-child(2){animation-duration:22s}
 @keyframes drift{to{transform:translateX(-800px)}}
 #bubbles{position:absolute;inset:0;pointer-events:none}
