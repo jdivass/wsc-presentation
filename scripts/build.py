@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from visuals import render_all
+from speaker_scripts import render_documents
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = (ROOT / 'index.html', ROOT / 'presentation_blind_round_EN.html')
@@ -68,6 +69,11 @@ def results_table(rows):
 def build():
     deck = read_json('deck.json')
     script = read_json('script.json')
+    backup = read_json('backup-script.json')
+    backup_ids = {slide['id'] for slide in deck['slides'] if slide['appendix']}
+    assert set(backup['slides']) == backup_ids, 'Every backup slide must have its own technical script'
+    for key, entry in backup['slides'].items():
+        assert entry['question'] and entry['paragraphs'] and all(entry['paragraphs']), f'{key} has incomplete technical notes'
     paragraphs = script['paragraphs']
     result_data = read_json('results.json')
     results = result_data['rows']
@@ -110,6 +116,10 @@ def build():
         stage = html.escape(slide.get('stage', 'Technical backup · WSC 2026' if slide['appendix'] else 'WSC 2026'))
         notes = f'<p><strong>{speaker}{timing_note}</strong></p>\n'
         notes += '\n'.join(f'<p data-script-paragraph="{i}">{html.escape(paragraphs[i])}</p>' for i in slide['script'])
+        if slide['appendix']:
+            entry = backup['slides'][slide['id']]
+            notes += f'<p><strong>Use when asked:</strong> {html.escape(entry["question"])}</p>\n'
+            notes += '\n'.join(f'<p>{html.escape(paragraph)}</p>' for paragraph in entry['paragraphs'])
         notes += f'\n<p class="note-source">Technical report: pp. {pages}. ' + ('Supplementary material for questions.' if slide['appendix'] else f'Spoken text: {html.escape(script["source"])}.') + '</p>'
         sections.append(f'''<section class="{section_class}" id="{slide['id']}" aria-label="{title}" data-speaker="{speaker}">
   <div class="kicker">{stage}</div>
@@ -130,16 +140,25 @@ def build():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='Validate sources and ensure generated HTML is current')
+    parser.add_argument('--check', action='store_true', help='Validate sources and ensure generated HTML, scripts and README roster are current')
     args = parser.parse_args()
     output, deck = build()
-    for destination in OUTPUTS:
+    documents, roster = render_documents(deck, read_json('script.json'), read_json('backup-script.json'))
+    readme = (ROOT / 'README.md').read_text()
+    start, end = '<!-- speaker-slides:start -->', '<!-- speaker-slides:end -->'
+    assert readme.count(start) == readme.count(end) == 1, 'README speaker roster markers are missing or duplicated'
+    readme = readme.split(start)[0] + start + '\n\n' + roster + '\n\n' + end + readme.split(end)[1]
+    artifacts = {destination: output for destination in OUTPUTS}
+    artifacts.update({ROOT / path: text for path, text in documents.items()})
+    artifacts[ROOT / 'README.md'] = readme
+    for destination, text in artifacts.items():
         if args.check:
-            assert destination.is_file() and destination.read_text() == output, (
+            assert destination.is_file() and destination.read_text() == text, (
                 f'{destination.name} is missing or stale; run python3 scripts/build.py'
             )
         else:
-            destination.write_text(output)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(text)
     main_count = sum(not s['appendix'] for s in deck['slides'])
     print(f'Validated {main_count} main slides + {len(deck["slides"]) - main_count} backup slides; complete script in order; 15 result rows.')
 

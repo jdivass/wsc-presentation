@@ -446,7 +446,9 @@
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
-        2
+        2,
+        5,
+        12
       ],
       "file": "content/appendix/backup-index.html",
       "appendix": true
@@ -517,6 +519,7 @@
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
+        10,
         11
       ],
       "file": "content/appendix/scenarios-a.html",
@@ -551,6 +554,7 @@
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
+        4,
         13
       ],
       "file": "content/appendix/results-a.html",
@@ -562,6 +566,7 @@
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
+        11,
         13
       ],
       "file": "content/appendix/results-b.html",

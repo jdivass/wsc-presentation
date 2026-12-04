@@ -2282,10 +2282,12 @@
   <div class="kicker">Technical backup · WSC 2026</div>
   <h2 id="backup-index-title">Technical backup</h2>
   <div class="backup-grid"><a href="#/simulator-rules">Simulator rules + callbacks</a><a href="#/base-network">Base network</a><a href="#/round-two-events">Round 2 events</a><a href="#/parameters-routing">Routing parameters</a><a href="#/parameters-spacing">Spacing parameters</a><a href="#/scenarios-a">Test scenarios</a><a href="#/all-experiments">Full experiments</a><a href="#/results-a">Full results</a><a href="#/development">Development history</a><a href="#/delivery">Delivery and working method</a></div><p class="caption">Source: Informe Técnico Ronda Final WSC 2026, 14 November 2026. These slides supplement the spoken script.</p><a class="appendix-link" href="#/closing">← Return to questions</a>
-  <p class="source">Technical report · pp. 2</p>
+  <p class="source">Technical report · pp. 2, 5, 12</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
-<p class="note-source">Technical report: pp. 2. Supplementary material for questions.</p></aside>
+<p><strong>Use when asked:</strong> Where can we find more detail?</p>
+<p>These slides support the technical discussion after our presentation. We can open the simulator rules, the network, our parameter choices, the test scenarios, the experiments or the complete results directly from this index.</p>
+<p>The main talk concerns the final blind round. The Round 2 material explains the known scenario that motivated our move to a general strategy. The original version, version two and version three are development versions of that final-round strategy.</p>
+<p class="note-source">Technical report: pp. 2, 5, 12. Supplementary material for questions.</p></aside>
 </section>
 
 <section class="slide appendix" id="simulator-rules" aria-label="Simulator callbacks and timing rules" data-speaker="Technical backup">
@@ -2294,7 +2296,10 @@
   <table class="t compact"><thead><tr><th scope="col">Callback</th><th scope="col">When / action</th></tr></thead><tbody><tr><td>select_vessel_for_berth</td><td>Free berth + waiting vessels → select a vessel</td></tr><tr><td>create_alternative_service_routes</td><td>Arrival and departure → route variants / vessel switches</td></tr><tr><td>assign_associated_bookings</td><td>New shipment → service bookings and transfers</td></tr><tr><td>adjust_bookings_before_cargo_handling</td><td>Start of berth service → replan bookings</td></tr></tbody></table><p class="caption">Sailing duration is fixed at departure: distance / speed × that day’s multiplier × ±5% noise. Cargo boards at service start and unloads at service end. Disruptions update daily; the last plan wins. A False booking response can postpone retries until the next active disruption ends.</p>
   <p class="source">Technical report · pp. 3, 4</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> What can the strategy control, and which simulator rules matter?</p>
+<p>The interface gives us four decisions. We select a waiting vessel when a berth becomes free. We can create alternative service routes at arrivals and departures. We assign bookings when a shipment is generated, and revise them at the start of berth service, before cargo handling. Returning None leaves the decision to the default strategy.</p>
+<p>The sailing duration is fixed at departure using distance, speed, that day&#x27;s disruption multiplier and noise of plus or minus five percent. Cargo boards at the start of berth service and unloads at the end. Disruptions are updated daily; when plans compete for the same leg or berth, the last plan in the list takes precedence. A port is closed only when all its berths are closed.</p>
+<p>A failed booking response is especially costly: returning False can postpone another booking attempt until the nearest active disruption ends. That is why providing a workable plan and preserving a default fallback are central to our design.</p>
 <p class="note-source">Technical report: pp. 3, 4. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2304,7 +2309,10 @@
   <div class="dense"><table class="t compact"><thead><tr><th scope="col">Service</th><th scope="col">Vessels</th><th scope="col">Loop (returns to the first port)</th></tr></thead><tbody><tr><td>S1</td><td>8</td><td>Shanghai → Shenzhen → Singapore → Colombo → Piraeus → Tanger Med → Rotterdam → Hamburg → Rotterdam → Tanger Med → Piraeus → Colombo → Singapore</td></tr><tr><td>S2</td><td>2</td><td>Tianjin → Qingdao → Shanghai → Xiamen → Shenzhen → Kaohsiung → Busan</td></tr><tr><td>S3</td><td>2</td><td>Singapore → Ho Chi Minh City → Laem Chabang</td></tr><tr><td>S4</td><td>4</td><td>Shanghai → Kaohsiung → Los Angeles</td></tr><tr><td>S5</td><td>9</td><td>Shanghai → Shenzhen → Singapore → Colombo → New Jersey → Colombo → Singapore</td></tr><tr><td>S6</td><td>5</td><td>Hamburg → Rotterdam → Tanger Med → New Jersey → Cartagena → New Jersey → Tanger Med → Rotterdam</td></tr><tr><td>S7</td><td>5</td><td>Singapore → Colombo → Jebel Ali → Piraeus → Jebel Ali → Colombo</td></tr><tr><td>S8</td><td>1</td><td>Singapore → Jakarta</td></tr><tr><td>S9</td><td>5</td><td>Tianjin → Qingdao → Busan → Los Angeles → Busan</td></tr></tbody></table></div>
   <p class="source">Technical report · pp. 3</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> What network did the reference scenario use?</p>
+<p>The reference network has twenty ports, nine services and forty-one vessels. This table lists each service&#x27;s complete loop; each row returns to its first port. Some ports appear more than once in a loop, so the position within a route matters when constructing bookings and transfers.</p>
+<p>Fleet sizes range from one vessel on S8 to nine on S5. S1 has eight vessels and connects Asia with Europe, while other services connect regional ports or cross the Pacific and Atlantic. These shared ports create transfer options between services.</p>
+<p>These names describe the reference data. The final strategy derives route information from the supplied context. It does not depend on these service identifiers, fleet counts or port names remaining the same.</p>
 <p class="note-source">Technical report: pp. 3. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2314,7 +2322,10 @@
   <table class="t compact"><thead><tr><th scope="col">Disruption</th><th scope="col">Start day</th><th scope="col">Duration</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>Colombo → New Jersey</td><td>40</td><td>60 days</td><td>×5 sailing time</td></tr><tr><td>Shanghai → Kaohsiung</td><td>140</td><td>60 days</td><td>×5</td></tr><tr><td>Qingdao → Busan</td><td>215</td><td>25 days</td><td>×5</td></tr><tr><td>Piraeus closure</td><td>260</td><td>14 days</td><td>Closed</td></tr><tr><td>Tianjin closure</td><td>320</td><td>7 days</td><td>Closed</td></tr></tbody></table><p class="caption">Days are relative to the measured year. The earlier tailored strategy used Optuna trial 23 and an exact-context guard.</p>
   <p class="source">Technical report · pp. 5</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> What was known in Round 2, and why was that solution insufficient?</p>
+<p>Round 2 supplied this specific disruption schedule. Sailing time on Colombo to New Jersey was multiplied by five for sixty days starting on day forty. Shanghai to Kaohsiung had the same multiplier and duration starting on day one hundred and forty. Qingdao to Busan slowed for twenty-five days starting on day two hundred and fifteen. Piraeus then closed for fourteen days and Tianjin for seven. These dates are relative to the measured period.</p>
+<p>Our tailored solution used a detour on S5, cargo-age berth priority and route-specific parameters optimized with Optuna. Trial twenty-three reached a loss of minus 4.43, compared with plus 34.57 for the default strategy.</p>
+<p>Its exact-context guard activated the strategy only for those disruptions. Elsewhere it returned control to the default strategy. That explains its average loss of plus 33.30 on the seven team scenarios and why the final blind round required a new approach.</p>
 <p class="note-source">Technical report: pp. 5. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2324,7 +2335,10 @@
   <table class="t compact"><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>wait_fraction</td><td>0.78</td><td>Average waiting model</td></tr><tr><td>berth_call_days</td><td>0.334 days</td><td>Nominal port call</td></tr><tr><td>replan thresholds</td><td>1 / 2 days</td><td>Live / average minimum gain</td></tr><tr><td>origin_buffer_days</td><td>0.02 days</td><td>Origin connection margin</td></tr><tr><td>transfer buffer</td><td>0.25 + 0.01 × days ahead</td><td>Connection uncertainty</td></tr><tr><td>detour gain / lead / legs</td><td>1 day / 3 days / 8 legs</td><td>Detour acceptance and search</td></tr><tr><td>live error cutoff</td><td>1.5 days after 60 arrivals</td><td>Disable unreliable predictions</td></tr><tr><td>tree age / horizon</td><td>0.5 / 200 days</td><td>Cache lifetime / vessel projection</td></tr></tbody></table><p class="caption">All component switches are enabled. Queues: moving average α=0.05, bounded −0.5 to 3 days. Port-call duration: α=0.2. Berth waiting weight: 3,612.</p>
   <p class="source">Technical report · pp. 7, 8, 10</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> How do prediction, connection margins and routing safeguards work?</p>
+<p>The live model projects vessel movements up to two hundred days ahead. At the origin, a shipment must be ready 0.02 days before service. At a transfer, the margin is 0.25 days plus 0.01 for each day ahead. The larger future margin accounts for increasing uncertainty in connections.</p>
+<p>The average model waits 0.78 times the interval between vessels. If the mean prediction error exceeds one and a half days after sixty arrivals, detailed prediction is disabled. Replanning requires at least a one-day improvement with the live model, or two days with the average model.</p>
+<p>Detours search up to eight existing legs, include intermediate port calls and require an extra one-day gain margin. They activate three days before a disruption. The nominal port call is 0.334 days. Queue estimates use an exponential moving average with alpha 0.05 and bounds from minus half a day to three days; port-call estimates use alpha 0.2. Routing trees have a maximum cache age of half a day. These settings balance responsiveness with protection against unreliable predictions.</p>
 <p class="note-source">Technical report: pp. 7, 8, 10. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2334,7 +2348,10 @@
   <table class="t compact"><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Warm-up regime ends</td><td>WARM_UP_DAYS − 25</td><td>Default phase_until_day = −1</td></tr><tr><td>Warm-up minimum / tolerance</td><td>0.75 / 0.3 days</td><td>Spacing path search</td></tr><tr><td>Measured minimum / cap</td><td>1.5 / 2.5 days</td><td>Limit delay to loaded cargo</td></tr><tr><td>Measured cooldown</td><td>0.5 cycles</td><td>Wait between adjustments</td></tr><tr><td>Post-disruption protection</td><td>0.25 cycles</td><td>Resume spacing sooner</td></tr><tr><td>Pre-disruption protection</td><td>1.5 cycles + 10 days</td><td>Suspend ahead of events</td></tr><tr><td>Nearly empty threshold</td><td>0.5 × typical load</td><td>Use warm-up limits</td></tr><tr><td>Typical load update</td><td>α = 0.1</td><td>By route and departure position</td></tr></tbody></table><p class="caption">Nearly empty vessels have no 2.5-day cap or adjustment cooldown. Delay paths use up to four existing legs.</p>
   <p class="source">Technical report · pp. 8, 9, 10</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> How do you avoid delaying loaded vessels too much?</p>
+<p>Spacing uses a temporary path of up to four existing legs, followed by a return to the service route. During the measured period, the minimum adjustment is one and a half days, the extra delay is capped at two and a half days, and the cooldown is half a route cycle. The warm-up settings use a minimum of 0.75 days and a search tolerance of 0.3 days. The warm-up regime ends twenty-five days before measurement begins.</p>
+<p>Spacing is suspended around disruptions. The protection before an event is one and a half cycles plus ten days. Version three resumes spacing one quarter of a cycle after a disruption, instead of waiting a full cycle.</p>
+<p>A vessel is nearly empty when its load is at most half the typical load at that departure position on its route. Typical load is updated with a moving average using alpha 0.1. This is a comparison with usual load, not with vessel capacity. Such vessels use the warm-up spacing limits without the measured-period cap or cooldown, because delaying them affects relatively little cargo.</p>
 <p class="note-source">Technical report: pp. 8, 9, 10. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2342,10 +2359,13 @@
   <div class="kicker">Technical backup · WSC 2026</div>
   <h2 id="scenarios-a-title">Test bench: reference and team cases</h2>
   <table class="t compact"><thead><tr><th scope="col">Key</th><th scope="col">Scenario</th></tr></thead><tbody><tr><td>r2</td><td>Reference scenario; seeds 2026, 2027, 2028</td></tr><tr><td>a1</td><td>Ocean detours: S1 ×4 for 48 days; S4 ×6 for 35; departures shifted 1.4 days</td></tr><tr><td>a2</td><td>Singapore closed 18 days; S7 ×3.5 for 30; demand ×1.10 and ×1.35 at Singapore</td></tr><tr><td>a3</td><td>72% fleet; 90% capacity; demand ×1.40; S5 ×3, S9 ×4; New Jersey closed 14 days</td></tr><tr><td>a5</td><td>Two S1 legs ×5 / ×4; Piraeus closed 11 days; distances ×1.08</td></tr></tbody></table>
-  <p class="source">Technical report · pp. 11</p>
+  <p class="source">Technical report · pp. 10, 11</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
-<p class="note-source">Technical report: pp. 11. Supplementary material for questions.</p></aside>
+<p><strong>Use when asked:</strong> How varied were the reference and team test cases?</p>
+<p>Every run has one hundred and forty warm-up days and three hundred and sixty measured days. Its baseline uses the same scenario and random seed, with the default strategy and no disruptions. This keeps comparisons meaningful when fleet, demand or network conditions change.</p>
+<p>The reference case, r2, was run with seeds 2026, 2027 and 2028. Case a1 combines ocean slowdowns with shifted departures. Case a2 closes Singapore for eighteen days and adds a slowdown and increased demand. Case a3 reduces the fleet to seventy-two percent and capacity to ninety percent, raises demand by forty percent and combines slow legs with a New Jersey closure. Case a5 places two slowdowns on one service, closes Piraeus and increases distances.</p>
+<p>These scenarios test different weaknesses: finding detours, handling a hub closure, operating with scarce resources and responding to interacting disruptions on the same service.</p>
+<p class="note-source">Technical report: pp. 10, 11. Supplementary material for questions.</p></aside>
 </section>
 
 <section class="slide appendix" id="scenarios-b" aria-label="Test bench: changed networks and stress cases" data-speaker="Technical backup">
@@ -2354,7 +2374,10 @@
   <table class="t compact"><thead><tr><th scope="col">Key</th><th scope="col">Scenario</th></tr></thead><tbody><tr><td>a6</td><td>Remove S4; Los Angeles demand ×1.25; S9 ×4.5 for 55 days; Busan closed 16</td></tr><tr><td>a7</td><td>HIDDEN- route names; speed ×0.82; distances ×1.12; S2 ×7; Tianjin closed 20 days</td></tr><tr><td>a8</td><td>90% fleet; five short shocks: legs ×5–×8 for 7–9 days; closures 6 / 7 days</td></tr><tr><td>h2</td><td>S1 / S5 / S6 / S9 fleets 7 / 8 / 4 / 6; Singapore 2 berths; demand ×1.3; 4 events</td></tr><tr><td>h3</td><td>Tanger Med closed 40 days; 1 of 3 Shanghai berths closed 60; overlapping S5 events; warm-up disruption</td></tr></tbody></table><p class="caption">Seven team cases are a1, a2, a3, a5, a6, a7 and a8. Additional seed 2027 runs cover a1, a2 and a6.</p>
   <p class="source">Technical report · pp. 11</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> How did you test changes in network structure and severe disruption?</p>
+<p>Case a6 removes S4, raises Los Angeles demand and disrupts S9 and Busan. Case a7 renames routes, reduces speed and increases distances, as well as adding disruptions. It checks whether the strategy relies on familiar identifiers. Case a8 combines a smaller fleet with five short shocks.</p>
+<p>Case h2 changes fleet allocations, Singapore&#x27;s berth count and demand. Case h3 combines a forty-day Tanger Med closure, closure of one of Shanghai&#x27;s three berths for sixty days, overlapping events on S5 and a warm-up disruption. Closing only one Shanghai berth does not make the whole port closed.</p>
+<p>The seven team cases used for the robust score are a1, a2, a3, a5, a6, a7 and a8. Additional seed 2027 runs cover a1, a2 and a6. Together with the reference case, that means four scenarios were evaluated with more than one seed; multi-seed coverage remains a limitation.</p>
 <p class="note-source">Technical report: pp. 11. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2364,7 +2387,10 @@
   <table class="t compact"><thead><tr><th scope="col">Change on v2</th><th scope="col">Observed losses · seed 2026</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>Guard 0.25 cycles</td><td>r2 −25.77; a2 −14.35; h3 +39.03</td><td>Part of v3</td></tr><tr><td>Guard 0.25 + minimum 1 + cooldown 0.25</td><td>r2 −24.62; a2 +0.48</td><td>Rejected</td></tr><tr><td>Guard 0.25 + pre-event guard 0.75</td><td>r2 −20.53</td><td>Rejected</td></tr><tr><td>Guard 0.25 + nearly empty ratio 0.5</td><td>Improves all 15 combinations</td><td>Accepted as v3</td></tr></tbody></table><p class="lead spaced">On v3, ratio 0.7 and post-event guard 0 were only partially tested on h3. Runs were lost during a server restart; neither was adopted.</p>
   <p class="source">Technical report · pp. 12, 13</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> Why did you accept the final combination and reject other settings?</p>
+<p>Shortening the post-disruption protection to a quarter cycle helped some cases, but was not enough on its own. The stress-case loss changed only from plus 40.54 to plus 39.03. Combining that shorter protection with the half-usual-load rule brought the stress case to minus 4.27 and improved all fifteen tested scenario-and-seed combinations over version two.</p>
+<p>Other combinations did not hold up. Adding a one-day minimum spacing delay and a quarter-cycle cooldown produced minus 24.62 in the reference case but plus 0.48 in the hub-closure case. Reducing the pre-event protection to 0.75 cycles gave minus 20.53 in the reference case. We rejected these settings because the improvements were not consistent across conditions.</p>
+<p>A load threshold of 0.7 and zero post-event protection were tested only partially on the stress case. Those partial results did not improve on version three, and the runs were lost during a server restart. Neither setting was adopted; both require completed validation before we could draw a firm conclusion.</p>
 <p class="note-source">Technical report: pp. 12, 13. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2379,10 +2405,13 @@
 <tr><td>a3</td><td>2026</td><td>+17.42</td><td>−59.64</td><td>−93.90</td><td>−108.86</td></tr>
 <tr><td>a5</td><td>2026</td><td>+40.15</td><td>−37.60</td><td>−44.71</td><td>−58.59</td></tr>
 <tr><td>a6</td><td>2026</td><td>+29.72</td><td>−0.86</td><td>−10.63</td><td>−26.62</td></tr></tbody></table>
-  <p class="source">Technical report · pp. 13</p>
+  <p class="source">Technical report · pp. 4, 13</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
-<p class="note-source">Technical report: pp. 13. Supplementary material for questions.</p></aside>
+<p><strong>Use when asked:</strong> What do the individual reference and team results show?</p>
+<p>This is the first part of report Table 9. Lower loss is better. The default column is the default strategy under disruptions; the loss of every strategy is measured against its own scenario-and-seed baseline without disruptions. A negative value therefore means better transit-time performance than that baseline, not a percentage improvement.</p>
+<p>In the reference case with seed 2026, loss progresses from plus 34.57 for the default to minus 15.94 for the original general strategy, minus 21.35 for version two and minus 28.61 for version three. The other two reference seeds also improve with version three.</p>
+<p>The hub closure moves from plus 83.55 for the default to minus 35.26 for version three. The scarce-fleet case moves from plus 17.42 to minus 108.86. The loss is a sum over seventy-two five-day periods, so values below minus one hundred are possible. It is based on transit time weighted by cargo volume, including the age of pending cargo. A dash indicates that the strategy was not run for that combination.</p>
+<p class="note-source">Technical report: pp. 4, 13. Supplementary material for questions.</p></aside>
 </section>
 
 <section class="slide appendix" id="results-b" aria-label="Complete results · stress and additional seeds" data-speaker="Technical backup">
@@ -2395,10 +2424,13 @@
 <tr><td>a1</td><td>2027</td><td>—</td><td>—</td><td>−28.27</td><td>−34.67</td></tr>
 <tr><td>a2</td><td>2027</td><td>—</td><td>—</td><td>+0.74</td><td>−35.16</td></tr>
 <tr><td>a6</td><td>2027</td><td>—</td><td>—</td><td>−5.48</td><td>−24.95</td></tr></tbody></table><p class="caption">“—” means not run. v3 delivers more cargo than v2 in all 15 combinations.</p>
-  <p class="source">Technical report · pp. 13</p>
+  <p class="source">Technical report · pp. 11, 13</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
-<p class="note-source">Technical report: pp. 13. Supplementary material for questions.</p></aside>
+<p><strong>Use when asked:</strong> How strong is the result across stress cases and additional seeds?</p>
+<p>The second part of Table 9 includes the stress cases and additional seeds. The clearest recovery result is h3: the default has plus 123.13, the original version plus 48.05, version two plus 40.54 and version three minus 4.27. For a2 with seed 2027, version two has plus 0.74 while version three reaches minus 35.16.</p>
+<p>Across all fifteen combinations, version three beats version two in loss and delivers more cargo. Their average losses are minus 39.43 and minus 24.00 respectively. Comparing all three versions requires the eleven combinations common to them; their averages are minus 16.67, minus 28.62 and minus 42.73. These are different comparison sets.</p>
+<p>The robust score uses only the seven team cases at seed 2026. It equals the mean plus 0.35 times the population standard deviation plus 0.25 times the positive gap between the worst loss and the mean. The reported scores are minus 8.68, minus 23.45 and minus 37.08. We retain the report&#x27;s summary values: recomputing from the rounded table entries can change a score by 0.01.</p>
+<p class="note-source">Technical report: pp. 11, 13. Supplementary material for questions.</p></aside>
 </section>
 
 <section class="slide appendix" id="development" aria-label="Development from October 8 to delivery" data-speaker="Technical backup">
@@ -2407,7 +2439,10 @@
   <table class="t compact"><thead><tr><th scope="col">Date · 2026</th><th scope="col">Change</th><th scope="col">Commit</th></tr></thead><tbody><tr><td>Oct 8</td><td>General strategy + initial bench</td><td>33566e5</td></tr><tr><td>Oct 18</td><td>Team cases + robust score; v2 spacing</td><td>5e3dffc · d097ec7</td></tr><tr><td>Oct 19</td><td>Parameterized guards + v2 / cloud results</td><td>5126dca · c4e1dc1 · 77b7691 · 5492ba8</td></tr><tr><td>Oct 20</td><td>Calendar rejected; tune command; nearly empty option</td><td>7f4afd6 · 4bcbccb · f7d8bda · e0dcb42</td></tr><tr><td>Oct 20</td><td>v3 defaults and validation</td><td>2c51379 · cbdcf7e · 81e227d</td></tr><tr><td>Oct 21</td><td>Second seed on a1, a2, a6</td><td>572646d</td></tr><tr><td>Oct 22</td><td>Delivery branch built from official code</td><td>081ae87</td></tr></tbody></table><p class="caption">Delivery deadline: October 23. Development branch: claude/kind-cori-b7g371, Tanktorm/Winter2Sim.</p>
   <p class="source">Technical report · pp. 12</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> How did the final strategy develop over time?</p>
+<p>This is the development history of the final-round strategy. Work began on October eighth with general arrival-time routing, live tracking, detours, replanning and berth priority. On October eighteenth, the bench gained the seven team cases and robust score, and version two introduced vessel spacing.</p>
+<p>On October nineteenth, spacing guards became configurable and cloud results expanded the comparisons. On October twentieth, the fixed calendar was rejected, the tuning command was added and the nearly-empty-vessel option was introduced. The shorter recovery guard and half-load threshold then became the version-three defaults, followed by validation.</p>
+<p>Additional seeds were checked on October twenty-first. The delivery branch was prepared from the official code on October twenty-second, ahead of the October twenty-third deadline. The commit references document those changes. These three strategy versions are not three separate competition rounds.</p>
 <p class="note-source">Technical report: pp. 12. Supplementary material for questions.</p></aside>
 </section>
 
@@ -2417,7 +2452,10 @@
   <div class="two"><div class="box r d1"><h3>Delivered strategy</h3><ul class="clean"><li>user_strategy.py delegates to r3_strategy.py (1,642 lines).</li><li>Official files remain unchanged; final branch entrega-ronda3, PR #4.</li><li>Development PR #3 records 23 commits; team branch ronda3.</li></ul></div><div class="box r d2"><h3>Development and validation</h3><ul class="clean"><li>Claude Code supported coding; the team set objectives, validated and chose the delivery.</li><li>Cloud runs took ~25–35 minutes; team laptop ~3–6 hours.</li><li>Matching runs reproduced identical values; booking chains and variants were also validated.</li></ul></div></div><p class="caption">r3_bench.py supports resumable runs, plans, reports and tuning. Bench code, documentation and result curves were development artifacts, separate from the submitted strategy.</p>
   <p class="source">Technical report · pp. 6, 11, 13, 14</p>
   <aside class="notes"><p><strong>Technical backup</strong></p>
-
+<p><strong>Use when asked:</strong> What was delivered, and how was it validated?</p>
+<p>The submitted implementation consists of user_strategy.py, which exposes the four callbacks, and r3_strategy.py, which contains the 1,642-line strategy. The official supporting files remained unchanged. The delivery branch was entrega-ronda3, recorded in pull request four; the development history was recorded in pull request three with twenty-three commits.</p>
+<p>The test bench, documentation and result curves were development artifacts. The bench supports resumable runs, grouped plans, reports and parameter tuning. Separate checks tested that booking chains reach their destinations and that route variants pass the simulator&#x27;s validator. Matching runs on the team&#x27;s computer and in the cloud reproduced the same values; that is evidence for those checked runs.</p>
+<p>Claude Code supported implementation. The team set the objectives and restrictions, ran validations and chose what to submit. Cloud runs took about twenty-five to thirty-five minutes, compared with three to six hours on the team&#x27;s laptop. The working method was to diagnose the weakest case, introduce a change that could be disabled, test sensitive cases first and broaden validation before adopting it.</p>
 <p class="note-source">Technical report: pp. 6, 11, 13, 14. Supplementary material for questions.</p></aside>
 </section>
 </div>

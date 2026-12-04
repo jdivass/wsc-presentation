@@ -1,0 +1,108 @@
+{
+  "source": "Speaking text adapted from Informe_Tecnico_Ronda_Final_WSC2026f.pdf, 14 November 2026; not part of the November 29 main script.",
+  "slides": {
+    "backup-index": {
+      "question": "Where can we find more detail?",
+      "paragraphs": [
+        "These slides support the technical discussion after our presentation. We can open the simulator rules, the network, our parameter choices, the test scenarios, the experiments or the complete results directly from this index.",
+        "The main talk concerns the final blind round. The Round 2 material explains the known scenario that motivated our move to a general strategy. The original version, version two and version three are development versions of that final-round strategy."
+      ]
+    },
+    "simulator-rules": {
+      "question": "What can the strategy control, and which simulator rules matter?",
+      "paragraphs": [
+        "The interface gives us four decisions. We select a waiting vessel when a berth becomes free. We can create alternative service routes at arrivals and departures. We assign bookings when a shipment is generated, and revise them at the start of berth service, before cargo handling. Returning None leaves the decision to the default strategy.",
+        "The sailing duration is fixed at departure using distance, speed, that day's disruption multiplier and noise of plus or minus five percent. Cargo boards at the start of berth service and unloads at the end. Disruptions are updated daily; when plans compete for the same leg or berth, the last plan in the list takes precedence. A port is closed only when all its berths are closed.",
+        "A failed booking response is especially costly: returning False can postpone another booking attempt until the nearest active disruption ends. That is why providing a workable plan and preserving a default fallback are central to our design."
+      ]
+    },
+    "base-network": {
+      "question": "What network did the reference scenario use?",
+      "paragraphs": [
+        "The reference network has twenty ports, nine services and forty-one vessels. This table lists each service's complete loop; each row returns to its first port. Some ports appear more than once in a loop, so the position within a route matters when constructing bookings and transfers.",
+        "Fleet sizes range from one vessel on S8 to nine on S5. S1 has eight vessels and connects Asia with Europe, while other services connect regional ports or cross the Pacific and Atlantic. These shared ports create transfer options between services.",
+        "These names describe the reference data. The final strategy derives route information from the supplied context. It does not depend on these service identifiers, fleet counts or port names remaining the same."
+      ]
+    },
+    "round-two-events": {
+      "question": "What was known in Round 2, and why was that solution insufficient?",
+      "paragraphs": [
+        "Round 2 supplied this specific disruption schedule. Sailing time on Colombo to New Jersey was multiplied by five for sixty days starting on day forty. Shanghai to Kaohsiung had the same multiplier and duration starting on day one hundred and forty. Qingdao to Busan slowed for twenty-five days starting on day two hundred and fifteen. Piraeus then closed for fourteen days and Tianjin for seven. These dates are relative to the measured period.",
+        "Our tailored solution used a detour on S5, cargo-age berth priority and route-specific parameters optimized with Optuna. Trial twenty-three reached a loss of minus 4.43, compared with plus 34.57 for the default strategy.",
+        "Its exact-context guard activated the strategy only for those disruptions. Elsewhere it returned control to the default strategy. That explains its average loss of plus 33.30 on the seven team scenarios and why the final blind round required a new approach."
+      ]
+    },
+    "parameters-routing": {
+      "question": "How do prediction, connection margins and routing safeguards work?",
+      "paragraphs": [
+        "The live model projects vessel movements up to two hundred days ahead. At the origin, a shipment must be ready 0.02 days before service. At a transfer, the margin is 0.25 days plus 0.01 for each day ahead. The larger future margin accounts for increasing uncertainty in connections.",
+        "The average model waits 0.78 times the interval between vessels. If the mean prediction error exceeds one and a half days after sixty arrivals, detailed prediction is disabled. Replanning requires at least a one-day improvement with the live model, or two days with the average model.",
+        "Detours search up to eight existing legs, include intermediate port calls and require an extra one-day gain margin. They activate three days before a disruption. The nominal port call is 0.334 days. Queue estimates use an exponential moving average with alpha 0.05 and bounds from minus half a day to three days; port-call estimates use alpha 0.2. Routing trees have a maximum cache age of half a day. These settings balance responsiveness with protection against unreliable predictions."
+      ]
+    },
+    "parameters-spacing": {
+      "question": "How do you avoid delaying loaded vessels too much?",
+      "paragraphs": [
+        "Spacing uses a temporary path of up to four existing legs, followed by a return to the service route. During the measured period, the minimum adjustment is one and a half days, the extra delay is capped at two and a half days, and the cooldown is half a route cycle. The warm-up settings use a minimum of 0.75 days and a search tolerance of 0.3 days. The warm-up regime ends twenty-five days before measurement begins.",
+        "Spacing is suspended around disruptions. The protection before an event is one and a half cycles plus ten days. Version three resumes spacing one quarter of a cycle after a disruption, instead of waiting a full cycle.",
+        "A vessel is nearly empty when its load is at most half the typical load at that departure position on its route. Typical load is updated with a moving average using alpha 0.1. This is a comparison with usual load, not with vessel capacity. Such vessels use the warm-up spacing limits without the measured-period cap or cooldown, because delaying them affects relatively little cargo."
+      ]
+    },
+    "scenarios-a": {
+      "question": "How varied were the reference and team test cases?",
+      "paragraphs": [
+        "Every run has one hundred and forty warm-up days and three hundred and sixty measured days. Its baseline uses the same scenario and random seed, with the default strategy and no disruptions. This keeps comparisons meaningful when fleet, demand or network conditions change.",
+        "The reference case, r2, was run with seeds 2026, 2027 and 2028. Case a1 combines ocean slowdowns with shifted departures. Case a2 closes Singapore for eighteen days and adds a slowdown and increased demand. Case a3 reduces the fleet to seventy-two percent and capacity to ninety percent, raises demand by forty percent and combines slow legs with a New Jersey closure. Case a5 places two slowdowns on one service, closes Piraeus and increases distances.",
+        "These scenarios test different weaknesses: finding detours, handling a hub closure, operating with scarce resources and responding to interacting disruptions on the same service."
+      ]
+    },
+    "scenarios-b": {
+      "question": "How did you test changes in network structure and severe disruption?",
+      "paragraphs": [
+        "Case a6 removes S4, raises Los Angeles demand and disrupts S9 and Busan. Case a7 renames routes, reduces speed and increases distances, as well as adding disruptions. It checks whether the strategy relies on familiar identifiers. Case a8 combines a smaller fleet with five short shocks.",
+        "Case h2 changes fleet allocations, Singapore's berth count and demand. Case h3 combines a forty-day Tanger Med closure, closure of one of Shanghai's three berths for sixty days, overlapping events on S5 and a warm-up disruption. Closing only one Shanghai berth does not make the whole port closed.",
+        "The seven team cases used for the robust score are a1, a2, a3, a5, a6, a7 and a8. Additional seed 2027 runs cover a1, a2 and a6. Together with the reference case, that means four scenarios were evaluated with more than one seed; multi-seed coverage remains a limitation."
+      ]
+    },
+    "all-experiments": {
+      "question": "Why did you accept the final combination and reject other settings?",
+      "paragraphs": [
+        "Shortening the post-disruption protection to a quarter cycle helped some cases, but was not enough on its own. The stress-case loss changed only from plus 40.54 to plus 39.03. Combining that shorter protection with the half-usual-load rule brought the stress case to minus 4.27 and improved all fifteen tested scenario-and-seed combinations over version two.",
+        "Other combinations did not hold up. Adding a one-day minimum spacing delay and a quarter-cycle cooldown produced minus 24.62 in the reference case but plus 0.48 in the hub-closure case. Reducing the pre-event protection to 0.75 cycles gave minus 20.53 in the reference case. We rejected these settings because the improvements were not consistent across conditions.",
+        "A load threshold of 0.7 and zero post-event protection were tested only partially on the stress case. Those partial results did not improve on version three, and the runs were lost during a server restart. Neither setting was adopted; both require completed validation before we could draw a firm conclusion."
+      ]
+    },
+    "results-a": {
+      "question": "What do the individual reference and team results show?",
+      "paragraphs": [
+        "This is the first part of report Table 9. Lower loss is better. The default column is the default strategy under disruptions; the loss of every strategy is measured against its own scenario-and-seed baseline without disruptions. A negative value therefore means better transit-time performance than that baseline, not a percentage improvement.",
+        "In the reference case with seed 2026, loss progresses from plus 34.57 for the default to minus 15.94 for the original general strategy, minus 21.35 for version two and minus 28.61 for version three. The other two reference seeds also improve with version three.",
+        "The hub closure moves from plus 83.55 for the default to minus 35.26 for version three. The scarce-fleet case moves from plus 17.42 to minus 108.86. The loss is a sum over seventy-two five-day periods, so values below minus one hundred are possible. It is based on transit time weighted by cargo volume, including the age of pending cargo. A dash indicates that the strategy was not run for that combination."
+      ]
+    },
+    "results-b": {
+      "question": "How strong is the result across stress cases and additional seeds?",
+      "paragraphs": [
+        "The second part of Table 9 includes the stress cases and additional seeds. The clearest recovery result is h3: the default has plus 123.13, the original version plus 48.05, version two plus 40.54 and version three minus 4.27. For a2 with seed 2027, version two has plus 0.74 while version three reaches minus 35.16.",
+        "Across all fifteen combinations, version three beats version two in loss and delivers more cargo. Their average losses are minus 39.43 and minus 24.00 respectively. Comparing all three versions requires the eleven combinations common to them; their averages are minus 16.67, minus 28.62 and minus 42.73. These are different comparison sets.",
+        "The robust score uses only the seven team cases at seed 2026. It equals the mean plus 0.35 times the population standard deviation plus 0.25 times the positive gap between the worst loss and the mean. The reported scores are minus 8.68, minus 23.45 and minus 37.08. We retain the report's summary values: recomputing from the rounded table entries can change a score by 0.01."
+      ]
+    },
+    "development": {
+      "question": "How did the final strategy develop over time?",
+      "paragraphs": [
+        "This is the development history of the final-round strategy. Work began on October eighth with general arrival-time routing, live tracking, detours, replanning and berth priority. On October eighteenth, the bench gained the seven team cases and robust score, and version two introduced vessel spacing.",
+        "On October nineteenth, spacing guards became configurable and cloud results expanded the comparisons. On October twentieth, the fixed calendar was rejected, the tuning command was added and the nearly-empty-vessel option was introduced. The shorter recovery guard and half-load threshold then became the version-three defaults, followed by validation.",
+        "Additional seeds were checked on October twenty-first. The delivery branch was prepared from the official code on October twenty-second, ahead of the October twenty-third deadline. The commit references document those changes. These three strategy versions are not three separate competition rounds."
+      ]
+    },
+    "delivery": {
+      "question": "What was delivered, and how was it validated?",
+      "paragraphs": [
+        "The submitted implementation consists of user_strategy.py, which exposes the four callbacks, and r3_strategy.py, which contains the 1,642-line strategy. The official supporting files remained unchanged. The delivery branch was entrega-ronda3, recorded in pull request four; the development history was recorded in pull request three with twenty-three commits.",
+        "The test bench, documentation and result curves were development artifacts. The bench supports resumable runs, grouped plans, reports and parameter tuning. Separate checks tested that booking chains reach their destinations and that route variants pass the simulator's validator. Matching runs on the team's computer and in the cloud reproduced the same values; that is evidence for those checked runs.",
+        "Claude Code supported implementation. The team set the objectives and restrictions, ran validations and chose what to submit. Cloud runs took about twenty-five to thirty-five minutes, compared with three to six hours on the team's laptop. The working method was to diagnose the weakest case, introduce a change that could be disabled, test sensitive cases first and broaden validation before adopting it."
+      ]
+    }
+  }
+}

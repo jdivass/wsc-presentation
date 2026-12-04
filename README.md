@@ -20,6 +20,57 @@ The **13 backup slides** cover the technical report's simulator rules, network, 
 
 Speaker notes retain every spoken paragraph and handoff from the revised script. Each notes panel identifies its speaker's planned start and total slot. Timing is a rehearsal guide; slides advance manually.
 
+Participant names appear in the private speaker notes and rehearsal documents. Audience slides show the topic or strategy stage, with a numbered storyline on the opening slide.
+
+### Slides for each participant
+
+The numbers below match the deck's slide counter. Links open the corresponding slide while `make serve` is running. This list is generated from `content/deck.json`.
+
+<!-- speaker-slides:start -->
+
+| Slide | Participant | Title |
+| --- | --- | --- |
+| 1 | Omar | [The Blind Round](http://localhost:8000/#/welcome) |
+| 2 | Omar | [Four decisions keep cargo moving](http://localhost:8000/#/challenge) |
+| 3 | Omar | [Four observations shaped our ideas](http://localhost:8000/#/observations) |
+| 4 | Omar | [Beat the disruption-free baseline](http://localhost:8000/#/loss) |
+| 5 | Andrés | [A strategy that only recognized one scenario](http://localhost:8000/#/starting-point) |
+| 6 | Andrés | [Three principles for an unknown network](http://localhost:8000/#/principles) |
+| 7 | Andrés | [Shared knowledge. Independent failure switches.](http://localhost:8000/#/architecture) |
+| 8 | Andrés | [From routing to spacing to recovery](http://localhost:8000/#/versions) |
+| 9 | Julián | [When is a port actually closed?](http://localhost:8000/#/understanding) |
+| 10 | Julián | [Sail around the delay, before it begins](http://localhost:8000/#/detours) |
+| 11 | Julián | [Predict the vessel the cargo can catch](http://localhost:8000/#/prediction) |
+| 12 | Julián | [The earliest arrival can require a transfer](http://localhost:8000/#/routing) |
+| 13 | Julián | [A better connection must earn the change](http://localhost:8000/#/replanning) |
+| 14 | Julián | [Which vessel should take the free berth?](http://localhost:8000/#/berths) |
+| 15 | Julián | [Spread departures to reduce waiting](http://localhost:8000/#/spacing) |
+| 16 | Julián | [The worst case revealed a nearly empty convoy](http://localhost:8000/#/recovery) |
+| 17 | Alejandro | [Ten different ways to challenge the strategy](http://localhost:8000/#/bench) |
+| 18 | Alejandro | [A change has to survive more than one test](http://localhost:8000/#/method) |
+| 19 | Alejandro | [A gain in one scenario can hide a loss in another](http://localhost:8000/#/experiments) |
+| 20 | Alejandro | [The combination makes the difference](http://localhost:8000/#/accepted) |
+| 21 | Marcelo | [Each version improves the reference case](http://localhost:8000/#/reference-results) |
+| 22 | Marcelo | [The improvement holds under different disruptions](http://localhost:8000/#/scenario-results) |
+| 23 | Marcelo | [15 comparisons. 15 improvements.](http://localhost:8000/#/summary) |
+| 24 | Marcelo | [Every version improves the worst case](http://localhost:8000/#/common-results) |
+| 25 | Marcelo | [Consistency wins on the seven-case bench](http://localhost:8000/#/robust-results) |
+| 26 | Marcelo | [Three ideas to carry forward](http://localhost:8000/#/lessons) |
+| 27 | Marcelo | [Where the evidence is still limited](http://localhost:8000/#/limitations) |
+| 28 | Marcelo | [Three experiments to run next](http://localhost:8000/#/next-steps) |
+| 29 | Marcelo | [Simulate to sail better](http://localhost:8000/#/closing) |
+
+<!-- speaker-slides:end -->
+
+Slides **30–42** are shared technical backup for Q&A. They are outside the five speaking slots and the planned 20 minutes.
+
+### Separate speaking scripts
+
+- [Main presentation script](docs/presentation-script.txt): slides 1–29, organized by participant and slide, with planned start times, speaking slots and handoffs. It preserves the November 29 script's spoken wording.
+- [Technical backup script](docs/technical-backup-script.txt): slides 30–42, with a question prompt and explanatory speaking text for each slide. Use the relevant section during Q&A; it has no fixed speaker order or duration.
+
+Both documents include slide links and report page references. The backup text is adapted from the technical report and is also available in Reveal's speaker view. The main talk focuses on the final round; the earlier Round 2 strategy supplies background. Original, v2 and v3 are development versions within the final-round work.
+
 The script contains approximately 2,449 words (whitespace count), about 18:50 at 130 words per minute before pauses and slide changes. Julián's 779 words use almost the full six-minute slot; rehearse that section closely. Report details supplement the talk, with fuller technical tables after the closing slide.
 
 The storyline review corrected the opening greeting, kept Marcelo's four principal strategies in spoken order with the earlier tailored strategy as a separate comparison, made prediction updates and spacing safeguards explicit, and clarified that the reported ~12-point loss concerns the period around Piraeus's closure. All 15 data rows were checked against report Table 9; reported summary values follow Table 10.
@@ -52,6 +103,7 @@ For PDF export, open `presentation_blind_round_EN.html?print-pdf` and print to P
 content/
   deck.json              Slide order, speaker, script paragraph IDs, report pages
   script.json            Authoritative November 29 script text and provenance
+  backup-script.json     Technical Q&A prompts and speaking text for all backup slides
   results.json           Report Table 9 rows and Table 10 summaries
   experiments.json       Report Table 8 experiment outcomes
   slides/                One HTML fragment per main slide
@@ -65,13 +117,17 @@ assets/
   images/uvg-logo.jpg    Local university logo
 scripts/
   build.py              Deterministic assembly and source validation
+  speaker_scripts.py    Rehearsal document and README slide-list generation
   visuals/              SVG primitives and figures grouped by speaker/topic
   preview_visuals.py    Export standalone artwork previews
+docs/
+  presentation-script.txt      Generated main speaking script, by participant and slide
+  technical-backup-script.txt  Generated technical speaking script, by backup slide
 index.html                       Generated deck served at the site root
 presentation_blind_round_EN.html  Identical generated deck at the original URL
 ```
 
-Edit the source fragments, manifest or data, then run `python3 scripts/build.py`. Do not edit the generated deck directly. Notes are attached by paragraph ID; technical report page references appear on each slide and in its notes. Chart values and complete result tables are generated from `content/results.json`.
+Edit the source fragments, manifest or data, then run `make build`. Do not edit the generated deck or the two generated speaking documents directly. Main notes are attached by paragraph ID in `content/script.json`; technical notes come from `content/backup-script.json`. The build also refreshes the README's detailed participant slide list. Technical report page references appear on each slide and in its notes. Chart values and complete result tables are generated from `content/results.json`.
 
 Route diagrams and fleet drawings are schematic. The booking and berth examples use illustrative values, explicitly labelled below the figures. The recovery diagram distinguishes the reported departure pattern from a schematic spacing response. The backup network table supplies complete service loops.
 
@@ -94,7 +150,7 @@ python3 scripts/build.py --check
 node --check assets/js/presentation.js
 ```
 
-The build checks script coverage and order, paragraph ownership, one uninterrupted block per speaker, planned start times, a 20-minute total, backup slides after the main talk, unique slide IDs, result rows, local assets, backup links and generated-file freshness. It also checks that all 15 recorded v3 losses improve on v2, and that every main slide contains a valid SVG figure with an accessible description.
+The build checks script coverage and order, paragraph ownership, one uninterrupted block per speaker, planned start times, a 20-minute total, backup slides after the main talk, unique slide IDs, result rows, local assets, backup links and generated-file freshness. Freshness includes both speaking documents and the README participant slide list. Every backup slide must have a question prompt and technical speaking text. The build also checks that all 15 recorded v3 losses improve on v2, and that every main slide contains a valid SVG figure with an accessible description.
 
 Before presenting, verify keyboard navigation, small-window scaling, overview, speaker view and PDF layout in a browser with network access. Browser rendering and CDN loading could not be checked in the restricted editing environment.
 
