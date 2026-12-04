@@ -107,12 +107,12 @@ def build():
         duration = deck['speakers'].get(slide['speaker'])
         start = deck['speaker_starts'].get(slide['speaker'])
         timing_note = f' · starts at {start} · total speaking time {duration}' if duration else ''
-        stage = html.escape(slide.get('stage', 'WSC 2026'))
+        stage = html.escape(slide.get('stage', 'Technical backup · WSC 2026' if slide['appendix'] else 'WSC 2026'))
         notes = f'<p><strong>{speaker}{timing_note}</strong></p>\n'
         notes += '\n'.join(f'<p data-script-paragraph="{i}">{html.escape(paragraphs[i])}</p>' for i in slide['script'])
         notes += f'\n<p class="note-source">Technical report: pp. {pages}. ' + ('Supplementary material for questions.' if slide['appendix'] else f'Spoken text: {html.escape(script["source"])}.') + '</p>'
         sections.append(f'''<section class="{section_class}" id="{slide['id']}" aria-label="{title}" data-speaker="{speaker}">
-  <div class="kicker">{speaker} · {stage}</div>
+  <div class="kicker">{stage}</div>
   {title_html}
   {body}
   <p class="source">Technical report · pp. {pages}</p>

@@ -56,9 +56,9 @@
   color: var(--mist);
 }
 .reveal .slides .story-cover .story-visual { height: 300px; margin: 25px 0 30px; }
-.reveal .slides .speaker-line { display: flex; justify-content: space-between; gap: 30px; }
-.reveal .slides .speaker-line > span { flex: 1; padding: 16px 0; border-top: 2px solid var(--line); color: var(--teal); font-size: 27px; }
-.reveal .slides .speaker-line small { display: block; margin-top: 9px; font-size: 21px; color: var(--mist); }
+.reveal .slides .storyline { display: flex; justify-content: space-between; gap: 30px; }
+.reveal .slides .storyline > span { flex: 1; padding: 16px 0; border-top: 2px solid var(--line); color: var(--teal); font-size: 27px; }
+.reveal .slides .storyline small { display: block; margin-top: 9px; font-size: 21px; color: var(--mist); }
 .reveal .slides .story-closing { text-align: center; padding-top: 70px; }
 .reveal .slides .story-closing h1 { font: 700 80px/1.15 'Space Grotesk', Inter, sans-serif; }
 .reveal .slides .story-closing .story-visual { height: 220px; margin: 28px 0 20px; }
