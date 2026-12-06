@@ -1,15 +1,18 @@
-/* Explanatory illustrations use the original ocean palette and shipping artwork. */
+/* Explanatory illustrations use the ocean-blue, Shoegaze violet and crimson palette. */
 .reveal .slides section.visual-slide {
   padding: 56px 100px 80px;
 }
 .reveal .slides section.visual-slide h2 {
-  min-height: 112px;
+  min-height: 102px;
   max-width: 1400px;
-  margin: 0 0 8px;
+  margin: 0 0 18px;
   font-size: 52px;
   line-height: 1.08;
   display: flex;
   align-items: center;
+}
+.reveal .slides section.visual-slide h2::after {
+  bottom: -4px;
 }
 .reveal .slides .story-figure {
   margin: 0;
@@ -57,8 +60,16 @@
 }
 .reveal .slides .story-cover .story-visual { height: 300px; margin: 25px 0 30px; }
 .reveal .slides .storyline { display: flex; justify-content: space-between; gap: 30px; }
-.reveal .slides .storyline > span { flex: 1; padding: 16px 0; border-top: 2px solid var(--line); color: var(--teal); font-size: 27px; }
-.reveal .slides .storyline small { display: block; margin-top: 9px; font-size: 21px; color: var(--mist); }
+.reveal .slides .storyline > span {
+  flex: 1;
+  padding: 16px 0;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #9333ea 0%, #f43f5e 75%, transparent 100%) 1;
+  color: var(--violet);
+  font-size: 27px;
+  font-weight: 600;
+}
+.reveal .slides .storyline small { display: block; margin-top: 9px; font-size: 21px; font-weight: 400; color: var(--mist); }
 .reveal .slides .story-closing { text-align: center; padding-top: 70px; }
 .reveal .slides .story-closing h1 { font: 700 80px/1.15 'Space Grotesk', Inter, sans-serif; }
 .reveal .slides .story-closing .story-visual { height: 220px; margin: 28px 0 20px; }
@@ -124,12 +135,12 @@
   50% { opacity: .55; transform: scale(1.12); }
 }
 @keyframes teal-breathe {
-  0%, 100% { filter: drop-shadow(0 0 0 #2ee6c500); }
-  50% { filter: drop-shadow(0 0 10px #2ee6c577); }
+  0%, 100% { filter: drop-shadow(0 0 0 #a855f700); }
+  50% { filter: drop-shadow(0 0 11px #a855f780); }
 }
 @keyframes coral-breathe {
-  0%, 100% { filter: drop-shadow(0 0 0 #ff6b5e00); }
-  50% { filter: drop-shadow(0 0 10px #ff6b5e66); }
+  0%, 100% { filter: drop-shadow(0 0 0 #f43f5e00); }
+  50% { filter: drop-shadow(0 0 11px #f43f5e77); }
 }
 
 /* Entrance animations triggered cleanly whenever a slide becomes active. */

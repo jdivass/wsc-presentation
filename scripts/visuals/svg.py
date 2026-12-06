@@ -4,12 +4,15 @@ from html import escape
 TEAL = '#2ee6c5'
 CORAL = '#ff6b5e'
 AMBER = '#ffc24b'
-SKY = '#5aa9ff'
-FOAM = '#e8f3fb'
-MIST = '#9fb9cf'
-NAVY = '#0b2744'
-LINE = '#1d4a72'
-DEEP = '#03101d'
+SKY = '#60a5fa'
+VIOLET = '#c4b5fd'
+PURPLE = '#a855f7'
+ROSE = '#fb7185'
+FOAM = '#eef2ff'
+MIST = '#a5b4d4'
+NAVY = '#0b1936'
+LINE = '#2c3f73'
+DEEP = '#050b1c'
 
 
 def num(value):
@@ -45,7 +48,8 @@ class Canvas:
             classes.append(cls)
         cls_attr = f' class="{" ".join(classes)}"' if classes else ''
         style_attr = f' style="animation-delay:{delay:.2f}s"' if delay is not None else ''
-        self.raw(f'<rect{cls_attr}{style_attr} x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}" stroke="{stroke}" stroke-width="2"{dashed}/>')
+        opacity_attr = ' fill-opacity="0.68"' if fill == NAVY else (' fill-opacity="0.82"' if fill == DEEP else '')
+        self.raw(f'<rect{cls_attr}{style_attr} x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}"{opacity_attr} stroke="{stroke}" stroke-width="2"{dashed}/>')
 
     def line(self, x1, y1, x2, y2, color=LINE, width=3, dash=None, arrow=False, cls=None, delay=None):
         dashed = f' stroke-dasharray="{dash}"' if dash else ''
@@ -103,15 +107,15 @@ class Canvas:
             delay = (self._ship_idx * 0.37) % 2.4
             self._ship_idx += 1
         self.raw(f'<g class="ship-hull" style="animation-delay:{-delay:.2f}s">')
-        self.raw(f'<line class="ship-wake" x1="-18" y1="98" x2="26" y2="98" stroke="{TEAL}" stroke-width="3" stroke-linecap="round"/>')
+        self.raw(f'<line class="ship-wake" x1="-18" y1="98" x2="26" y2="98" stroke="{VIOLET}" stroke-width="3" stroke-linecap="round"/>')
         self.raw(f'<path d="M10 70 H210 L188 104 H32 Z" fill="{color}" stroke="{color}" stroke-width="1" stroke-linejoin="round"/>')
-        self.raw('<rect x="150" y="22" width="34" height="48" rx="3" fill="#cfe2f1" stroke="#cfe2f1" stroke-width="2"/>')
+        self.raw('<rect x="150" y="22" width="34" height="48" rx="3" fill="#cfd8f6" stroke="#cfd8f6" stroke-width="2"/>')
         self.raw(f'<rect x="156" y="28" width="22" height="8" rx="0" fill="{NAVY}" stroke="{NAVY}" stroke-width="2"/>')
         if loaded:
-            for xx, yy, c in [(30, 46, CORAL), (56, 46, TEAL), (82, 46, AMBER), (108, 46, SKY), (43, 22, TEAL), (69, 22, CORAL), (95, 22, SKY)]:
+            for xx, yy, c in [(30, 46, CORAL), (56, 46, TEAL), (82, 46, AMBER), (108, 46, SKY), (43, 22, PURPLE), (69, 22, ROSE), (95, 22, SKY)]:
                 self.raw(f'<rect x="{xx}" y="{yy}" width="24" height="24" rx="1" fill="{c}" stroke="{c}" stroke-width="2"/>')
         else:
-            self.raw(f'<rect x="30" y="58" width="24" height="12" rx="1" fill="{TEAL}" stroke="{TEAL}" stroke-width="2"/>')
+            self.raw(f'<rect x="30" y="58" width="24" height="12" rx="1" fill="{PURPLE}" stroke="{PURPLE}" stroke-width="2"/>')
         self.raw('</g>')
 
     def ship(self, x, y, width=100, loaded=True, color=FOAM, drift=0, dur=4.6):

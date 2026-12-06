@@ -20,7 +20,7 @@ def bench():
         x = (i % 5) * 282
         y = (i // 5) * 165
         c.rect(x, y, 265, 147, cls='svg-pop', delay=0.06 + i * 0.04)
-        c.text(x + 18, y + 30, key, 22, TEAL, 600)
+        c.text(x + 18, y + 30, key, 22, VIOLET, 600)
         points = [(x + 45, y + 80), (x + 130, y + 50), (x + 220, y + 85)]
         for a, b in [(0, 1), (1, 2), (0, 2)]:
             is_hit = key in ['a1', 'a5', 'a7', 'a8', 'h3'] and b == 2
@@ -34,7 +34,7 @@ def bench():
         if key == 'a6':
             c.cross(x + 130, y + 83, r=7)
         c.text(x + 132, y + 130, label, 19, MIST, anchor='middle')
-    c.text(20, 370, 'Every scenario uses its own disruption-free baseline', 26, TEAL, 600)
+    c.text(20, 370, 'Every scenario uses its own disruption-free baseline', 26, VIOLET, 600)
     c.rect(20, 403, 370, 47, MIST, MIST, 5, cls='bar-x', delay=0.42)
     c.rect(390, 403, 970, 47, TEAL, TEAL, 5, cls='bar-x', delay=0.54)
     c.flow_dot('M30 426 H1350', DEEP, r=5, dur=5.6)
@@ -46,7 +46,7 @@ def bench():
 
 def method():
     c = Canvas('method', 'The robust score penalizes average loss, variability and worst-case distance. Changes pass sensitive-case tests and then all scenarios with another seed before adoption.')
-    c.text(25, 35, 'A good average is only part of the score', 28, TEAL, 600)
+    c.text(25, 35, 'A good average is only part of the score', 28, VIOLET, 600)
     c.line(110, 155, 1250, 155, MIST, 3, arrow=True, delay=0.14)
     for idx, x in enumerate([200, 270, 330, 355, 410, 500, 570, 660, 920]):
         c.circle(x, 155, 9, CORAL if x == 920 else SKY, cls='svg-pop', delay=0.18 + idx * 0.04)
@@ -66,12 +66,12 @@ def method():
         (1140, 'Adopt', 'Only after checks'),
     ]
     for i, (x, title, subtitle) in enumerate(nodes):
-        c.rect(x, 335, 250, 120, stroke=TEAL if title == 'Adopt' else LINE, cls='svg-pop svg-glow-pulse' if title == 'Adopt' else 'svg-pop', delay=0.30 + i * 0.08)
-        c.text(x + 125, 381, title, 27, TEAL, 600, 'middle')
+        c.rect(x, 335, 250, 120, stroke=PURPLE if title == 'Adopt' else LINE, cls='svg-pop svg-glow-pulse' if title == 'Adopt' else 'svg-pop', delay=0.30 + i * 0.08)
+        c.text(x + 125, 381, title, 27, ROSE if title == 'Adopt' else VIOLET, 600, 'middle')
         c.text(x + 125, 423, subtitle, 21, MIST, anchor='middle')
         if x < 1140:
-            c.line(x + 253, 395, x + 280, 395, TEAL, 2, arrow=True, delay=0.34 + i * 0.08)
-    c.flow_dot('M125 395 H1265', TEAL, r=5, dur=5.2)
+            c.line(x + 253, 395, x + 280, 395, PURPLE, 2, arrow=True, delay=0.34 + i * 0.08)
+    c.flow_dot('M125 395 H1265', ROSE, r=5, dur=5.2)
     return c.finish()
 
 

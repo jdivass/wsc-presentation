@@ -33,8 +33,8 @@ def challenge():
         (710, '3', 'Book the cargo', 'Which services reach the destination?'),
         (1050, '4', 'Replan a booking', 'Is a better connection available?'),
     ]):
-        c.circle(x + 25, 365, 22, DEEP, TEAL, cls='svg-pop', delay=0.24 + idx * 0.10)
-        c.text(x + 25, 373, n, 23, TEAL, 600, 'middle')
+        c.circle(x + 25, 365, 22, DEEP, PURPLE, cls='svg-pop', delay=0.24 + idx * 0.10)
+        c.text(x + 25, 373, n, 23, VIOLET, 600, 'middle')
         c.text(x + 60, 373, label, 24, FOAM, 600)
         # Keep the explanation short enough for the quarter-width column.
         if n == '3':
@@ -42,9 +42,9 @@ def challenge():
         if n == '4':
             detail = 'Is there a better connection?'
         c.text(x + 5, 420, detail, 21, MIST)
-    c.tag(30, 20, '20 ports', width=200, delay=0.10)
-    c.tag(255, 20, '9 services', width=200, delay=0.18)
-    c.tag(480, 20, '41 vessels', width=200, delay=0.26)
+    c.tag(30, 20, '20 ports', color=VIOLET, width=200, delay=0.10)
+    c.tag(255, 20, '9 services', color=VIOLET, width=200, delay=0.18)
+    c.tag(480, 20, '41 vessels', color=ROSE, width=200, delay=0.26)
     c.text(1370, 49, 'SIMULATED NETWORK', 19, MIST, anchor='end')
     return c.finish()
 
@@ -53,7 +53,7 @@ def observations():
     c = Canvas('observations', 'Four observations: visible future disruptions, uneven vessel gaps, 3.5 percent utilization, and cargo stalled by failed bookings.')
     for i, (x, y) in enumerate([(0, 0), (720, 0), (0, 260), (720, 260)]):
         c.rect(x, y, 680, 230, cls='svg-fade-in', delay=0.10 + i * 0.08)
-    c.text(25, 35, '01  We can see disruptions ahead', 25, TEAL, 600)
+    c.text(25, 35, '01  We can see disruptions ahead', 25, VIOLET, 600)
     c.line(40, 125, 635, 125, MIST, 3, arrow=True, delay=0.18)
     c.rect(420, 80, 160, 65, CORAL, CORAL, 8, cls='svg-glow-coral')
     c.text(500, 120, 'Event', 24, DEEP, 600, 'middle')
@@ -63,14 +63,14 @@ def observations():
     c.text(160, 174, 'Prepare now', 23, TEAL, anchor='middle')
     c.text(500, 174, 'Starts later', 23, MIST, anchor='middle')
 
-    c.text(745, 35, '02  Seven-day releases ≠ even gaps', 25, TEAL, 600)
+    c.text(745, 35, '02  Seven-day releases ≠ even gaps', 25, ROSE, 600)
     c.line(760, 150, 1360, 150, LINE, 3, cls='svg-draw', delay=0.22)
     for x, drift, dur in [(770, 10, 3.8), (850, 12, 4.1), (940, 10, 3.6), (1240, 24, 5.2)]:
         c.ship(x, 90, 95, drift=drift, dur=dur)
     c.text(900, 194, '0.4-day gap', 23, AMBER, anchor='middle')
     c.text(1150, 194, 'up to 7 days', 23, AMBER, anchor='middle')
 
-    c.text(25, 295, '03  Timing matters more than capacity', 25, TEAL, 600)
+    c.text(25, 295, '03  Timing matters more than capacity', 25, VIOLET, 600)
     # A 200-cell hold: exactly seven filled cells represents 3.5%.
     for i in range(200):
         c.rect(
@@ -86,7 +86,7 @@ def observations():
     c.text(470, 392, '3.5%', 54, TEAL, 700)
     c.text(470, 430, 'utilization', 23, MIST)
 
-    c.text(745, 295, '04  Failed bookings can stop cargo', 25, TEAL, 600)
+    c.text(745, 295, '04  Failed bookings can stop cargo', 25, ROSE, 600)
     c.container(765, 352, 65)
     c.line(850, 375, 1010, 375, AMBER, 4, arrow=True, delay=0.30)
     c.flow_dot('M850 375 H1005', AMBER, r=5, dur=2.4)
@@ -149,7 +149,7 @@ def starting_point():
 def principles():
     c = Canvas('principles', 'Generality adapts to different networks, anticipation acts before an event, and safe failure bypasses only the failed component.')
     for i, t in enumerate(['GENERALITY', 'ANTICIPATION', 'SAFE FAILURE']):
-        c.text(220 + i * 480, 35, t, 26, TEAL, 600, 'middle')
+        c.text(220 + i * 480, 35, t, 26, VIOLET if i != 1 else ROSE, 600, 'middle')
     # Same reasoning applied to two differently labelled networks.
     for idx, (dx, dy, names) in enumerate([(30, 115, ['A', 'B', 'C']), (210, 255, ['X', 'Y', 'Z'])]):
         for a, b in [((dx + 25, dy + 25), (dx + 175, dy + 25)), ((dx + 175, dy + 25), (dx + 90, dy + 100)), ((dx + 90, dy + 100), (dx + 25, dy + 25))]:
@@ -182,17 +182,17 @@ def principles():
 
 def architecture():
     c = Canvas('architecture', 'One configuration and shared state support six components. A tracking or route failure also disables live prediction and clears routing trees.')
-    c.tag(525, 0, 'One configuration', width=350, delay=0.08)
-    c.line(700, 44, 700, 100, TEAL, 3, arrow=True, delay=0.16)
-    c.rect(390, 105, 620, 110, stroke=TEAL, cls='svg-pop', delay=0.22)
-    c.text(700, 150, 'SHARED NETWORK STATE', 30, TEAL, 600, 'middle')
+    c.tag(525, 0, 'One configuration', color=VIOLET, width=350, delay=0.08)
+    c.line(700, 44, 700, 100, PURPLE, 3, arrow=True, delay=0.16)
+    c.rect(390, 105, 620, 110, stroke=PURPLE, cls='svg-pop', delay=0.22)
+    c.text(700, 150, 'SHARED NETWORK STATE', 30, VIOLET, 600, 'middle')
     c.text(700, 187, 'Routes · disruptions · vessel movements · caches', 22, MIST, anchor='middle')
     labels = ['Initialization', 'Route changes', 'Tracking', 'Cargo routing', 'Replanning', 'Spacing']
     for i, label in enumerate(labels):
         x = 15 + i * 233
         branch = f'M700 215 V245 H{x + 105} V280'
         c.path(branch, LINE, 2, cls='svg-draw', delay=0.28 + i * 0.05)
-        c.flow_dot(branch, CORAL if label == 'Tracking' else TEAL, r=4, dur=3.8, begin=-i * 0.6)
+        c.flow_dot(branch, CORAL if label == 'Tracking' else VIOLET, r=4, dur=3.8, begin=-i * 0.6)
         color = CORAL if label == 'Tracking' else SKY
         c.rect(x, 285, 210, 65, stroke=color, cls='svg-pop', delay=0.34 + i * 0.05)
         c.text(x + 105, 325, label, 22, color, 600, 'middle')
@@ -210,7 +210,7 @@ def versions():
     c = Canvas('versions', 'The original general strategy routes cargo by arrival time, version two spaces vessels, and version three improves recovery by spacing lightly loaded vessels.')
     for i, (title, label) in enumerate([('ORIGINAL', 'Route by arrival time'), ('VERSION 2', 'Space the fleet'), ('VERSION 3', 'Recover after disruption')]):
         x = i * 475
-        c.text(x + 220, 45, title, 25, TEAL, 600, 'middle')
+        c.text(x + 220, 45, title, 25, VIOLET if i < 2 else ROSE, 600, 'middle')
         c.text(x + 220, 440, label, 24, MIST, anchor='middle')
     c.path('M30 315 L195 145 L400 315', TEAL, 5, cls='svg-draw', delay=0.16)
     c.flow_dot('M30 315 L195 145 L400 315', AMBER, r=6, dur=3.8)

@@ -4,7 +4,7 @@ from .svg import *
 
 def understanding():
     c = Canvas('understanding', 'A port is fully closed only when all berth-closure windows overlap. Route intervals come from loop duration divided by the number of vessels.')
-    c.text(30, 35, 'Read closure windows by berth', 27, TEAL, 600)
+    c.text(30, 35, 'Read closure windows by berth', 27, ROSE, 600)
     for i, (start, end) in enumerate([(220, 620), (330, 730), (440, 650)]):
         y = 100 + i * 85
         c.text(25, y + 28, f'Berth {i + 1}', 23, MIST)
@@ -16,7 +16,7 @@ def understanding():
     c.text(530, 365, 'Port closed', 24, CORAL, 600, 'middle')
     c.text(170, 445, 'One berth closed ≠ the whole port closed', 25, MIST)
 
-    c.text(1090, 35, 'Read the service loop', 27, TEAL, 600, 'middle')
+    c.text(1090, 35, 'Read the service loop', 27, VIOLET, 600, 'middle')
     loop = 'M940 160 Q1100 40 1270 160 Q1360 290 1120 330 Q900 300 940 160'
     c.path(loop, SKY, 4, cls='svg-draw', delay=0.22)
     # Three vessels circulate evenly around the service loop (static fallbacks preserve their three loop positions).
@@ -42,7 +42,7 @@ def detours():
         c.port(x, y, n, below=y != 112)
     c.container(40, 180, 55)
     c.tag(430, 171, 'Existing legs only', width=410, delay=0.34)
-    c.text(1290, 120, 'Dijkstra', 29, TEAL, 600, 'middle')
+    c.text(1290, 120, 'Dijkstra', 29, VIOLET, 600, 'middle')
     c.text(1290, 157, 'avoids slow legs', 20, MIST, anchor='middle')
     c.text(1290, 184, 'and closed ports', 20, MIST, anchor='middle')
     c.line(50, 397, 600, 397, MIST, 3, arrow=True, delay=0.28)
@@ -61,7 +61,7 @@ def detours():
 def prediction():
     c = Canvas('prediction', 'Observed arrivals and departures update predictions. Cargo catches the first feasible vessel; inaccurate predictions trigger the average model.')
     c.rect(15, 15, 340, 210, cls='svg-pop', delay=0.10)
-    c.text(40, 53, 'LEARN FROM MOVEMENTS', 22, TEAL, 600)
+    c.text(40, 53, 'LEARN FROM MOVEMENTS', 22, VIOLET, 600)
     c.ship(45, 75, 105, drift=14, dur=4.0)
     c.text(165, 105, 'Arrival', 25, FOAM, 600)
     c.text(165, 138, 'Learn queue delay', 19, MIST)
@@ -71,7 +71,7 @@ def prediction():
     c.line(365, 130, 460, 130, TEAL, 4, arrow=True, delay=0.22)
     c.flow_dot('M365 130 H455', TEAL, r=4, dur=2.2)
 
-    c.text(500, 45, 'Project port calls up to 200 days ahead', 28, TEAL, 600)
+    c.text(500, 45, 'Project port calls up to 200 days ahead', 28, VIOLET, 600)
     c.line(500, 210, 1350, 210, MIST, 3, arrow=True, delay=0.26)
     c.container(545, 143, 45)
     c.line(570, 190, 570, 275, AMBER, 2)
@@ -183,7 +183,7 @@ def spacing():
     c.line(400, 113, 1100, 113, CORAL, 3, arrow=True, delay=0.26)
     c.text(745, 95, 'Cargo waits for the next vessel', 24, CORAL, anchor='middle')
 
-    c.text(25, 225, 'After: spread service across the route cycle', 28, TEAL, 600)
+    c.text(25, 225, 'After: spread service across the route cycle', 28, VIOLET, 600)
     c.line(60, 330, 1325, 330, LINE, 4, cls='svg-draw', delay=0.30)
     for x_from, x_to in [(60, 60), (165, 410), (270, 760), (1150, 1110)]:
         c.shift_ship(x_from, x_to, 260, 105, dur=8.0)
@@ -209,7 +209,7 @@ def recovery():
     c.ship(1195, 95, 145, drift=10, dur=4.8)
     c.text(1270, 235, '+40 days', 27, MIST, 600, 'middle')
 
-    c.text(20, 310, 'RESPONSE: spread light vessels; protect the heavily loaded vessel', 26, TEAL, 600)
+    c.text(20, 310, 'RESPONSE: spread light vessels; protect the heavily loaded vessel', 26, VIOLET, 600)
     c.line(50, 425, 1360, 425, LINE, 4, cls='svg-draw', delay=0.32)
     c.ship(40, 350, 155, drift=18, dur=4.6)
     for x_from, x_to in [(250, 290), (365, 490), (480, 690), (595, 890), (710, 1090), (825, 1270)]:

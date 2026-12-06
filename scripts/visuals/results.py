@@ -77,7 +77,7 @@ def common(summaries):
     c = Canvas('common-results', 'Eleven common combinations: average loss improves minus 16.67 to minus 28.62 to minus 42.73. Worst-case loss improves plus 48.05 to plus 40.54 to minus 4.27.')
     for j, (key, title, lo, hi) in enumerate([('mean_11', 'AVERAGE LOSS', -50, 10), ('worst_11', 'WORST CASE', -15, 55)]):
         start = j * 720
-        c.text(start + 320, 35, title, 27, TEAL, 600, 'middle')
+        c.text(start + 320, 35, title, 27, VIOLET if j == 0 else ROSE, 600, 'middle')
         y = lambda v: 355 - (v - lo) / (hi - lo) * 260
         c.line(start + 50, y(0), start + 620, y(0), MIST, 2, '6 7')
         c.text(start + 625, y(0) + 7, '0', 21, MIST)
@@ -126,7 +126,7 @@ def lessons():
         ('LEARN FROM THE WORST', 'Inspect individual departures'),
     ]):
         x = i * 475
-        c.text(x + 220, 40, title, 25, TEAL, 600, 'middle')
+        c.text(x + 220, 40, title, 25, VIOLET if i != 2 else ROSE, 600, 'middle')
         c.text(x + 220, 450, sub, 24, MIST, anchor='middle')
     for x, y in [(45, 195), (200, 125), (360, 225), (160, 340)]:
         c.line(200, 230, x, y, SKY, 3, cls='svg-draw', delay=0.18)
@@ -153,7 +153,7 @@ def lessons():
 def limitations():
     c = Canvas('limitations', 'Results are from simulation. Recovery still loses about 17 points between measured days 120 and 210. Only four of ten scenarios have more than one seed.')
     c.rect(0, 40, 420, 380, cls='svg-pop', delay=0.10)
-    c.text(210, 88, 'SIMULATION', 27, TEAL, 600, 'middle')
+    c.text(210, 88, 'SIMULATION', 27, VIOLET, 600, 'middle')
     c.path('M50 230 L195 145 L340 260 L140 330 Z', SKY, 4, cls='svg-draw', delay=0.20)
     c.flow_dot('M50 230 L195 145 L340 260 L140 330 Z', TEAL, r=5, dur=5.0)
     for x, y in [(50, 230), (195, 145), (340, 260), (140, 330)]:
@@ -168,7 +168,7 @@ def limitations():
     c.text(535, 340, 'Day 120', 23, MIST, anchor='middle')
     c.text(805, 340, 'Day 210', 23, MIST, anchor='middle')
 
-    c.text(1180, 85, 'Seed coverage', 27, TEAL, 600, 'middle')
+    c.text(1180, 85, 'Seed coverage', 27, VIOLET, 600, 'middle')
     for i in range(10):
         x = 1020 + (i % 5) * 75
         y = 160 + (i // 5) * 100
@@ -180,7 +180,7 @@ def limitations():
 
 def next_steps():
     c = Canvas('next-steps', 'Next experiments: sweep the light-vessel threshold from 0.3 to 0.7, test zero post-disruption protection, and validate every scenario with two seeds.')
-    c.text(20, 35, '01  Nearly empty threshold', 28, TEAL, 600)
+    c.text(20, 35, '01  Nearly empty threshold', 28, VIOLET, 600)
     c.line(70, 125, 1330, 125, MIST, 3, cls='svg-draw', delay=0.14)
     c.flow_dot('M70 125 H1330', TEAL, r=6, dur=5.4)
     for i, v in enumerate([.3, .4, .5, .6, .7]):
@@ -191,13 +191,13 @@ def next_steps():
         c.text(x, 171, f'{v:.1f}', 25, TEAL if v == .5 else MIST, 600, 'middle')
     c.text(700, 91, 'Delivered: 0.5 × usual load', 23, TEAL, anchor='middle')
 
-    c.text(20, 255, '02  Recovery protection', 28, TEAL, 600)
+    c.text(20, 255, '02  Recovery protection', 28, ROSE, 600)
     c.tag(40, 292, '¼ cycle', AMBER, 230, delay=0.30)
     c.line(290, 314, 440, 314, TEAL, 3, arrow=True, delay=0.38)
     c.flow_dot('M290 314 H435', TEAL, r=5, dur=2.5)
     c.tag(465, 292, 'Test zero', TEAL, 230, delay=0.44)
 
-    c.text(790, 255, '03  Two seeds for every scenario', 28, TEAL, 600)
+    c.text(790, 255, '03  Two seeds for every scenario', 28, VIOLET, 600)
     for i, label in enumerate(['r2', 'a1', 'a2', 'a3', 'a5', 'a6', 'a7', 'a8', 'h2', 'h3']):
         x = 800 + i * 59
         c.text(x, 305, label, 18, MIST, anchor='middle')
