@@ -22,7 +22,8 @@
         5
       ],
       "file": "content/slides/welcome.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "Winter Simulation Conference · Simulation Challenge 2026"
     },
     {
       "id": "challenge",
@@ -36,7 +37,8 @@
         4
       ],
       "file": "content/slides/challenge.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "01 · Problem · The challenge"
     },
     {
       "id": "observations",
@@ -53,7 +55,8 @@
         4
       ],
       "file": "content/slides/observations.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "01 · Problem · Key observations"
     },
     {
       "id": "loss",
@@ -67,7 +70,8 @@
         4
       ],
       "file": "content/slides/loss.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "01 · Problem · Evaluation metric"
     },
     {
       "id": "starting-point",
@@ -83,7 +87,8 @@
         5
       ],
       "file": "content/slides/starting-point.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "02 · Development · Starting point"
     },
     {
       "id": "principles",
@@ -100,7 +105,8 @@
         6
       ],
       "file": "content/slides/principles.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "02 · Development · Design principles"
     },
     {
       "id": "architecture",
@@ -113,7 +119,8 @@
         6
       ],
       "file": "content/slides/architecture.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "02 · Development · System architecture"
     },
     {
       "id": "versions",
@@ -129,7 +136,8 @@
         12
       ],
       "file": "content/slides/versions.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "02 · Development · Strategy evolution"
     },
     {
       "id": "understanding",
@@ -145,7 +153,7 @@
       ],
       "file": "content/slides/understanding.html",
       "appendix": false,
-      "stage": "01 · Understand the network"
+      "stage": "03 · Strategy · Understand the network"
     },
     {
       "id": "detours",
@@ -159,7 +167,7 @@
       ],
       "file": "content/slides/detours.html",
       "appendix": false,
-      "stage": "01 · Understand the network"
+      "stage": "03 · Strategy · Proactive detours"
     },
     {
       "id": "prediction",
@@ -176,7 +184,7 @@
       ],
       "file": "content/slides/prediction.html",
       "appendix": false,
-      "stage": "02 · Predict vessel movements"
+      "stage": "03 · Strategy · Predict vessel movements"
     },
     {
       "id": "routing",
@@ -190,7 +198,7 @@
       ],
       "file": "content/slides/routing.html",
       "appendix": false,
-      "stage": "03 · Route cargo"
+      "stage": "03 · Strategy · Earliest-arrival routing"
     },
     {
       "id": "replanning",
@@ -204,7 +212,7 @@
       ],
       "file": "content/slides/replanning.html",
       "appendix": false,
-      "stage": "03 · Route cargo"
+      "stage": "03 · Strategy · Dynamic replanning"
     },
     {
       "id": "berths",
@@ -218,7 +226,7 @@
       ],
       "file": "content/slides/berths.html",
       "appendix": false,
-      "stage": "04 · Manage vessels"
+      "stage": "03 · Strategy · Berth priority"
     },
     {
       "id": "spacing",
@@ -233,7 +241,7 @@
       ],
       "file": "content/slides/spacing.html",
       "appendix": false,
-      "stage": "04 · Manage vessels"
+      "stage": "03 · Strategy · Fleet spacing"
     },
     {
       "id": "recovery",
@@ -249,7 +257,7 @@
       ],
       "file": "content/slides/recovery.html",
       "appendix": false,
-      "stage": "04 · Manage vessels"
+      "stage": "03 · Strategy · Post-disruption recovery"
     },
     {
       "id": "bench",
@@ -264,7 +272,8 @@
         11
       ],
       "file": "content/slides/bench.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Experiments · Test bench"
     },
     {
       "id": "method",
@@ -279,7 +288,8 @@
         14
       ],
       "file": "content/slides/method.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Experiments · Validation method"
     },
     {
       "id": "experiments",
@@ -296,7 +306,8 @@
         12
       ],
       "file": "content/slides/experiments.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Experiments · Rejected trials"
     },
     {
       "id": "accepted",
@@ -312,7 +323,8 @@
         12
       ],
       "file": "content/slides/accepted.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "04 · Experiments · Accepted combination"
     },
     {
       "id": "reference-results",
@@ -328,7 +340,8 @@
         13
       ],
       "file": "content/slides/reference-results.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Reference scenario"
     },
     {
       "id": "scenario-results",
@@ -341,7 +354,8 @@
         13
       ],
       "file": "content/slides/scenario-results.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Disruption scenarios"
     },
     {
       "id": "summary",
@@ -354,7 +368,8 @@
         13
       ],
       "file": "content/slides/summary.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · All 15 comparisons"
     },
     {
       "id": "common-results",
@@ -367,7 +382,8 @@
         13
       ],
       "file": "content/slides/common-results.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Common benchmark"
     },
     {
       "id": "robust-results",
@@ -380,7 +396,8 @@
         13
       ],
       "file": "content/slides/robust-results.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Robust score"
     },
     {
       "id": "lessons",
@@ -398,7 +415,8 @@
         14
       ],
       "file": "content/slides/lessons.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Key takeaways"
     },
     {
       "id": "limitations",
@@ -411,7 +429,8 @@
         14
       ],
       "file": "content/slides/limitations.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Limitations"
     },
     {
       "id": "next-steps",
@@ -424,7 +443,8 @@
         14
       ],
       "file": "content/slides/next-steps.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Next steps"
     },
     {
       "id": "closing",
@@ -438,7 +458,8 @@
         14
       ],
       "file": "content/slides/closing.html",
-      "appendix": false
+      "appendix": false,
+      "stage": "05 · Results · Closing"
     },
     {
       "id": "backup-index",
@@ -451,7 +472,8 @@
         12
       ],
       "file": "content/appendix/backup-index.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Index"
     },
     {
       "id": "simulator-rules",
@@ -463,7 +485,8 @@
         4
       ],
       "file": "content/appendix/simulator-rules.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Simulator rules"
     },
     {
       "id": "base-network",
@@ -474,7 +497,8 @@
         3
       ],
       "file": "content/appendix/base-network.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Base network"
     },
     {
       "id": "round-two-events",
@@ -485,7 +509,8 @@
         5
       ],
       "file": "content/appendix/round-two-events.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Round 2 events"
     },
     {
       "id": "parameters-routing",
@@ -498,7 +523,8 @@
         10
       ],
       "file": "content/appendix/parameters-routing.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Routing parameters"
     },
     {
       "id": "parameters-spacing",
@@ -511,7 +537,8 @@
         10
       ],
       "file": "content/appendix/parameters-spacing.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Spacing parameters"
     },
     {
       "id": "scenarios-a",
@@ -523,7 +550,8 @@
         11
       ],
       "file": "content/appendix/scenarios-a.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Test scenarios I"
     },
     {
       "id": "scenarios-b",
@@ -534,7 +562,8 @@
         11
       ],
       "file": "content/appendix/scenarios-b.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Test scenarios II"
     },
     {
       "id": "all-experiments",
@@ -546,7 +575,8 @@
         13
       ],
       "file": "content/appendix/all-experiments.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Experiment log"
     },
     {
       "id": "results-a",
@@ -558,7 +588,8 @@
         13
       ],
       "file": "content/appendix/results-a.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Complete results I"
     },
     {
       "id": "results-b",
@@ -570,7 +601,8 @@
         13
       ],
       "file": "content/appendix/results-b.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Complete results II"
     },
     {
       "id": "development",
@@ -581,7 +613,8 @@
         12
       ],
       "file": "content/appendix/development.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Development timeline"
     },
     {
       "id": "delivery",
@@ -595,7 +628,8 @@
         14
       ],
       "file": "content/appendix/delivery.html",
-      "appendix": true
+      "appendix": true,
+      "stage": "06 · Technical backup · Delivery & reproducibility"
     }
   ],
   "speaker_starts": {

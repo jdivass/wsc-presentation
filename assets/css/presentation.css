@@ -180,22 +180,35 @@ table.t td{padding:16px 18px;text-align:right;border-bottom:1px solid #ffffff14}
 @keyframes drop{0%{transform:translateY(-220px);opacity:0}25%{opacity:1}55%,100%{transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.w,.pop{opacity:1;transform:none}.slide.active{clip-path:none}}
 
-/* Preserve the 1600 × 900 artwork inside Reveal's slide canvas. */
+/* Preserve the 1600 × 900 artwork inside Reveal's 2D slide stacks. */
 .reveal { background:linear-gradient(155deg,#050b1c 0%,#081738 48%,#050a18 100%); }
 .reveal .slides { text-align:left; }
+.reveal .slides > section.slide-stack { width:1600px; height:900px; padding:0; box-sizing:border-box; }
 .reveal .slides section.slide { width:1600px; height:900px; padding:84px 110px 120px; box-sizing:border-box; }
 
-/* Directional ocean-drift transition when changing slides. */
-html:not(.static-motion) .reveal:not(.overview) .slides > section.slide {
+/* Directional transitions: horizontal between speaker sections, vertical within a section. */
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack {
   transition: opacity .52s cubic-bezier(.22,1,.36,1), transform .58s cubic-bezier(.22,1,.36,1) !important;
 }
-html:not(.static-motion) .reveal:not(.overview) .slides > section.slide.past {
-  transform: translate3d(-56px, 0, 0) scale(.985) !important;
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack.past {
+  transform: translate3d(-64px, 0, 0) scale(.985) !important;
 }
-html:not(.static-motion) .reveal:not(.overview) .slides > section.slide.future {
-  transform: translate3d(56px, 0, 0) scale(.985) !important;
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack.future {
+  transform: translate3d(64px, 0, 0) scale(.985) !important;
 }
-html:not(.static-motion) .reveal:not(.overview) .slides > section.slide.present {
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack.present {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack > section.slide {
+  transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .56s cubic-bezier(.22,1,.36,1) !important;
+}
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack > section.slide.past {
+  transform: translate3d(0, -52px, 0) scale(.985) !important;
+}
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack > section.slide.future {
+  transform: translate3d(0, 52px, 0) scale(.985) !important;
+}
+html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack > section.slide.present {
   transform: translate3d(0, 0, 0) scale(1) !important;
 }
 
@@ -203,7 +216,7 @@ html:not(.static-motion) .reveal:not(.overview) .slides > section.slide.present 
 .reveal .controls button:hover { color:var(--rose); }
 .reveal .progress { background:#ffffff14; color:var(--crimson); height:4px; }
 .reveal .progress span { background:linear-gradient(90deg,#7c3aed 0%,#c084fc 50%,#f43f5e 100%); }
-.reveal .slide-number { color:var(--mist); background:transparent; }
+.reveal .slide-number { color:var(--mist); background:transparent; right:128px; bottom:18px; }
 
 /* Layout extensions with deep sea-blue, violet and crimson accents. */
 .reveal { font-family:Inter,system-ui,sans-serif; font-size:24px; color:var(--foam); }

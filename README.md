@@ -86,7 +86,9 @@ python3 -m http.server 8000
 
 Open <http://localhost:8000/>. The build generates `index.html` so the server root opens the presentation. The existing `presentation_blind_round_EN.html` URL also works.
 
-- **Left / Right / Space**: navigate.
+- **Left / Right**: move between speaker sections (Omar, Andrés, Julián, Alejandro, Marcelo and Technical backup).
+- **Down / Up**: move within the current section's slides.
+- **Space**: advance sequentially through the deck.
 - **S**: speaker view with the script, slide previews and timer; allow its popup.
 - **F**: fullscreen.
 - **Esc**: overview.
@@ -127,7 +129,7 @@ index.html                       Generated deck served at the site root
 presentation_blind_round_EN.html  Identical generated deck at the original URL
 ```
 
-Edit the source fragments, manifest or data, then run `make build`. Do not edit the generated deck or the two generated speaking documents directly. Main notes are attached by paragraph ID in `content/script.json`; technical notes come from `content/backup-script.json`. The build also refreshes the README's detailed participant slide list. Technical report page references appear on each slide and in its notes. Chart values and complete result tables are generated from `content/results.json`.
+Edit the source fragments, manifest or data, then run `make build`. Do not edit the generated deck or the two generated speaking documents directly. Main notes are attached by paragraph ID in `content/script.json`; technical notes come from `content/backup-script.json`. The build also refreshes the README's detailed participant slide list. Technical report page references are retained in the private speaker notes. Chart values and complete result tables are generated from `content/results.json`.
 
 Route diagrams and fleet drawings are schematic. The booking and berth examples use illustrative values, explicitly labelled below the figures. The recovery diagram distinguishes the reported departure pattern from a schematic spacing response. The backup network table supplies complete service loops.
 
