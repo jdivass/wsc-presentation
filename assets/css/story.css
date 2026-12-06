@@ -67,7 +67,244 @@
 /* Override the earlier per-slide SVG heights for the new drawings. */
 #prediction.visual-slide .story-visual,
 #detours.visual-slide .story-visual { height: 500px; }
+
+/* Slide-change choreography across main and technical backup slides. */
+@keyframes slide-kicker-in {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-rise-in {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-pop-in {
+  from { opacity: 0; transform: scale(.78); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes svg-stroke-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes svg-bar-x {
+  from { opacity: .25; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes svg-bar-y {
+  from { opacity: .25; transform: scaleY(0); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes svg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Continuous ambient animations while viewing a slide. */
+@keyframes ship-rock {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-3.5px) rotate(-1.9deg); }
+  70% { transform: translateY(2px) rotate(1.5deg); }
+}
+@keyframes ship-wake-pulse {
+  0%, 100% { opacity: .25; transform: scaleX(.65) translateX(4px); }
+  50% { opacity: .75; transform: scaleX(1.15) translateX(-6px); }
+}
+@keyframes dash-march {
+  to { stroke-dashoffset: -44; }
+}
+@keyframes port-sonar {
+  0% { opacity: .75; transform: scale(1); }
+  85%, 100% { opacity: 0; transform: scale(2.15); }
+}
+@keyframes cargo-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes alert-throb {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(1.12); }
+}
+@keyframes teal-breathe {
+  0%, 100% { filter: drop-shadow(0 0 0 #2ee6c500); }
+  50% { filter: drop-shadow(0 0 10px #2ee6c577); }
+}
+@keyframes coral-breathe {
+  0%, 100% { filter: drop-shadow(0 0 0 #ff6b5e00); }
+  50% { filter: drop-shadow(0 0 10px #ff6b5e66); }
+}
+
+/* Entrance animations triggered cleanly whenever a slide becomes active. */
+html:not(.static-motion) .reveal:not(.overview) .slide.active > .kicker {
+  animation: slide-kicker-in .5s cubic-bezier(.22, 1, .36, 1) .03s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active > h2,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-title h1,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-closing h1 {
+  animation: slide-rise-in .62s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-title img {
+  animation: slide-pop-in .65s cubic-bezier(.3, 1.5, .5, 1) .05s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-title p {
+  animation: slide-rise-in .62s cubic-bezier(.22, 1, .36, 1) .15s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-visual {
+  animation: slide-rise-in .68s cubic-bezier(.22, 1, .36, 1) .14s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .visual-takeaway,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-closing .lead {
+  animation: slide-rise-in .62s cubic-bezier(.22, 1, .36, 1) .28s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .visual-detail,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .caption,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-closing .team,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .story-closing .appendix-link {
+  animation: slide-rise-in .62s cubic-bezier(.22, 1, .36, 1) .36s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .storyline > span {
+  animation: slide-rise-in .58s cubic-bezier(.22, 1, .36, 1) both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .storyline > span:nth-child(1) { animation-delay: .24s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.active .storyline > span:nth-child(2) { animation-delay: .31s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.active .storyline > span:nth-child(3) { animation-delay: .38s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.active .storyline > span:nth-child(4) { animation-delay: .45s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.active .storyline > span:nth-child(5) { animation-delay: .52s; }
+
+/* Backup slide table & index grid entrance choreography. */
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t thead,
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t caption {
+  animation: slide-rise-in .5s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr {
+  animation: slide-rise-in .48s cubic-bezier(.22, 1, .36, 1) .18s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(2) { animation-delay: .22s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(3) { animation-delay: .26s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(4) { animation-delay: .30s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(5) { animation-delay: .34s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(6) { animation-delay: .38s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(7) { animation-delay: .42s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active table.t tbody tr:nth-child(n+8) { animation-delay: .46s; }
+
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a {
+  animation: slide-rise-in .5s cubic-bezier(.22, 1, .36, 1) .14s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(2) { animation-delay: .17s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(3) { animation-delay: .20s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(4) { animation-delay: .23s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(5) { animation-delay: .26s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(6) { animation-delay: .29s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(7) { animation-delay: .32s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(8) { animation-delay: .35s; }
+html:not(.static-motion) .reveal:not(.overview) .slide.appendix.active .backup-grid a:nth-child(n+9) { animation-delay: .38s; }
+
+/* SVG element entrance + live motion rules (scoped to active/leaving slides). */
+.story-visual .ship-hull,
+.story-visual .ship-wake,
+.story-visual .port-ping,
+.story-visual .svg-bob,
+.story-visual .svg-alert-pulse,
+.story-visual .svg-pop,
+.story-visual .bar-x,
+.story-visual .bar-x-right,
+.story-visual .bar-y-up,
+.story-visual .bar-y-down {
+  transform-box: fill-box;
+}
+.story-visual .ship-hull { transform-origin: center 80%; }
+.story-visual .ship-wake { transform-origin: right center; opacity: 0; }
+.story-visual .port-ping { transform-origin: center; opacity: 0; }
+.story-visual .svg-bob,
+.story-visual .svg-alert-pulse,
+.story-visual .svg-pop { transform-origin: center; }
+.story-visual .bar-x { transform-origin: left center; }
+.story-visual .bar-x-right { transform-origin: right center; }
+.story-visual .bar-y-up { transform-origin: center bottom; }
+.story-visual .bar-y-down { transform-origin: center top; }
+
+html:not(.static-motion) .reveal:not(.overview) .slide.active .motion-actor,
+html:not(.static-motion) .reveal:not(.overview) .slide.leaving .motion-actor {
+  opacity: 1;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .motion-actor.route-pulse,
+html:not(.static-motion) .reveal:not(.overview) .slide.leaving .motion-actor.route-pulse {
+  opacity: .92;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .static-fallback,
+html:not(.static-motion) .reveal:not(.overview) .slide.leaving .static-fallback {
+  opacity: 0;
+}
+
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: svg-stroke-draw .85s cubic-bezier(.22, 1, .36, 1) .2s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-x,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-x-right {
+  animation: svg-bar-x .82s cubic-bezier(.22, 1, .36, 1) .22s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-y-up,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-y-down {
+  animation: svg-bar-y .82s cubic-bezier(.22, 1, .36, 1) .22s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-pop {
+  animation: slide-pop-in .58s cubic-bezier(.3, 1.45, .5, 1) .2s both;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-fade-in {
+  animation: svg-fade .55s ease .15s both;
+}
+
+/* Continuous ambient loops on the active slide. */
+html:not(.static-motion) .reveal:not(.overview) .slide.active .ship-hull,
+html:not(.static-motion) .reveal:not(.overview) .slide.leaving .ship-hull {
+  animation: ship-rock 2.9s ease-in-out infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .ship-wake,
+html:not(.static-motion) .reveal:not(.overview) .slide.leaving .ship-wake {
+  animation: ship-wake-pulse 2.2s ease-in-out infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-dash-flow,
+html:not(.static-motion) .reveal:not(.overview) .slide.leaving .svg-dash-flow {
+  animation: dash-march 2.4s linear infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .port-ping {
+  animation: port-sonar 2.8s cubic-bezier(.15, .6, .35, 1) infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-bob {
+  animation: cargo-bob 2.8s ease-in-out infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-alert-pulse {
+  animation: alert-throb 2s ease-in-out infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-glow-pulse {
+  animation: teal-breathe 3s ease-in-out infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-glow-coral {
+  animation: coral-breathe 2.6s ease-in-out infinite;
+}
+
+/* Combine entrance + continuous glow cleanly where elements have both classes. */
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-x.svg-glow-pulse,
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-x-right.svg-glow-pulse {
+  animation: svg-bar-x .82s cubic-bezier(.22, 1, .36, 1) .22s both, teal-breathe 3s ease-in-out 1.1s infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-y-down.svg-glow-pulse {
+  animation: svg-bar-y .82s cubic-bezier(.22, 1, .36, 1) .22s both, teal-breathe 3s ease-in-out 1.1s infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .bar-y-up.svg-glow-coral {
+  animation: svg-bar-y .82s cubic-bezier(.22, 1, .36, 1) .22s both, coral-breathe 2.6s ease-in-out 1.1s infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-pop.svg-glow-pulse {
+  animation: slide-pop-in .58s cubic-bezier(.3, 1.45, .5, 1) .2s both, teal-breathe 3s ease-in-out .9s infinite;
+}
+html:not(.static-motion) .reveal:not(.overview) .slide.active .svg-pop.svg-glow-coral {
+  animation: slide-pop-in .58s cubic-bezier(.3, 1.45, .5, 1) .2s both, coral-breathe 2.6s ease-in-out .9s infinite;
+}
+
 @media print {
   .story-visual { overflow: visible; }
   .visual-slide { break-inside: avoid; }
+  .motion-actor, .port-ping, .ship-wake { display: none !important; }
+  .static-fallback { opacity: 1 !important; }
 }
