@@ -1,12 +1,12 @@
 {
   "title": "The Blind Round · WSC 2026",
-  "script_duration": "20:00",
+  "script_duration": "15:00",
   "speakers": {
-    "Omar": "2:45",
-    "Andrés": "3:30",
-    "Julián": "6:00",
-    "Alejandro": "3:00",
-    "Marcelo": "4:45"
+    "Omar": "2:30",
+    "Andrés": "2:15",
+    "Julián": "4:30",
+    "Alejandro": "2:15",
+    "Marcelo": "3:30"
   },
   "slides": [
     {
@@ -15,7 +15,8 @@
       "speaker": "Omar",
       "script": [
         2,
-        3
+        3,
+        4
       ],
       "report_pages": [
         3,
@@ -27,10 +28,11 @@
     },
     {
       "id": "challenge",
-      "title": "Four decisions keep cargo moving",
+      "title": "Four controllable decisions in a discrete-event simulator",
       "speaker": "Omar",
       "script": [
-        4
+        5,
+        6
       ],
       "report_pages": [
         3,
@@ -42,14 +44,13 @@
     },
     {
       "id": "observations",
-      "title": "Four observations shaped our ideas",
+      "title": "Four network characteristics shaped our design",
       "speaker": "Omar",
       "script": [
-        5,
-        6,
         7,
         8,
-        9
+        9,
+        10
       ],
       "report_pages": [
         4
@@ -60,11 +61,13 @@
     },
     {
       "id": "loss",
-      "title": "Beat the disruption-free baseline",
+      "title": "Minimize Cumulative Resilience Loss (CRL)",
       "speaker": "Omar",
       "script": [
-        10,
-        11
+        11,
+        12,
+        13,
+        14
       ],
       "report_pages": [
         4
@@ -75,13 +78,13 @@
     },
     {
       "id": "starting-point",
-      "title": "A strategy that only recognized one scenario",
+      "title": "The Round 2 tailored strategy only recognized one scenario",
       "speaker": "Andrés",
       "script": [
-        13,
-        14,
-        15,
-        16
+        16,
+        17,
+        18,
+        19
       ],
       "report_pages": [
         5
@@ -92,13 +95,13 @@
     },
     {
       "id": "principles",
-      "title": "Three principles for an unknown network",
+      "title": "Three design principles for an unknown network",
       "speaker": "Andrés",
       "script": [
-        17,
-        18,
-        19,
-        20
+        20,
+        21,
+        22,
+        23
       ],
       "report_pages": [
         5,
@@ -110,10 +113,12 @@
     },
     {
       "id": "architecture",
-      "title": "Shared knowledge. Independent failure switches.",
+      "title": "Shared network state and independent fallback switches",
       "speaker": "Andrés",
       "script": [
-        21
+        24,
+        25,
+        26
       ],
       "report_pages": [
         6
@@ -124,11 +129,12 @@
     },
     {
       "id": "versions",
-      "title": "From routing to spacing to recovery",
+      "title": "Three internal development versions for Round 3",
       "speaker": "Andrés",
       "script": [
-        22,
-        23
+        27,
+        28,
+        29
       ],
       "report_pages": [
         6,
@@ -141,12 +147,13 @@
     },
     {
       "id": "understanding",
-      "title": "When is a port actually closed?",
+      "title": "Partial berth closures versus full port closures",
       "speaker": "Julián",
       "script": [
-        25,
-        26,
-        27
+        31,
+        32,
+        33,
+        34
       ],
       "report_pages": [
         7
@@ -157,10 +164,11 @@
     },
     {
       "id": "detours",
-      "title": "Sail around the delay, before it begins",
+      "title": "Proactive service detours around slowed sailing legs",
       "speaker": "Julián",
       "script": [
-        28
+        35,
+        36
       ],
       "report_pages": [
         7
@@ -171,12 +179,12 @@
     },
     {
       "id": "prediction",
-      "title": "Predict the vessel the cargo can catch",
+      "title": "Live vessel prediction with an accuracy safeguard",
       "speaker": "Julián",
       "script": [
-        29,
-        30,
-        31
+        37,
+        38,
+        39
       ],
       "report_pages": [
         7,
@@ -188,10 +196,11 @@
     },
     {
       "id": "routing",
-      "title": "The earliest arrival can require a transfer",
+      "title": "Earliest-arrival cargo routing across services",
       "speaker": "Julián",
       "script": [
-        32
+        40,
+        41
       ],
       "report_pages": [
         8
@@ -202,10 +211,11 @@
     },
     {
       "id": "replanning",
-      "title": "A better connection must earn the change",
+      "title": "Arrival-time hysteresis for cargo replanning",
       "speaker": "Julián",
       "script": [
-        33
+        42,
+        43
       ],
       "report_pages": [
         8
@@ -216,10 +226,11 @@
     },
     {
       "id": "berths",
-      "title": "Which vessel should take the free berth?",
+      "title": "Composite priority score for berth allocation",
       "speaker": "Julián",
       "script": [
-        34
+        44,
+        45
       ],
       "report_pages": [
         8
@@ -230,10 +241,11 @@
     },
     {
       "id": "spacing",
-      "title": "Spread departures to reduce waiting",
+      "title": "Temporal headway adjustments for vessel spacing",
       "speaker": "Julián",
       "script": [
-        35
+        46,
+        47
       ],
       "report_pages": [
         8,
@@ -245,12 +257,12 @@
     },
     {
       "id": "recovery",
-      "title": "The worst case revealed a nearly empty convoy",
+      "title": "Post-disruption recovery via light-vessel spacing",
       "speaker": "Julián",
       "script": [
-        36,
-        37,
-        38
+        48,
+        49,
+        50
       ],
       "report_pages": [
         9
@@ -261,11 +273,12 @@
     },
     {
       "id": "bench",
-      "title": "Ten different ways to challenge the strategy",
+      "title": "Ten-scenario benchmark over 500 simulation days",
       "speaker": "Alejandro",
       "script": [
-        40,
-        41
+        52,
+        53,
+        54
       ],
       "report_pages": [
         10,
@@ -277,11 +290,11 @@
     },
     {
       "id": "method",
-      "title": "A change has to survive more than one test",
+      "title": "Internal robust score and validation workflow",
       "speaker": "Alejandro",
       "script": [
-        42,
-        43
+        55,
+        56
       ],
       "report_pages": [
         11,
@@ -293,14 +306,11 @@
     },
     {
       "id": "experiments",
-      "title": "A gain in one scenario can hide a loss in another",
+      "title": "Single-scenario gains can hide losses elsewhere",
       "speaker": "Alejandro",
       "script": [
-        44,
-        45,
-        46,
-        47,
-        48
+        57,
+        58
       ],
       "report_pages": [
         12
@@ -311,12 +321,11 @@
     },
     {
       "id": "accepted",
-      "title": "The combination makes the difference",
+      "title": "Combined recovery mechanisms drive the v3 breakthrough",
       "speaker": "Alejandro",
       "script": [
-        49,
-        50,
-        51
+        59,
+        60
       ],
       "report_pages": [
         9,
@@ -328,12 +337,12 @@
     },
     {
       "id": "reference-results",
-      "title": "Each version improves the reference case",
+      "title": "Reference scenario: progressive CRL reduction",
       "speaker": "Marcelo",
       "script": [
-        53,
-        54,
-        55
+        62,
+        63,
+        64
       ],
       "report_pages": [
         5,
@@ -345,10 +354,11 @@
     },
     {
       "id": "scenario-results",
-      "title": "The improvement holds under different disruptions",
+      "title": "CRL reductions hold across contrasting disruptions",
       "speaker": "Marcelo",
       "script": [
-        56
+        65,
+        66
       ],
       "report_pages": [
         13
@@ -359,10 +369,11 @@
     },
     {
       "id": "summary",
-      "title": "15 comparisons. 15 improvements.",
+      "title": "Set A · All 15 scenario–seed combinations (v2 vs v3)",
       "speaker": "Marcelo",
       "script": [
-        57
+        67,
+        68
       ],
       "report_pages": [
         13
@@ -373,10 +384,10 @@
     },
     {
       "id": "common-results",
-      "title": "Every version improves the worst case",
+      "title": "Set B · 11 common combinations across v1, v2 and v3",
       "speaker": "Marcelo",
       "script": [
-        58
+        69
       ],
       "report_pages": [
         13
@@ -387,10 +398,10 @@
     },
     {
       "id": "robust-results",
-      "title": "Consistency wins on the seven-case bench",
+      "title": "Set C · Robust score on the seven-scenario team bench",
       "speaker": "Marcelo",
       "script": [
-        59
+        70
       ],
       "report_pages": [
         13
@@ -401,13 +412,10 @@
     },
     {
       "id": "lessons",
-      "title": "Three ideas to carry forward",
+      "title": "Three takeaways supported by the benchmark",
       "speaker": "Marcelo",
       "script": [
-        60,
-        61,
-        62,
-        63
+        71
       ],
       "report_pages": [
         5,
@@ -420,10 +428,10 @@
     },
     {
       "id": "limitations",
-      "title": "Where the evidence is still limited",
+      "title": "Evidence boundaries and remaining recovery cost",
       "speaker": "Marcelo",
       "script": [
-        64
+        72
       ],
       "report_pages": [
         14
@@ -434,10 +442,10 @@
     },
     {
       "id": "next-steps",
-      "title": "Three experiments to run next",
+      "title": "Three proposed experiments for future validation",
       "speaker": "Marcelo",
       "script": [
-        65
+        73
       ],
       "report_pages": [
         14
@@ -451,8 +459,8 @@
       "title": "Simulate to sail better",
       "speaker": "Marcelo",
       "script": [
-        66,
-        67
+        74,
+        75
       ],
       "report_pages": [
         14
@@ -463,7 +471,7 @@
     },
     {
       "id": "backup-index",
-      "title": "Technical backup",
+      "title": "Technical backup index",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -477,7 +485,7 @@
     },
     {
       "id": "simulator-rules",
-      "title": "Simulator callbacks and timing rules",
+      "title": "Simulator callbacks, dynamics and units",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -490,7 +498,7 @@
     },
     {
       "id": "base-network",
-      "title": "Base network: 20 ports, 9 services, 41 vessels",
+      "title": "Base network: 20 ports, 37 berths, 9 services, 41 vessels",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -502,7 +510,7 @@
     },
     {
       "id": "round-two-events",
-      "title": "The known Round 2 scenario",
+      "title": "Official Round 2 disruption schedule and tailored baseline",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -514,7 +522,7 @@
     },
     {
       "id": "parameters-routing",
-      "title": "Delivered parameters: prediction and routing",
+      "title": "Delivered v3 parameters: prediction and cargo routing",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -528,7 +536,7 @@
     },
     {
       "id": "parameters-spacing",
-      "title": "Delivered parameters: vessel spacing",
+      "title": "Delivered v3 parameters: berth priority and vessel spacing",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -542,7 +550,7 @@
     },
     {
       "id": "scenarios-a",
-      "title": "Test bench: reference and team cases",
+      "title": "Benchmark scenarios I: reference and team cases a1–a5",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -555,7 +563,7 @@
     },
     {
       "id": "scenarios-b",
-      "title": "Test bench: changed networks and stress cases",
+      "title": "Benchmark scenarios II: team cases a6–a8 and stress cases h2–h3",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -567,7 +575,7 @@
     },
     {
       "id": "all-experiments",
-      "title": "Additional experiments and rejected combinations",
+      "title": "Ablation and rejected parameter experiments (seed 2026)",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -580,7 +588,7 @@
     },
     {
       "id": "results-a",
-      "title": "Complete results · reference and team cases",
+      "title": "Complete benchmark results I: CRL and completed TEU",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -593,7 +601,7 @@
     },
     {
       "id": "results-b",
-      "title": "Complete results · stress and additional seeds",
+      "title": "Complete benchmark results II: stress runs, seeds and sets A/B/C",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -606,7 +614,7 @@
     },
     {
       "id": "development",
-      "title": "Development from October 8 to delivery",
+      "title": "Round 3 development timeline and Git traceability",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -618,7 +626,7 @@
     },
     {
       "id": "delivery",
-      "title": "Delivery, reproducibility and working method",
+      "title": "Official Round 3 submission package and reproducibility",
       "speaker": "Technical backup",
       "script": [],
       "report_pages": [
@@ -634,9 +642,9 @@
   ],
   "speaker_starts": {
     "Omar": "0:00",
-    "Andrés": "2:45",
-    "Julián": "6:15",
-    "Alejandro": "12:15",
-    "Marcelo": "15:15"
+    "Andrés": "2:30",
+    "Julián": "4:45",
+    "Alejandro": "9:15",
+    "Marcelo": "11:30"
   }
 }

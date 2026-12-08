@@ -257,14 +257,17 @@ html:not(.static-motion) .reveal:not(.overview) .slides > section.slide-stack > 
 .reveal .slides .flow > span { color:var(--violet); font-size:40px; }
 .reveal .slides .steps { display:flex; gap:16px; margin:28px 0 40px; }
 .reveal .slides .steps span { flex:1; border-bottom:3px solid var(--violet); padding:18px 12px; font-size:23px; }
-.reveal .slides table.compact { font-size:23px; line-height:1.45; }
-.reveal .slides table.compact th,.reveal .slides table.compact td { padding:15px 18px; text-align:left; vertical-align:top; }
+.reveal .slides table.compact { font-size:21px; line-height:1.38; }
+.reveal .slides table.compact th,.reveal .slides table.compact td { padding:11px 15px; text-align:left; vertical-align:top; }
 .reveal .slides table.compact th { color:var(--violet); border-bottom-color:#a855f74d; }
 .reveal .slides table.results td:not(:first-child),.reveal .slides table.results th:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
 .reveal .slides table.results td:last-child { color:var(--teal); font-weight:600; }
-.reveal .slides table caption { text-align:left; color:var(--mist); font-size:18px; margin-bottom:20px; }
-.reveal .slides .dense table { font-size:18px; }
-.reveal .slides .dense td,.reveal .slides .dense th { padding:10px 14px; }
+.reveal .slides table caption { text-align:left; color:var(--mist); font-size:17px; margin-bottom:12px; }
+.reveal .slides .dense table { font-size:16.5px; line-height:1.28; }
+.reveal .slides .dense td,.reveal .slides .dense th { padding:7px 11px; }
+.reveal .slides section.slide.appendix { padding:46px 96px 56px; }
+.reveal .slides section.slide.appendix h2 { font-size:46px; line-height:1.1; margin-bottom:18px; }
+.reveal .slides section.slide.appendix .caption { font-size:18px; line-height:1.4; margin-top:14px; }
 .reveal .slides .backup-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
 .reveal .slides a { color:var(--violet); text-decoration:none; }
 .reveal .slides a:hover,.reveal .slides a:focus-visible { color:var(--rose); text-decoration:underline; }

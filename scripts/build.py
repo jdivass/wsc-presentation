@@ -56,13 +56,40 @@ def loss(value):
 
 
 def results_table(rows):
-    header = '<table class="t compact results"><caption>Loss by scenario and seed · report Table 9</caption><thead><tr>'
-    header += ''.join(f'<th scope="col">{x}</th>' for x in ['Scenario', 'Seed', 'Default', 'Original', 'v2', 'v3'])
+    header = (
+        '<div class="dense"><table class="t compact results">'
+        '<caption>Cumulative Resilience Loss — CRL (days), mean ATT (days) and completed cargo (TEU) by scenario ID and random seed</caption>'
+        '<thead><tr>'
+    )
+    cols = [
+        'Scenario ID',
+        'Seed (ID)',
+        'Default CRL (days)',
+        'v1 CRL (days)',
+        'v2 CRL (days)',
+        'v3 CRL (days)',
+        'v2 ATT (days)',
+        'v3 ATT (days)',
+        'v2 Cargo (TEU)',
+        'v3 Cargo (TEU)',
+    ]
+    header += ''.join(f'<th scope="col">{x}</th>' for x in cols)
     body = []
     for row in rows:
-        cells = [row['scenario'], str(row['seed'])] + [loss(row[k]) for k in ['default', 'original', 'v2', 'v3']]
+        cells = [
+            row['scenario'],
+            str(row['seed']),
+            loss(row['default']),
+            loss(row['original']),
+            loss(row['v2']),
+            f'<strong style="color:var(--teal)">{loss(row["v3"])}</strong>',
+            f'{row["v2_att"]:.2f}',
+            f'{row["v3_att"]:.2f}',
+            f'{row["v2_teu"]:,}',
+            f'{row["v3_teu"]:,}',
+        ]
         body.append('<tr>' + ''.join(f'<td>{x}</td>' for x in cells) + '</tr>')
-    return header + '</tr></thead><tbody>' + '\n'.join(body) + '</tbody></table>'
+    return header + '</tr></thead><tbody>' + '\n'.join(body) + '</tbody></table></div>'
 
 
 
@@ -92,7 +119,8 @@ def build():
     assert actual == expected, 'The script has missing, duplicated or reordered paragraphs'
     validate_storyline(deck, paragraphs)
     assert len(results) == 15 and len({(r['scenario'], r['seed']) for r in results}) == 15
-    assert all(r['v3'] < r['v2'] for r in results), 'Result data contradicts the 15/15 claim'
+    assert all(r['v3'] < r['v2'] for r in results), 'Result data contradicts the 15/15 CRL claim'
+    assert all(r['v3_teu'] > r['v2_teu'] for r in results), 'Result data contradicts the 15/15 completed TEU claim'
     replacements = {
         '{{results_a}}': results_table(results[:8]),
         '{{results_b}}': results_table(results[8:]),
