@@ -412,7 +412,7 @@
     },
     {
       "id": "lessons",
-      "title": "Key Takeaways",
+      "title": "Strategy Philosophy",
       "speaker": "Marcelo",
       "script": [
         71
@@ -424,7 +424,7 @@
       ],
       "file": "content/slides/lessons.html",
       "appendix": false,
-      "stage": "05 · Results · Key takeaways"
+      "stage": "05 · Results · Strategy philosophy"
     },
     {
       "id": "limitations",

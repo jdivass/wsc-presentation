@@ -56,7 +56,7 @@ The numbers below match the deck's slide counter. Links open the corresponding s
 | 23 | Marcelo | [All 15 Runs](http://localhost:8000/#/summary) |
 | 24 | Marcelo | [Common 11 Runs](http://localhost:8000/#/common-results) |
 | 25 | Marcelo | [Robustness Ranking](http://localhost:8000/#/robust-results) |
-| 26 | Marcelo | [Key Takeaways](http://localhost:8000/#/lessons) |
+| 26 | Marcelo | [Strategy Philosophy](http://localhost:8000/#/lessons) |
 | 27 | Marcelo | [Limitations](http://localhost:8000/#/limitations) |
 | 28 | Marcelo | [Next Experiments](http://localhost:8000/#/next-steps) |
 | 29 | Marcelo | [Simulate, Sail Better](http://localhost:8000/#/closing) |

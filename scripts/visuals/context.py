@@ -154,6 +154,7 @@ def architecture():
     c.line(700, 44, 700, 96, PURPLE, 3, arrow=True, delay=0.16)
     c.rect(420, 100, 560, 95, stroke=PURPLE, cls='svg-pop', delay=0.22)
     c.text(700, 158, 'SHARED STATE', 32, VIOLET, 600, 'middle')
+    c.text(700, 185, 'Routes · disruptions · vessel movements · caches', 20, MIST, anchor='middle')
     mods = [('Initialization', SKY), ('Detours', CORAL), ('Tracking', CORAL), ('Booking', TEAL), ('Replanning', TEAL), ('Spacing', TEAL)]
     for i, (label, color) in enumerate(mods):
         x = 15 + i * 233
