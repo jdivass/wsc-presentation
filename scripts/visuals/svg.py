@@ -187,13 +187,39 @@ class Canvas:
     def check(self, x, y, color=TEAL):
         self.path(f'M{x - 10} {y} l7 8 l17 -21', color, 4, cls='svg-draw', delay=0.45)
 
-    def axis(self, x1, x2, y, low, high, ticks):
+    def axis(self, x1, x2, y, low, high, ticks, title=None):
         self.line(x1, y, x2, y, MIST, 2)
         for t in ticks:
             x = x1 + (t - low) / (high - low) * (x2 - x1)
             self.line(x, y - 6, x, y + 6, MIST, 2)
-            self.text(x, y + 33, str(t).replace('-', '−'), 19, MIST, anchor='middle')
+            label = f'+{t}' if t > 0 else str(t).replace('-', '−')
+            self.text(x, y + 31, label, 19, MIST, anchor='middle')
+        if title:
+            self.text((x1 + x2) / 2, y + 62, title, 21, FOAM, 600, anchor='middle')
         return lambda v: x1 + (v - low) / (high - low) * (x2 - x1)
+
+    def y_axis(self, x, y_top, y_bottom, low, high, ticks, title=None, invert=False):
+        """Draw a vertical data axis. When invert=True, smaller values sit lower (e.g., negative CRL down)."""
+        self.line(x, y_top, x, y_bottom, MIST, 2)
+        mapper = (
+            (lambda v: y_top + (high - v) / (high - low) * (y_bottom - y_top))
+            if not invert
+            else (lambda v: y_top + (v - low) / (high - low) * (y_bottom - y_top))
+        )
+        for t in ticks:
+            yy = mapper(t)
+            self.line(x - 6, yy, x + 6, yy, MIST, 2)
+            label = f'+{t}' if t > 0 else str(t).replace('-', '−')
+            self.text(x - 12, yy + 6, label, 18, MIST, anchor='end')
+        if title:
+            ym = (y_top + y_bottom) / 2
+            tx = x - 64
+            self.raw(
+                f'<text x="{tx}" y="{ym:.1f}" fill="{FOAM}" font-family="Inter, sans-serif" '
+                f'font-size="20" font-weight="600" text-anchor="middle" '
+                f'transform="rotate(-90 {tx} {ym:.1f})">{escape(title)}</text>'
+            )
+        return mapper
 
     def finish(self):
         return '\n'.join(self.parts + ['</svg>'])

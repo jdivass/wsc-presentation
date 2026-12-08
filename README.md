@@ -1,22 +1,23 @@
-# WSC presentation
+# WSC 2026 presentation
 
-English Reveal.js presentation for Universidad del Valle de Guatemala. It preserves the original ocean palette, typography, translucent cards, shipping illustrations and animations.
+English Reveal.js presentation for Universidad del Valle de Guatemala (WSC Simulation Challenge 2026). It preserves the maritime ocean-blue, Shoegaze violet and crimson palette, typography, translucent cards, shipping illustrations, 2D speaker vertical stacks, and animations.
 
-The **29 main slides** follow the five speakers in the user-provided script revision dated November 29, 2026, with every spoken paragraph included once and in order in the speaker notes. The script allocates 20 minutes: Omar 2:45, Andrés 3:30, Julián 6:00, Alejandro 3:00 and Marcelo 4:45. Slides advance manually.
+The **29 main slides** follow the five speakers in order, with every spoken paragraph included once and in order in the speaker notes. The session format is **15:00 presentation + 5:00 Q&A** (`20:00` total): Omar 2:30, Andrés 2:15, Julián 4:30, Alejandro 2:15 and Marcelo 3:30. Slides advance manually.
 
-Every main slide now contains an explanatory SVG figure. Mechanisms are shown with route diagrams, departure timelines, booking comparisons, berth-priority contributions and before/after fleet spacing. Results use the reported data in charts. Illustrative times, scores and positions are labelled as examples; the speaker notes retain the full script.
+Every main slide contains a data-backed or explicitly labelled schematic/illustrative SVG figure with explicit physical or dimensionless units (`CRL (days)`, `ATT (days)`, `TEU`, `hours`, `nm`, `knots`, `simulation days`, `route cycles`, `×`).
 
-The **13 backup slides** cover the technical report's simulator rules, network, Round 2 events, delivered parameters, scenarios, experiments, complete results, development history and delivery. A linked index follows the closing slide.
+The **13 backup slides** cover the simulator rules and callbacks, base network distances and nominal cycles, official Round 2 events, delivered routing and spacing parameters, benchmark scenarios, ablations and rejected trials, complete CRL/ATT/TEU results, Round 3 development commit history, and official delivery packaging. A linked index follows the closing slide.
 
 ## Storyline and rehearsal schedule
 
 | Speaker | Slides | Focus | Starts | Planned duration |
 | --- | --- | --- | --- | --- |
-| Omar | 1–4 | Challenge, four observations, loss measure | 0:00 | 2:45 |
-| Andrés | 5–8 | Tailored starting point, principles, architecture, three versions | 2:45 | 3:30 |
-| Julián | 9–16 | Understand → predict → route cargo → manage vessels | 6:15 | 6:00 |
-| Alejandro | 17–20 | Test bench, method, rejected ideas, accepted combination | 12:15 | 3:00 |
-| Marcelo | 21–29 | Results, lessons, limitations, next steps, closing | 15:15 | 4:45 |
+| Omar | 1–4 | Challenge, four observations, CRL metric | 0:00 | 2:30 |
+| Andrés | 5–8 | Round 2 starting point, principles, architecture, v1–v3 | 2:30 | 2:15 |
+| Julián | 9–16 | Understand → predict → route cargo → manage vessels | 4:45 | 4:30 |
+| Alejandro | 17–20 | Test bench, robust score, rejected ideas, v3 synergy | 9:15 | 2:15 |
+| Marcelo | 21–29 | Sets A/B/C results, lessons, limitations, next steps, closing | 11:30 | 3:30 |
+| Q&A | 30–42 | Questions & technical backup slides | 15:00 | 5:00 |
 
 Speaker notes retain every spoken paragraph and handoff from the revised script. Each notes panel identifies its speaker's planned start and total slot. Timing is a rehearsal guide; slides advance manually.
 
@@ -31,49 +32,47 @@ The numbers below match the deck's slide counter. Links open the corresponding s
 | Slide | Participant | Title |
 | --- | --- | --- |
 | 1 | Omar | [The Blind Round](http://localhost:8000/#/welcome) |
-| 2 | Omar | [Four decisions keep cargo moving](http://localhost:8000/#/challenge) |
-| 3 | Omar | [Four observations shaped our ideas](http://localhost:8000/#/observations) |
-| 4 | Omar | [Beat the disruption-free baseline](http://localhost:8000/#/loss) |
-| 5 | Andrés | [A strategy that only recognized one scenario](http://localhost:8000/#/starting-point) |
-| 6 | Andrés | [Three principles for an unknown network](http://localhost:8000/#/principles) |
-| 7 | Andrés | [Shared knowledge. Independent failure switches.](http://localhost:8000/#/architecture) |
-| 8 | Andrés | [From routing to spacing to recovery](http://localhost:8000/#/versions) |
-| 9 | Julián | [When is a port actually closed?](http://localhost:8000/#/understanding) |
-| 10 | Julián | [Sail around the delay, before it begins](http://localhost:8000/#/detours) |
-| 11 | Julián | [Predict the vessel the cargo can catch](http://localhost:8000/#/prediction) |
-| 12 | Julián | [The earliest arrival can require a transfer](http://localhost:8000/#/routing) |
-| 13 | Julián | [A better connection must earn the change](http://localhost:8000/#/replanning) |
-| 14 | Julián | [Which vessel should take the free berth?](http://localhost:8000/#/berths) |
-| 15 | Julián | [Spread departures to reduce waiting](http://localhost:8000/#/spacing) |
-| 16 | Julián | [The worst case revealed a nearly empty convoy](http://localhost:8000/#/recovery) |
-| 17 | Alejandro | [Ten different ways to challenge the strategy](http://localhost:8000/#/bench) |
-| 18 | Alejandro | [A change has to survive more than one test](http://localhost:8000/#/method) |
-| 19 | Alejandro | [A gain in one scenario can hide a loss in another](http://localhost:8000/#/experiments) |
-| 20 | Alejandro | [The combination makes the difference](http://localhost:8000/#/accepted) |
-| 21 | Marcelo | [Each version improves the reference case](http://localhost:8000/#/reference-results) |
-| 22 | Marcelo | [The improvement holds under different disruptions](http://localhost:8000/#/scenario-results) |
-| 23 | Marcelo | [15 comparisons. 15 improvements.](http://localhost:8000/#/summary) |
-| 24 | Marcelo | [Every version improves the worst case](http://localhost:8000/#/common-results) |
-| 25 | Marcelo | [Consistency wins on the seven-case bench](http://localhost:8000/#/robust-results) |
-| 26 | Marcelo | [Three ideas to carry forward](http://localhost:8000/#/lessons) |
-| 27 | Marcelo | [Where the evidence is still limited](http://localhost:8000/#/limitations) |
-| 28 | Marcelo | [Three experiments to run next](http://localhost:8000/#/next-steps) |
-| 29 | Marcelo | [Simulate to sail better](http://localhost:8000/#/closing) |
+| 2 | Omar | [Four Decisions](http://localhost:8000/#/challenge) |
+| 3 | Omar | [Key Observations](http://localhost:8000/#/observations) |
+| 4 | Omar | [Resilience Loss (CRL)](http://localhost:8000/#/loss) |
+| 5 | Andrés | [Round 2 Limit](http://localhost:8000/#/starting-point) |
+| 6 | Andrés | [Design Principles](http://localhost:8000/#/principles) |
+| 7 | Andrés | [Modular Architecture](http://localhost:8000/#/architecture) |
+| 8 | Andrés | [Round 3 Versions](http://localhost:8000/#/versions) |
+| 9 | Julián | [Port Closures](http://localhost:8000/#/understanding) |
+| 10 | Julián | [Proactive Detours](http://localhost:8000/#/detours) |
+| 11 | Julián | [Arrival Prediction](http://localhost:8000/#/prediction) |
+| 12 | Julián | [Earliest-Arrival Routing](http://localhost:8000/#/routing) |
+| 13 | Julián | [Cargo Replanning](http://localhost:8000/#/replanning) |
+| 14 | Julián | [Berth Priority](http://localhost:8000/#/berths) |
+| 15 | Julián | [Vessel Spacing](http://localhost:8000/#/spacing) |
+| 16 | Julián | [Post-Disruption Recovery](http://localhost:8000/#/recovery) |
+| 17 | Alejandro | [Test Benchmark](http://localhost:8000/#/bench) |
+| 18 | Alejandro | [Robust Score](http://localhost:8000/#/method) |
+| 19 | Alejandro | [Rejected Trials](http://localhost:8000/#/experiments) |
+| 20 | Alejandro | [v3 Synergy](http://localhost:8000/#/accepted) |
+| 21 | Marcelo | [Reference Scenario](http://localhost:8000/#/reference-results) |
+| 22 | Marcelo | [Disruption Scenarios](http://localhost:8000/#/scenario-results) |
+| 23 | Marcelo | [All 15 Runs](http://localhost:8000/#/summary) |
+| 24 | Marcelo | [Common 11 Runs](http://localhost:8000/#/common-results) |
+| 25 | Marcelo | [Robustness Ranking](http://localhost:8000/#/robust-results) |
+| 26 | Marcelo | [Key Takeaways](http://localhost:8000/#/lessons) |
+| 27 | Marcelo | [Limitations](http://localhost:8000/#/limitations) |
+| 28 | Marcelo | [Next Experiments](http://localhost:8000/#/next-steps) |
+| 29 | Marcelo | [Simulate, Sail Better](http://localhost:8000/#/closing) |
 
 <!-- speaker-slides:end -->
 
-Slides **30–42** are shared technical backup for Q&A. They are outside the five speaking slots and the planned 20 minutes.
+Slides **30–42** are shared technical backup for the **5:00 Q&A** window following the **15:00** presentation.
 
 ### Separate speaking scripts
 
-- [Main presentation script](docs/presentation-script.txt): slides 1–29, organized by participant and slide, with planned start times, speaking slots and handoffs. It preserves the November 29 script's spoken wording.
-- [Technical backup script](docs/technical-backup-script.txt): slides 30–42, with a question prompt and explanatory speaking text for each slide. Use the relevant section during Q&A; it has no fixed speaker order or duration.
+- [Main presentation script](docs/presentation-script.txt): slides 1–29, organized by participant and slide, with planned start times, speaking slots and handoffs, incorporating audited units and definitions for TEU, ATT (`days`), CRL (`days`), official rounds (`Round 1`, `Round 2`, `Round 3`) vs. internal Round 3 development versions (`v1`, `v2`, `v3`), internal robust score `R (days)`, and experimental Sets A (15), B (11) and C (7).
+- [Technical backup script](docs/technical-backup-script.txt): slides 30–42, with a question prompt and unit-audited explanatory speaking text for each slide. Use the relevant section during Q&A; it has no fixed speaker order or duration.
 
-Both documents include slide links and report page references. The backup text is adapted from the technical report and is also available in Reveal's speaker view. The main talk focuses on the final round; the earlier Round 2 strategy supplies background. Original, v2 and v3 are development versions within the final-round work.
+Both documents include slide links and report page references. Official competition rounds were **Round 1**, **Round 2** (tailored strategy reaching `−4.43 days` CRL on the known 5-event schedule) and **Round 3** (blind evaluation on an unseen scenario). Within our Round 3 work, **v1**, **v2** and **v3** are internal iterations of the general strategy, and **v3** is our final Round 3 submission (`entrega-ronda3`, PR #4).
 
-The script contains approximately 2,449 words (whitespace count), about 18:50 at 130 words per minute before pauses and slide changes. Julián's 779 words use almost the full six-minute slot; rehearse that section closely. Report details supplement the talk, with fuller technical tables after the closing slide.
-
-The storyline review corrected the opening greeting, kept Marcelo's four principal strategies in spoken order with the earlier tailored strategy as a separate comparison, made prediction updates and spacing safeguards explicit, and clarified that the reported ~12-point loss concerns the period around Piraeus's closure. All 15 data rows were checked against report Table 9; reported summary values follow Table 10.
+The main script is calibrated for **15:00 of spoken presentation** (1,890 spoken words, ~126 words per minute across all five speakers: 120–132 wpm each) followed by **5:00 of Q&A**. All 15 benchmark rows in `content/results.json` were verified against `Tanktorm/Winter2Sim` (`resultados_nube/reporte.txt`, `resultados_nube/results.csv`, `AFINAR_R3.md`, `r3_bench.py`, and `response_strategies/r3_strategy.py` on branch `claude/kind-cori-b7g371`).
 
 ## Run
 
@@ -152,7 +151,7 @@ python3 scripts/build.py --check
 node --check assets/js/presentation.js
 ```
 
-The build checks script coverage and order, paragraph ownership, one uninterrupted block per speaker, planned start times, a 20-minute total, backup slides after the main talk, unique slide IDs, result rows, local assets, backup links and generated-file freshness. Freshness includes both speaking documents and the README participant slide list. Every backup slide must have a question prompt and technical speaking text. The build also checks that all 15 recorded v3 losses improve on v2, and that every main slide contains a valid SVG figure with an accessible description.
+The build checks script coverage and order, paragraph ownership, one uninterrupted block per speaker, planned start times, a 15-minute presentation total (+ 5 minutes Q&A), backup slides after the main talk, unique slide IDs, result rows, local assets, backup links and generated-file freshness. Freshness includes both speaking documents and the README participant slide list. Every backup slide must have a question prompt and technical speaking text. The build also checks that all 15 recorded v3 losses improve on v2, and that every main slide contains a valid SVG figure with an accessible description.
 
 Before presenting, verify keyboard navigation, small-window scaling, overview, speaker view and PDF layout in a browser with network access. Browser rendering and CDN loading could not be checked in the restricted editing environment.
 

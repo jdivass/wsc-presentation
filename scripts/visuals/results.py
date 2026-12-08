@@ -1,217 +1,181 @@
-"""Marcelo's reported results, with data-backed axes and clearly separated sets."""
+"""Marcelo's results (decluttered, data-backed axes)."""
 from .svg import *
 
 
 def reference(rows):
-    c = Canvas('reference-results', 'Reference scenario loss: default plus 34.57, original general minus 15.94, v2 minus 21.35 and v3 minus 28.61. The earlier tailored strategy reached minus 4.43.')
+    c = Canvas('reference-results', 'Round 2 reference r2, seed 2026, CRL in days: default plus 34.57, v1 minus 15.94, v2 minus 21.35, v3 minus 28.61; tailored minus 4.43.')
     row = next(r for r in rows if r['scenario'] == 'r2' and r['seed'] == 2026)
-    zero = 230
-    scale = 4.4
-    c.line(60, zero, 1340, zero, MIST, 2)
-    c.text(50, zero + 7, '0', 23, MIST, anchor='end')
-    for i, (x, key, label, col) in enumerate([
-        (200, 'default', 'Default', CORAL),
-        (530, 'original', 'Original general', SKY),
-        (860, 'v2', 'v2', SKY),
-        (1190, 'v3', 'v3', TEAL),
-    ]):
-        value = row[key]
-        end = zero - value * scale
-        bar_cls = 'bar-y-up' if value > 0 else ('bar-y-down svg-glow-pulse' if key == 'v3' else 'bar-y-down')
-        c.rect(x - 85, min(zero, end), 170, abs(value) * scale, col, col, 6, cls=bar_cls, delay=0.16 + i * 0.12)
-        c.text(x, end + (-20 if value > 0 else 45), num(value), 39, col, 700, 'middle')
-        c.text(x, 460, label, 27, FOAM, 600, 'middle')
-    tailored = zero + 4.43 * scale
-    c.line(60, tailored, 1340, tailored, AMBER, 2, '8 7')
-    c.text(690, 36, 'Earlier tailored solution: −4.43', 24, AMBER, anchor='middle')
-    c.text(30, 93, 'Worse', 21, CORAL)
-    c.text(30, 390, 'Better', 21, TEAL)
+    yy = c.y_axis(125, 40, 400, -35, 45, [-30, -15, 0, 15, 30, 45], title='CRL (days)')
+    zero = yy(0)
+    c.line(125, zero, 1355, zero, MIST, 2)
+    for i, (x, key, label, col) in enumerate([(300, 'default', 'Default', CORAL), (600, 'original', 'v1', SKY), (900, 'v2', 'v2', SKY), (1200, 'v3', 'v3', TEAL)]):
+        v = row[key]
+        end = yy(v)
+        cls = 'bar-y-up' if v > 0 else ('bar-y-down svg-glow-pulse' if key == 'v3' else 'bar-y-down')
+        c.rect(x - 80, min(zero, end), 160, abs(end - zero), col, col, 6, cls=cls, delay=0.16 + i * 0.12)
+        c.text(x, end + (-16 if v > 0 else 40), num(v), 34, col, 700, 'middle')
+        c.text(x, 465, label, 28, FOAM, 600, 'middle')
+    t = yy(-4.43)
+    c.line(125, t, 1355, t, AMBER, 2, '8 7')
+    c.text(1355, t - 10, 'Round 2 tailored −4.43', 21, AMBER, 600, anchor='end')
     return c.finish()
 
 
 def scenarios(rows):
-    c = Canvas('scenario-results', 'Same-scale loss comparison: hub closure plus 83.55 to minus 35.26, scarce fleet plus 17.42 to minus 108.86, and stress case plus 123.13 to minus 4.27. Stress-case v2 is plus 40.54.')
-    scale = c.axis(380, 1300, 425, -125, 140, [-100, -50, 0, 50, 100])
-    c.line(scale(0), 30, scale(0), 415, MIST, 2, '6 7')
-    for i, (key, label) in enumerate([('a2', 'Hub closure'), ('a3', 'Scarce fleet'), ('h3', 'Long closure + overlap')]):
-        y = 95 + i * 135
+    c = Canvas('scenario-results', 'Seed 2026 CRL in days: a2 plus 83.55 to minus 35.26; a3 plus 17.42 to minus 108.86; h3 plus 123.13 to minus 4.27.')
+    scale = c.axis(400, 1330, 410, -125, 140, [-100, -50, 0, 50, 100], title='CRL (days)')
+    c.line(scale(0), 30, scale(0), 402, MIST, 2, '6 7')
+    for i, (key, label) in enumerate([('a2', 'Hub closure'), ('a3', 'Scarce fleet'), ('h3', '40-day closure')]):
+        y = 90 + i * 118
         r = next(x for x in rows if x['scenario'] == key and x['seed'] == 2026)
-        c.text(10, y + 8, label, 27, FOAM, 600)
+        c.text(10, y + 9, label, 27, FOAM, 600)
         c.line(scale(r['default']), y, scale(r['v3']), y, LINE, 7, cls='svg-draw', delay=0.18 + i * 0.14)
         c.flow_dot(f'M{scale(r["default"]):.1f} {y} L{scale(r["v3"]):.1f} {y}', TEAL, r=5, dur=3.4, begin=-i * 1.1)
-        for version, color in [('default', CORAL), ('v3', TEAL)]:
-            x = scale(r[version])
-            if version == 'v3':
-                c.raw(f'<circle class="port-ping" cx="{x:.1f}" cy="{y}" r="12" fill="none" stroke="{TEAL}" stroke-width="2"/>')
-            c.circle(x, y, 11, color, cls='svg-pop', delay=0.24 + i * 0.14)
-            c.text(x, y - 25, num(r[version]), 29, color, 600, 'middle')
-        if key == 'h3':
-            c.circle(scale(r['v2']), y, 8, AMBER, cls='svg-pop', delay=0.52)
-            c.text(scale(r['v2']), y + 36, 'v2 ' + num(r['v2']), 23, AMBER, anchor='middle')
-    c.text(440, 495, '← better', 24, TEAL)
-    c.text(1300, 495, 'worse →', 24, CORAL, anchor='end')
+        for v, col in [('default', CORAL), ('v3', TEAL)]:
+            x = scale(r[v])
+            c.circle(x, y, 11, col, cls='svg-pop', delay=0.24 + i * 0.14)
+            c.text(x, y - 22, num(r[v]), 26, col, 700, 'middle')
+    c.circle(470, 495, 8, CORAL)
+    c.text(488, 503, 'Default', 22, MIST)
+    c.circle(640, 495, 8, TEAL)
+    c.text(658, 503, 'v3', 22, MIST)
     return c.finish()
 
 
 def all_runs(rows, summaries):
-    c = Canvas('summary', 'All 15 scenario-seed combinations improve from v2 to v3, with more delivered cargo in every case. Mean loss decreases from minus 24.00 to minus 39.43.')
-    c.text(15, 32, 'Each line is one scenario–seed comparison', 26, MIST)
+    c = Canvas('summary', 'Set A: all 15 scenario-seed combinations improve from v2 to v3; mean CRL minus 24.00 to minus 39.43 days.')
+    yy = c.y_axis(105, 40, 320, -115, 45, [-100, -50, 0, 40], title='CRL (days)')
+    c.line(105, yy(0), 1375, yy(0), MIST, 1.5, '5 7')
     for i, row in enumerate(rows):
-        x = 30 + i * 92
-        y = lambda v: 80 + (45 - v) / 160 * 240
-        c.line(x, y(row['v2']), x + 45, y(row['v3']), TEAL, 3, cls='svg-draw', delay=0.10 + i * 0.04)
-        c.circle(x, y(row['v2']), 5, MIST)
-        c.circle(x + 45, y(row['v3']), 6, TEAL, cls='svg-pop svg-glow-pulse', delay=0.16 + i * 0.04)
-        c.text(x + 20, 355, row['scenario'], 18, MIST, anchor='middle')
-        c.text(x + 20, 380, str(row['seed']), 17, MIST, anchor='middle')
-    c.tag(15, 420, '15 / 15 lower losses', width=360, delay=0.55)
-    c.tag(410, 420, '15 / 15 more delivered cargo', width=485, delay=0.63)
+        x = 128 + i * 83
+        c.line(x, yy(row['v2']), x + 36, yy(row['v3']), TEAL, 3, cls='svg-draw', delay=0.10 + i * 0.04)
+        c.circle(x, yy(row['v2']), 6, MIST)
+        c.circle(x + 36, yy(row['v3']), 7, TEAL, cls='svg-pop', delay=0.16 + i * 0.04)
+        c.text(x + 18, 355, row['scenario'], 18, FOAM, 600, anchor='middle')
+        c.text(x + 18, 378, str(row['seed'])[2:], 18, MIST, anchor='middle')
     s = summaries['mean_15']
-    c.text(1170, 438, 'Mean loss', 22, MIST, anchor='middle')
-    c.text(1170, 480, f'{num(s["v2"])} → {num(s["v3"])}', 35, TEAL, 700, 'middle')
-    c.text(1370, 32, 'Gray: v2 · teal: v3 · down is better', 22, TEAL, anchor='end')
+    c.tag(40, 425, '15/15 lower CRL', width=330, delay=0.55)
+    c.tag(400, 425, '15/15 more TEU', width=330, delay=0.63)
+    c.text(1100, 462, f'Mean {num(s["v2"])} → {num(s["v3"])} d', 32, TEAL, 700, 'middle')
+    c.circle(1180, 26, 7, MIST)
+    c.text(1195, 33, 'v2', 20, MIST)
+    c.circle(1260, 26, 7, TEAL)
+    c.text(1275, 33, 'v3', 20, TEAL)
     return c.finish()
 
 
 def common(summaries):
-    c = Canvas('common-results', 'Eleven common combinations: average loss improves minus 16.67 to minus 28.62 to minus 42.73. Worst-case loss improves plus 48.05 to plus 40.54 to minus 4.27.')
-    for j, (key, title, lo, hi) in enumerate([('mean_11', 'AVERAGE LOSS', -50, 10), ('worst_11', 'WORST CASE', -15, 55)]):
-        start = j * 720
-        c.text(start + 320, 35, title, 27, VIOLET if j == 0 else ROSE, 600, 'middle')
-        y = lambda v: 355 - (v - lo) / (hi - lo) * 260
-        c.line(start + 50, y(0), start + 620, y(0), MIST, 2, '6 7')
-        c.text(start + 625, y(0) + 7, '0', 21, MIST)
+    c = Canvas('common-results', 'Set B, 11 common combinations, shared CRL scale: mean minus 16.67, minus 28.62, minus 42.73; worst case plus 48.05, plus 40.54, minus 4.27 days.')
+    yy = c.y_axis(105, 78, 372, -50, 55, [-50, -25, 0, 25, 50], title='CRL (days)')
+    for j, (key, title, start, hcol) in enumerate([('mean_11', 'MEAN', 135, VIOLET), ('worst_11', 'WORST CASE', 775, ROSE)]):
+        c.text(start + 270, 42, title, 28, hcol, 700, 'middle')
+        c.line(start + 20, yy(0), start + 540, yy(0), MIST, 2, '6 7')
         data = summaries[key]
-        xs = [start + 100, start + 320, start + 540]
+        xs = [start + 80, start + 275, start + 470]
         vals = [data[k] for k in ['original', 'v2', 'v3']]
         for i in range(2):
-            c.line(xs[i], y(vals[i]), xs[i + 1], y(vals[i + 1]), TEAL, 4, cls='svg-draw', delay=0.20 + j * 0.16 + i * 0.22)
-        c.flow_dot(f'M{xs[0]} {y(vals[0]):.1f} L{xs[1]} {y(vals[1]):.1f} L{xs[2]} {y(vals[2]):.1f}', TEAL, r=5, dur=3.8, begin=-j * 1.4)
-        c.raw(f'<circle class="port-ping" cx="{xs[2]}" cy="{y(vals[2]):.1f}" r="12" fill="none" stroke="{TEAL}" stroke-width="2"/>')
-        for idx, (x, v, label) in enumerate(zip(xs, vals, ['Original', 'v2', 'v3'])):
-            c.circle(x, y(v), 10, TEAL if v < 0 else CORAL, cls='svg-pop', delay=0.16 + j * 0.16 + idx * 0.18)
-            c.text(x, y(v) - 24, num(v), 34, TEAL if v < 0 else CORAL, 700, 'middle')
-            c.text(x, 425, label, 25, FOAM, 600, 'middle')
-    c.text(700, 485, 'Same 11 combinations for all three versions · lower is better', 26, MIST, anchor='middle')
+            c.line(xs[i], yy(vals[i]), xs[i + 1], yy(vals[i + 1]), TEAL, 4, cls='svg-draw', delay=0.2 + j * 0.16 + i * 0.22)
+        c.flow_dot(f'M{xs[0]} {yy(vals[0]):.1f} L{xs[1]} {yy(vals[1]):.1f} L{xs[2]} {yy(vals[2]):.1f}', TEAL, r=5, dur=3.8, begin=-j * 1.4)
+        for idx, (x, v, label) in enumerate(zip(xs, vals, ['v1', 'v2', 'v3'])):
+            col = TEAL if v < 0 else CORAL
+            c.circle(x, yy(v), 10, col, cls='svg-pop', delay=0.16 + j * 0.16 + idx * 0.18)
+            off = 42 if (j == 1 and idx == 2) else -20
+            c.text(x, yy(v) + off, num(v), 29, col, 700, 'middle')
+            c.text(x, 425, label, 26, FOAM, 600, 'middle')
     return c.finish()
 
 
 def robust(summaries):
-    c = Canvas('robust-results', 'Reported robust scores on seven team cases: original minus 8.68, v2 minus 23.45, v3 minus 37.08. The best parallel alternative reports plus 4.18.')
-    scale = c.axis(370, 1330, 440, -40, 8, [-40, -30, -20, -10, 0])
-    c.line(scale(0), 10, scale(0), 425, MIST, 2, '6 7')
-    for i, (key, label, color) in enumerate([
-        ('original', 'Original general', SKY),
-        ('v2', 'Version 2', SKY),
-        ('v3', 'Version 3', TEAL),
-        ('parallel_alternative', 'Parallel alternative', CORAL),
-    ]):
-        y = 45 + i * 105
+    c = Canvas('robust-results', 'Set C robust score in days, seven team scenarios at seed 2026: v1 minus 8.68, v2 minus 23.45, v3 minus 37.08, internal Optuna benchmark plus 4.18.')
+    scale = c.axis(420, 1325, 420, -42, 10, [-40, -30, -20, -10, 0, 10], title='Robust score R (days)')
+    c.line(scale(0), 20, scale(0), 412, MIST, 2, '6 7')
+    for i, (key, label, color) in enumerate([('original', 'v1', SKY), ('v2', 'v2', SKY), ('v3', 'v3', TEAL), ('parallel_alternative', 'Optuna (internal)', CORAL)]):
+        y = 60 + i * 92
         v = summaries['robust_7'][key]
-        x = scale(v)
-        z = scale(0)
-        bar_cls = ('bar-x-right svg-glow-pulse' if key == 'v3' else 'bar-x-right') if v < 0 else 'bar-x'
-        c.text(15, y + 15, label, 27, FOAM, 600)
-        c.rect(min(x, z), y - 15, abs(x - z), 40, color, color, 5, cls=bar_cls, delay=0.16 + i * 0.12)
-        c.text(x - 15 if v < 0 else x + 15, y + 15, num(v), 31, color, 700, 'end' if v < 0 else 'start')
-    c.text(700, 490, 'Mean + variability penalty + worst-case penalty', 25, MIST, anchor='middle')
+        x, z = scale(v), scale(0)
+        cls = ('bar-x-right svg-glow-pulse' if key == 'v3' else 'bar-x-right') if v < 0 else 'bar-x'
+        c.text(15, y + 12, label, 27, FOAM, 600)
+        c.rect(min(x, z), y - 18, abs(x - z), 42, color, color, 5, cls=cls, delay=0.16 + i * 0.12)
+        c.text(x - 12 if v < 0 else x + 12, y + 12, num(v), 29, color, 700, 'end' if v < 0 else 'start')
     return c.finish()
 
 
 def lessons():
-    c = Canvas('lessons', 'Three lessons recalled visually: adapt to the current network, anticipate and revise the route, and inspect the worst case to discover almost-empty vessel bunching.')
-    for i, (title, sub) in enumerate([
-        ('GENERALITY', 'Read the network you have'),
-        ('ANTICIPATE + REVISE', 'Prepare, then update the plan'),
-        ('LEARN FROM THE WORST', 'Inspect individual departures'),
-    ]):
+    c = Canvas('lessons', 'Three lessons: read the network live, anticipate and revise, learn from the worst case.')
+    for i, (title, sub) in enumerate([('GENERALIZE', 'Read the live network'), ('ANTICIPATE', 'Act early, then revise'), ('WORST CASE', 'Reveals hidden failures')]):
         x = i * 475
-        c.text(x + 220, 40, title, 25, VIOLET if i != 2 else ROSE, 600, 'middle')
-        c.text(x + 220, 450, sub, 24, MIST, anchor='middle')
+        c.text(x + 220, 45, title, 28, VIOLET if i != 2 else ROSE, 700, 'middle')
+        c.text(x + 220, 450, sub, 25, FOAM, 600, anchor='middle')
     for x, y in [(45, 195), (200, 125), (360, 225), (160, 340)]:
         c.line(200, 230, x, y, SKY, 3, cls='svg-draw', delay=0.18)
         c.circle(x, y, 14, FOAM, cls='svg-pop', delay=0.28)
-    c.raw(f'<circle class="port-ping" cx="200" cy="230" r="27" fill="none" stroke="{TEAL}" stroke-width="2"/>')
     c.circle(200, 230, 27, TEAL, cls='svg-pop', delay=0.22)
-    c.path('M80 100 Q190 20 335 100', TEAL, 3, arrow=True, delay=0.34)
-
     c.path('M510 280 H890', CORAL, 3, '8 10')
     c.cross(695, 280, r=18)
-    detour_arc = 'M510 280 Q700 50 890 280'
-    c.path(detour_arc, TEAL, 5, arrow=True, delay=0.28)
-    c.sail_ship(detour_arc, 630, 125, 140, dur=7.6, begin=-3.5)
-
-    c.circle(1160, 235, 130, DEEP, SKY, cls='svg-pop', delay=0.32)
-    c.line(1255, 330, 1350, 425, SKY, 12)
+    arc = 'M510 280 Q700 50 890 280'
+    c.path(arc, TEAL, 5, arrow=True, delay=0.28)
+    c.sail_ship(arc, 630, 125, 140, dur=7.6, begin=-3.5)
+    c.circle(1160, 235, 126, DEEP, SKY, cls='svg-pop', delay=0.32)
+    c.line(1252, 327, 1345, 418, SKY, 12)
     c.ship(1035, 175, 125, drift=8, dur=4.4)
-    for x_from, x_to in [(1160, 1170), (1195, 1245)]:
-        c.shift_ship(x_from, x_to, 205, 70, loaded=False, dur=7.0)
-    c.text(1170, 300, 'Nearly empty', 23, AMBER, 600, 'middle')
+    for a, b in [(1160, 1170), (1195, 1245)]:
+        c.shift_ship(a, b, 205, 70, loaded=False, dur=7.0)
     return c.finish()
 
 
 def limitations():
-    c = Canvas('limitations', 'Results are from simulation. Recovery still loses about 17 points between measured days 120 and 210. Only four of ten scenarios have more than one seed.')
-    c.rect(0, 40, 420, 380, cls='svg-pop', delay=0.10)
-    c.text(210, 88, 'SIMULATION', 27, VIOLET, 600, 'middle')
-    c.path('M50 230 L195 145 L340 260 L140 330 Z', SKY, 4, cls='svg-draw', delay=0.20)
-    c.flow_dot('M50 230 L195 145 L340 260 L140 330 Z', TEAL, r=5, dur=5.0)
-    for x, y in [(50, 230), (195, 145), (340, 260), (140, 330)]:
+    c = Canvas('limitations', 'Limitations: simulation only, about 17 CRL days lost in h3 recovery between measured days 120 and 210, and 4 of 10 scenarios with multiple seeds.')
+    for i, (x, title, col) in enumerate([(0, 'SIMULATION', VIOLET), (485, 'RECOVERY COST', CORAL), (970, 'SEED COVERAGE', VIOLET)]):
+        c.rect(x, 20, 430, 430, cls='svg-pop', delay=0.1 + i * 0.06)
+        c.text(x + 215, 72, title, 26, col, 700, 'middle')
+    c.path('M55 225 L200 140 L345 255 L145 325 Z', SKY, 4, cls='svg-draw', delay=0.20)
+    c.flow_dot('M55 225 L200 140 L345 255 L145 325 Z', TEAL, r=5, dur=5.0)
+    for x, y in [(55, 225), (200, 140), (345, 255), (145, 325)]:
         c.circle(x, y, 9, FOAM, cls='svg-pop', delay=0.28)
-    c.text(210, 385, 'Evidence within tested conditions', 21, MIST, anchor='middle')
-
-    c.text(695, 85, 'Recovery still costs', 27, CORAL, 600, 'middle')
-    c.line(470, 300, 920, 300, MIST, 3)
-    c.rect(535, 170, 270, 130, CORAL, CORAL, 6, cls='bar-y-up svg-glow-coral', delay=0.28)
-    c.text(670, 222, '≈17 points', 37, DEEP, 700, 'middle')
-    c.text(670, 263, 'lost during recovery', 20, DEEP, anchor='middle')
-    c.text(535, 340, 'Day 120', 23, MIST, anchor='middle')
-    c.text(805, 340, 'Day 210', 23, MIST, anchor='middle')
-
-    c.text(1180, 85, 'Seed coverage', 27, VIOLET, 600, 'middle')
+    c.text(215, 405, 'Not real operations', 24, FOAM, 600, anchor='middle')
+    c.rect(560, 160, 280, 140, CORAL, CORAL, 6, cls='bar-y-up svg-glow-coral', delay=0.28)
+    c.text(700, 245, '≈17 CRL d', 38, DEEP, 700, 'middle')
+    c.text(700, 360, 'Days 120–210 (h3)', 24, FOAM, 600, anchor='middle')
     for i in range(10):
-        x = 1020 + (i % 5) * 75
-        y = 160 + (i // 5) * 100
-        c.circle(x, y, 22, TEAL if i < 4 else DEEP, TEAL if i < 4 else LINE, cls='svg-pop svg-glow-pulse' if i < 4 else 'svg-pop', delay=0.24 + i * 0.04)
-    c.text(1170, 350, '4 / 10', 60, TEAL, 700, 'middle')
-    c.text(1170, 396, 'scenarios with multiple seeds', 21, MIST, anchor='middle')
+        x = 1035 + (i % 5) * 75
+        y = 160 + (i // 5) * 92
+        c.circle(x, y, 21, TEAL if i < 4 else DEEP, TEAL if i < 4 else LINE, cls='svg-pop', delay=0.24 + i * 0.04)
+    c.text(1185, 360, '4 / 10', 54, TEAL, 700, 'middle')
+    c.text(1185, 405, 'multi-seed', 24, FOAM, 600, anchor='middle')
     return c.finish()
 
 
 def next_steps():
-    c = Canvas('next-steps', 'Next experiments: sweep the light-vessel threshold from 0.3 to 0.7, test zero post-disruption protection, and validate every scenario with two seeds.')
-    c.text(20, 35, '01  Nearly empty threshold', 28, VIOLET, 600)
-    c.line(70, 125, 1330, 125, MIST, 3, cls='svg-draw', delay=0.14)
-    c.flow_dot('M70 125 H1330', TEAL, r=6, dur=5.4)
-    for i, v in enumerate([.3, .4, .5, .6, .7]):
-        x = 70 + i * 315
-        if v == .5:
-            c.raw(f'<circle class="port-ping" cx="{x}" cy="125" r="14" fill="none" stroke="{TEAL}" stroke-width="2"/>')
-        c.circle(x, 125, 12 if v == .5 else 8, TEAL if v == .5 else MIST, cls='svg-pop', delay=0.18 + i * 0.06)
-        c.text(x, 171, f'{v:.1f}', 25, TEAL if v == .5 else MIST, 600, 'middle')
-    c.text(700, 91, 'Delivered: 0.5 × usual load', 23, TEAL, anchor='middle')
-
-    c.text(20, 255, '02  Recovery protection', 28, ROSE, 600)
-    c.tag(40, 292, '¼ cycle', AMBER, 230, delay=0.30)
-    c.line(290, 314, 440, 314, TEAL, 3, arrow=True, delay=0.38)
-    c.flow_dot('M290 314 H435', TEAL, r=5, dur=2.5)
-    c.tag(465, 292, 'Test zero', TEAL, 230, delay=0.44)
-
-    c.text(790, 255, '03  Two seeds for every scenario', 28, VIOLET, 600)
+    c = Canvas('next-steps', 'Proposed experiments: sweep the nearly empty threshold 30 to 70 percent of usual load, test a zero post-disruption guard, run two seeds per scenario.')
+    c.text(20, 40, '01  Light-vessel threshold', 28, VIOLET, 600)
+    c.line(90, 130, 1310, 130, MIST, 3, cls='svg-draw', delay=0.14)
+    c.flow_dot('M90 130 H1310', TEAL, r=6, dur=5.4)
+    for i, pct in enumerate([30, 40, 50, 60, 70]):
+        x = 90 + i * 305
+        cur = pct == 50
+        c.circle(x, 130, 12 if cur else 8, TEAL if cur else MIST, cls='svg-pop', delay=0.18 + i * 0.06)
+        c.text(x, 178, f'{pct}%', 27, TEAL if cur else FOAM, 700 if cur else 500, 'middle')
+    c.text(700, 210, 'current v3', 20, TEAL, anchor='middle')
+    c.text(20, 290, '02  Post-guard', 28, ROSE, 600)
+    c.tag(20, 320, '0.25 cycles', AMBER, 230, delay=0.30)
+    c.line(262, 342, 340, 342, TEAL, 3, arrow=True, delay=0.38)
+    c.tag(352, 320, '0 cycles', TEAL, 200, delay=0.44)
+    c.text(775, 290, '03  ≥ 2 seeds / scenario', 28, VIOLET, 600)
     for i, label in enumerate(['r2', 'a1', 'a2', 'a3', 'a5', 'a6', 'a7', 'a8', 'h2', 'h3']):
-        x = 800 + i * 59
-        c.text(x, 305, label, 18, MIST, anchor='middle')
-        c.circle(x, 340, 11, DEEP, TEAL, cls='svg-pop', delay=0.30 + i * 0.03)
-        c.circle(x, 385, 11, DEEP, TEAL, cls='svg-pop', delay=0.35 + i * 0.03)
-    c.text(790, 445, 'Target: ten scenarios × two seeds', 24, MIST)
+        x = 795 + i * 59
+        multi = label in ('r2', 'a1', 'a2', 'a6')
+        c.text(x, 335, label, 19, FOAM, anchor='middle')
+        c.circle(x, 368, 11, TEAL, TEAL, cls='svg-pop')
+        c.circle(x, 408, 11, TEAL if multi else DEEP, TEAL if multi else AMBER, cls='svg-pop')
+    c.text(1060, 465, '20 combinations minimum', 24, FOAM, 600, anchor='middle')
     return c.finish()
 
 
 def closing():
-    c = Canvas('closing', 'A continuous route links a general strategy, anticipation, replanning and recovery.', 220)
-    closing_route = 'M60 95 Q270 32 480 95 T900 95 T1340 95'
-    c.path(closing_route, TEAL, 5, arrow=True, delay=0.18)
-    c.sail_ship(closing_route, 635, 42, 120, dur=9.2, begin=-4.2, extra_begins=(-8.8,))
-    for x, label in [(60, 'General'), (480, 'Anticipate'), (900, 'Replan'), (1340, 'Recover')]:
-        c.port(x, 95, label)
+    c = Canvas('closing', 'General, anticipate, replan, recover: minimizing CRL in days.', 220)
+    route = 'M80 90 Q285 28 490 90 T900 90 T1320 90'
+    c.path(route, TEAL, 5, arrow=True, delay=0.18)
+    c.sail_ship(route, 635, 38, 120, dur=9.2, begin=-4.2, extra_begins=(-8.8,))
+    for x, label in [(80, 'General'), (490, 'Anticipate'), (900, 'Replan'), (1320, 'Recover')]:
+        c.port(x, 90, label)
     return c.finish()
