@@ -266,7 +266,7 @@
 <text x="1147" y="419" fill="#eef2ff" font-family="Inter, sans-serif" font-size="26" font-weight="600" text-anchor="start"><tspan x="1147" dy="0">Replanning</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Discrete-event simulation · 4 decisions · Goal: min CRL (days)</p>
+    <p class="visual-takeaway">Berths · Routes · Booking · Replanning</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:30</strong></p>
@@ -592,7 +592,7 @@
 <text x="1060" y="450" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="middle"><tspan x="1060" dy="0">Wait until disruption ends</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Readable plans · Uneven headways · Low utilization · Booking stalls</p>
+    <p class="visual-takeaway">Anticipation · Routing · Timing</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:30</strong></p>
@@ -637,7 +637,7 @@
 <text x="1050" y="445" fill="#ff6b5e" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="middle"><tspan x="1050" dy="0">Worse than baseline</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Lower CRL = better · CRL < 0 beats baseline</p>
+    <p class="visual-takeaway">Negative CRL means better cumulative performance than the disruption-free baseline.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Omar · starts at 0:00 · total speaking time 2:30</strong></p>
@@ -681,7 +681,7 @@
 <text x="1180" y="450" fill="#ff6b5e" font-family="Inter, sans-serif" font-size="46" font-weight="700" text-anchor="middle"><tspan x="1180" dy="0">+33.30 days</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Tailored for one schedule → fallback elsewhere</p>
+    <p class="visual-takeaway">Tailored strategy · Default fallback</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Andrés · starts at 2:30 · total speaking time 2:15</strong></p>
@@ -847,7 +847,7 @@
 <text x="1170" y="452" fill="#eef2ff" font-family="Inter, sans-serif" font-size="23" font-weight="400" text-anchor="middle"><tspan x="1170" dy="0">disable live prediction</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Shared state · Per-module fallback</p>
+    <p class="visual-takeaway">Prediction depends on healthy route changes and vessel tracking.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Andrés · starts at 2:30 · total speaking time 2:15</strong></p>
@@ -1049,7 +1049,7 @@
 <line class="svg-draw" style="animation-delay:0.38s" pathLength="1" x1="925" y1="265" x2="960" y2="265" stroke="#2ee6c5" stroke-width="3" marker-end="url(#versions-arrow)"/>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">v1 → v2 → v3 (final submission)</p>
+    <p class="visual-takeaway">Each version began with a weakness found in the previous one.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Andrés · starts at 2:30 · total speaking time 2:15</strong></p>
@@ -1204,7 +1204,7 @@
 <text x="1115" y="440" fill="#2ee6c5" font-family="Inter, sans-serif" font-size="25" font-weight="600" text-anchor="middle"><tspan x="1115" dy="0">Headway = cycle ÷ vessels</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">All berths closed = port closed</p>
+    <p class="visual-takeaway">The closure window is the overlap of all berth closures.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -1308,7 +1308,7 @@
 </g>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">≤8 legs · 3 d lead · ≥1 d gain</p>
+    <p class="visual-takeaway">Waiting bookings move to the variant while onboard cargo follows its own vessel.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -1421,7 +1421,7 @@
 <text x="1090" y="445" fill="#eef2ff" font-family="Inter, sans-serif" font-size="25" font-weight="600" text-anchor="middle"><tspan x="1090" dy="0">Wait = 0.78 × headway</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">200 d horizon · >1.5 d error → average model</p>
+    <p class="visual-takeaway">Observe, update and predict. Return to averages if accuracy deteriorates.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -1533,7 +1533,7 @@
 </g>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Minimize arrival time, not distance</p>
+    <p class="visual-takeaway">Build an earliest-arrival tree, then create one booking per service used.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -1599,7 +1599,7 @@
 <text x="810" y="442" fill="#ffc24b" font-family="Inter, sans-serif" font-size="26" font-weight="600" text-anchor="start"><tspan x="810" dy="0">Average: ≥ 2 days → keep</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Replan if ≥1 d (live) / ≥2 d (average)</p>
+    <p class="visual-takeaway">Review both cargo onboard and cargo waiting at the port.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -1706,7 +1706,7 @@
 <text x="258" y="460" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="23" font-weight="400" text-anchor="start"><tspan x="258" dy="0">Wait</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Cargo TEU × age + wait × 3,612</p>
+    <p class="visual-takeaway">Cargo volume, cargo age and vessel waiting all contribute to priority.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -1947,7 +1947,7 @@
 </g>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Even temporal headways (days)</p>
+    <p class="visual-takeaway">A temporary longer path changes timing without permanently changing the service.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -2222,7 +2222,7 @@
 <text x="1190" y="470" fill="#2ee6c5" font-family="Inter, sans-serif" font-size="25" font-weight="600" text-anchor="middle"><tspan x="1190" dy="0">0.25-cycle guard</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">≤50% usual load · 0.25-cycle guard</p>
+    <p class="visual-takeaway">Lightly loaded vessels absorb delay while spacing resumes sooner after disruption.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Julián · starts at 4:45 · total speaking time 4:30</strong></p>
@@ -2345,7 +2345,7 @@
 <text x="700" y="480" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="24" font-weight="400" text-anchor="middle"><tspan x="700" dy="0">Same scenario + same seed baseline</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">10 scenarios · 15 combinations · same-seed baseline</p>
+    <p class="visual-takeaway">10 scenarios · 15 combinations</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Alejandro · starts at 9:15 · total speaking time 2:15</strong></p>
@@ -2462,7 +2462,7 @@
 <text x="1162" y="448" fill="#ff6b5e" font-family="Inter, sans-serif" font-size="40" font-weight="700" text-anchor="middle"><tspan x="1162" dy="0">+60.34 d</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Local gain ≠ global gain</p>
+    <p class="visual-takeaway">Local gain · Global loss</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Alejandro · starts at 9:15 · total speaking time 2:15</strong></p>
@@ -2505,7 +2505,7 @@
 <text x="1210" y="470" fill="#eef2ff" font-family="Inter, sans-serif" font-size="27" font-weight="600" text-anchor="middle"><tspan x="1210" dy="0">v3 combined</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Combined change > sum of parts</p>
+    <p class="visual-takeaway">Shorter protection improved results when paired with spacing for nearly empty vessels.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Alejandro · starts at 9:15 · total speaking time 2:15</strong></p>
@@ -2554,7 +2554,7 @@
 <text x="1355" y="252.43499999999995" fill="#ffc24b" font-family="Inter, sans-serif" font-size="21" font-weight="600" text-anchor="end"><tspan x="1355" dy="0">Round 2 tailored −4.43</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">v3 beats Round 2 tailored strategy</p>
+    <p class="visual-takeaway">The general solution beats the earlier tailored strategy on its own scenario.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -2617,7 +2617,7 @@
 <text x="658" y="503" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="22" font-weight="400" text-anchor="start"><tspan x="658" dy="0">v3</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">v3 below zero in every regime</p>
+    <p class="visual-takeaway">Even the long-closure stress case finishes below zero.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -2648,77 +2648,77 @@
 <circle cx="128" cy="156.1125" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.16s" cx="164" cy="168.8175" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="146" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="146" dy="0">r2</tspan></text>
-<text x="146" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="146" dy="0">26</tspan></text>
+<text x="146" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="146" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.14s" pathLength="1" x1="211" y1="167.05" x2="247" y2="176.32500000000002" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="211" cy="167.05" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.20s" cx="247" cy="176.32500000000002" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="229" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="229" dy="0">r2</tspan></text>
-<text x="229" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="229" dy="0">27</tspan></text>
+<text x="229" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="229" dy="0">27</tspan></text>
 <line class="svg-draw" style="animation-delay:0.18s" pathLength="1" x1="294" y1="159.07" x2="330" y2="178.9675" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="294" cy="159.07" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.24s" cx="330" cy="178.9675" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="312" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="312" dy="0">r2</tspan></text>
-<text x="312" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="312" dy="0">28</tspan></text>
+<text x="312" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="312" dy="0">28</tspan></text>
 <line class="svg-draw" style="animation-delay:0.22s" pathLength="1" x1="377" y1="193.16000000000003" x2="413" y2="203.73" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="377" cy="193.16000000000003" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.28s" cx="413" cy="203.73" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="395" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="395" dy="0">a1</tspan></text>
-<text x="395" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="395" dy="0">26</tspan></text>
+<text x="395" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="395" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.26s" pathLength="1" x1="460" y1="140.17000000000002" x2="496" y2="180.45499999999998" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="460" cy="140.17000000000002" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.32s" cx="496" cy="180.45499999999998" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="478" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="478" dy="0">a2</tspan></text>
-<text x="478" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="478" dy="0">26</tspan></text>
+<text x="478" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="478" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.30s" pathLength="1" x1="543" y1="283.07500000000005" x2="579" y2="309.255" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="543" cy="283.07500000000005" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.36s" cx="579" cy="309.255" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="561" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="561" dy="0">a3</tspan></text>
-<text x="561" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="561" dy="0">26</tspan></text>
+<text x="561" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="561" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.34s" pathLength="1" x1="626" y1="196.9925" x2="662" y2="221.2825" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="626" cy="196.9925" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.40s" cx="662" cy="221.2825" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="644" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="644" dy="0">a5</tspan></text>
-<text x="644" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="644" dy="0">26</tspan></text>
+<text x="644" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="644" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.38s" pathLength="1" x1="709" y1="137.35250000000002" x2="745" y2="165.335" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="709" cy="137.35250000000002" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.44s" cx="745" cy="165.335" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="727" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="727" dy="0">a6</tspan></text>
-<text x="727" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="727" dy="0">26</tspan></text>
+<text x="727" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="727" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.42s" pathLength="1" x1="792" y1="220.28500000000003" x2="828" y2="228.5275" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="792" cy="220.28500000000003" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.48s" cx="828" cy="228.5275" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="810" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="810" dy="0">a7</tspan></text>
-<text x="810" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="810" dy="0">26</tspan></text>
+<text x="810" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="810" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.46s" pathLength="1" x1="875" y1="156.1125" x2="911" y2="169.885" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="875" cy="156.1125" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.52s" cx="911" cy="169.885" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="893" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="893" dy="0">a8</tspan></text>
-<text x="893" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="893" dy="0">26</tspan></text>
+<text x="893" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="893" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.50s" pathLength="1" x1="958" y1="140.08249999999998" x2="994" y2="165.265" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="958" cy="140.08249999999998" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.56s" cx="994" cy="165.265" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="976" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="976" dy="0">h2</tspan></text>
-<text x="976" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="976" dy="0">26</tspan></text>
+<text x="976" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="976" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.54s" pathLength="1" x1="1041" y1="47.805" x2="1077" y2="126.2225" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="1041" cy="47.805" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.60s" cx="1077" cy="126.2225" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="1059" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="1059" dy="0">h3</tspan></text>
-<text x="1059" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="1059" dy="0">26</tspan></text>
+<text x="1059" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="1059" dy="0">26</tspan></text>
 <line class="svg-draw" style="animation-delay:0.58s" pathLength="1" x1="1124" y1="168.2225" x2="1160" y2="179.4225" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="1124" cy="168.2225" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.64s" cx="1160" cy="179.4225" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="1142" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="1142" dy="0">a1</tspan></text>
-<text x="1142" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="1142" dy="0">27</tspan></text>
+<text x="1142" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="1142" dy="0">27</tspan></text>
 <line class="svg-draw" style="animation-delay:0.62s" pathLength="1" x1="1207" y1="117.455" x2="1243" y2="180.28" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="1207" cy="117.455" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.68s" cx="1243" cy="180.28" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="1225" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="1225" dy="0">a2</tspan></text>
-<text x="1225" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="1225" dy="0">27</tspan></text>
+<text x="1225" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="1225" dy="0">27</tspan></text>
 <line class="svg-draw" style="animation-delay:0.66s" pathLength="1" x1="1290" y1="128.34" x2="1326" y2="162.41250000000002" stroke="#2ee6c5" stroke-width="3"/>
 <circle cx="1290" cy="128.34" r="6" fill="#a5b4d4" stroke="#a5b4d4" stroke-width="3"/>
 <circle class="svg-pop" style="animation-delay:0.72s" cx="1326" cy="162.41250000000002" r="7" fill="#2ee6c5" stroke="#2ee6c5" stroke-width="3"/>
 <text x="1308" y="355" fill="#eef2ff" font-family="Inter, sans-serif" font-size="18" font-weight="600" text-anchor="middle"><tspan x="1308" dy="0">a6</tspan></text>
-<text x="1308" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="16" font-weight="400" text-anchor="middle"><tspan x="1308" dy="0">27</tspan></text>
+<text x="1308" y="378" fill="#a5b4d4" font-family="Inter, sans-serif" font-size="18" font-weight="400" text-anchor="middle"><tspan x="1308" dy="0">27</tspan></text>
 <g class="svg-pop" style="animation-delay:0.55s">
 <rect x="40" y="425" width="330" height="44" rx="9" fill="#050b1c" fill-opacity="0.82" stroke="#2ee6c5" stroke-width="2"/>
 <text x="205.0" y="454" fill="#2ee6c5" font-family="Inter, sans-serif" font-size="22" font-weight="600" text-anchor="middle"><tspan x="205.0" dy="0">15/15 lower CRL</tspan></text>
@@ -2734,7 +2734,7 @@
 <text x="1275" y="33" fill="#2ee6c5" font-family="Inter, sans-serif" font-size="20" font-weight="400" text-anchor="start"><tspan x="1275" dy="0">v3</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">15/15 lower CRL · 15/15 more TEU</p>
+    <p class="visual-takeaway">Every recorded v3 run lowers loss and delivers more cargo than v2.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -2796,7 +2796,7 @@
 <text x="1245" y="425" fill="#eef2ff" font-family="Inter, sans-serif" font-size="26" font-weight="600" text-anchor="middle"><tspan x="1245" dy="0">v3</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Worst case: +48.05 → −4.27 days</p>
+    <p class="visual-takeaway">The final version’s weakest result is better than its disruption-free baseline.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -2840,7 +2840,7 @@
 <text x="1235.7096153846155" y="348" fill="#ff6b5e" font-family="Inter, sans-serif" font-size="29" font-weight="700" text-anchor="start"><tspan x="1235.7096153846155" dy="0">+4.18</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">v3 best robust score: −37.08 days</p>
+    <p class="visual-takeaway">The robust score balances mean performance, dispersion and the worst case.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -2970,7 +2970,7 @@
 </g></g></g>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Generalize · Anticipate · Learn from worst</p>
+    <p class="visual-takeaway">General decisions, anticipation with revision, and learning from the weakest case.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -3017,7 +3017,7 @@
 <text x="1185" y="405" fill="#eef2ff" font-family="Inter, sans-serif" font-size="24" font-weight="600" text-anchor="middle"><tspan x="1185" dy="0">multi-seed</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Simulation only · Recovery cost · Few seeds</p>
+    <p class="visual-takeaway">The test bench gives evidence, with clear limits.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>
@@ -3092,7 +3092,7 @@
 <text x="1060" y="465" fill="#eef2ff" font-family="Inter, sans-serif" font-size="24" font-weight="600" text-anchor="middle"><tspan x="1060" dy="0">20 combinations minimum</tspan></text>
 </svg>
   <figcaption>
-    <p class="visual-takeaway">Proposed — not delivered results</p>
+    <p class="visual-takeaway">Broaden validation before choosing a new default.</p>
   </figcaption>
 </figure>
   <aside class="notes"><p><strong>Marcelo · starts at 11:30 · total speaking time 3:30</strong></p>

@@ -52,7 +52,7 @@ def all_runs(rows, summaries):
         c.circle(x, yy(row['v2']), 6, MIST)
         c.circle(x + 36, yy(row['v3']), 7, TEAL, cls='svg-pop', delay=0.16 + i * 0.04)
         c.text(x + 18, 355, row['scenario'], 18, FOAM, 600, anchor='middle')
-        c.text(x + 18, 378, str(row['seed'])[2:], 16, MIST, anchor='middle')
+        c.text(x + 18, 378, str(row['seed'])[2:], 18, MIST, anchor='middle')
     s = summaries['mean_15']
     c.tag(40, 425, '15/15 lower CRL', width=330, delay=0.55)
     c.tag(400, 425, '15/15 more TEU', width=330, delay=0.63)
