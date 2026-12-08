@@ -24,7 +24,7 @@ The challenge had three official submission rounds: Round 1 on the base simulato
 
 Technical report: pp. 3, 5.
 
-Slide 2 — Four controllable decisions in a discrete-event simulator
+Slide 2 — Four Decisions
 
 Speaker: Omar
 
@@ -36,7 +36,7 @@ To minimize CRL, our strategy controls four decisions: berth allocation and vess
 
 Technical report: pp. 3, 4.
 
-Slide 3 — Four network characteristics shaped our design
+Slide 3 — Key Observations
 
 Speaker: Omar
 
@@ -52,7 +52,7 @@ Third, vessel utilization averaged roughly 3.5 percent in reference observations
 
 Technical report: pp. 4.
 
-Slide 4 — Minimize Cumulative Resilience Loss (CRL)
+Slide 4 — Resilience Loss (CRL)
 
 Speaker: Omar
 
@@ -70,7 +70,7 @@ Technical report: pp. 4.
 
 ANDRÉS — starts 2:30 · speaking slot 2:15
 
-Slide 5 — The Round 2 tailored strategy only recognized one scenario
+Slide 5 — Round 2 Limit
 
 Speaker: Andrés
 
@@ -86,7 +86,7 @@ Mastering one known schedule does not generalize when ports, routes, fleets, dem
 
 Technical report: pp. 5.
 
-Slide 6 — Three design principles for an unknown network
+Slide 6 — Design Principles
 
 Speaker: Andrés
 
@@ -102,7 +102,7 @@ Safe failure isolates runtime exceptions per callback: only a failing module fal
 
 Technical report: pp. 5, 6.
 
-Slide 7 — Shared network state and independent fallback switches
+Slide 7 — Modular Architecture
 
 Speaker: Andrés
 
@@ -116,7 +116,7 @@ Independent switches enforce dependencies: if route detours or vessel tracking f
 
 Technical report: pp. 6.
 
-Slide 8 — Three internal development versions for Round 3
+Slide 8 — Round 3 Versions
 
 Speaker: Andrés
 
@@ -132,7 +132,7 @@ Technical report: pp. 6, 9, 12.
 
 JULIÁN — starts 4:45 · speaking slot 4:30
 
-Slide 9 — Partial berth closures versus full port closures
+Slide 9 — Port Closures
 
 Speaker: Julián
 
@@ -148,7 +148,7 @@ For each service route, we compute nominal sailing durations from leg distances 
 
 Technical report: pp. 7.
 
-Slide 10 — Proactive service detours around slowed sailing legs
+Slide 10 — Proactive Detours
 
 Speaker: Julián
 
@@ -160,7 +160,7 @@ A detour is accepted only if detour sailing days plus added port-call days and a
 
 Technical report: pp. 7.
 
-Slide 11 — Live vessel prediction with an accuracy safeguard
+Slide 11 — Arrival Prediction
 
 Speaker: Julián
 
@@ -174,7 +174,7 @@ As an accuracy gate, after 60 observed vessel arrivals, if mean prediction error
 
 Technical report: pp. 7, 8.
 
-Slide 12 — Earliest-arrival cargo routing across services
+Slide 12 — Earliest-Arrival Routing
 
 Speaker: Julián
 
@@ -186,7 +186,7 @@ Accounting for departure schedules, port waits, disrupted legs and transshipment
 
 Technical report: pp. 8.
 
-Slide 13 — Arrival-time hysteresis for cargo replanning
+Slide 13 — Cargo Replanning
 
 Speaker: Julián
 
@@ -198,7 +198,7 @@ To prevent churn, replanning requires predicted time saved—the difference betw
 
 Technical report: pp. 8.
 
-Slide 14 — Composite priority score for berth allocation
+Slide 14 — Berth Priority
 
 Speaker: Julián
 
@@ -210,7 +210,7 @@ Our composite priority score sums each onboard shipment's volume in TEU times it
 
 Technical report: pp. 8.
 
-Slide 15 — Temporal headway adjustments for vessel spacing
+Slide 15 — Vessel Spacing
 
 Speaker: Julián
 
@@ -222,7 +222,7 @@ A bunched vessel takes a temporary path of up to four existing legs before rejoi
 
 Technical report: pp. 8, 9.
 
-Slide 16 — Post-disruption recovery via light-vessel spacing
+Slide 16 — Post-Disruption Recovery
 
 Speaker: Julián
 
@@ -238,7 +238,7 @@ Technical report: pp. 9.
 
 ALEJANDRO — starts 9:15 · speaking slot 2:15
 
-Slide 17 — Ten-scenario benchmark over 500 simulation days
+Slide 17 — Test Benchmark
 
 Speaker: Alejandro
 
@@ -252,7 +252,7 @@ Each simulation run spans 140 warm-up simulation days and 360 measured simulatio
 
 Technical report: pp. 10, 11.
 
-Slide 18 — Internal robust score and validation workflow
+Slide 18 — Robust Score
 
 Speaker: Alejandro
 
@@ -264,7 +264,7 @@ Every candidate followed one workflow: measure CRL, diagnose the weakest case, b
 
 Technical report: pp. 11, 14.
 
-Slide 19 — Single-scenario gains can hide losses elsewhere
+Slide 19 — Rejected Trials
 
 Speaker: Alejandro
 
@@ -276,7 +276,7 @@ Lowering minimum spacing delay to 1.0 day or cooldown to 0.25 route cycles impro
 
 Technical report: pp. 12.
 
-Slide 20 — Combined recovery mechanisms drive the v3 breakthrough
+Slide 20 — v3 Synergy
 
 Speaker: Alejandro
 
@@ -290,7 +290,7 @@ Technical report: pp. 9, 12.
 
 MARCELO — starts 11:30 · speaking slot 3:30
 
-Slide 21 — Reference scenario: progressive CRL reduction
+Slide 21 — Reference Scenario
 
 Speaker: Marcelo
 
@@ -304,7 +304,7 @@ On the official Round 2 reference scenario at seed 2026, default under disruptio
 
 Technical report: pp. 5, 13.
 
-Slide 22 — CRL reductions hold across contrasting disruptions
+Slide 22 — Disruption Scenarios
 
 Speaker: Marcelo
 
@@ -316,7 +316,7 @@ Under scarce fleet and 1.40-times demand, CRL moved from positive 17.42 to minus
 
 Technical report: pp. 13.
 
-Slide 23 — Set A · All 15 scenario–seed combinations (v2 vs v3)
+Slide 23 — All 15 Runs
 
 Speaker: Marcelo
 
@@ -328,7 +328,7 @@ Across Set A's 15 combinations, mean CRL improved by 15.43 CRL days, from minus 
 
 Technical report: pp. 13.
 
-Slide 24 — Set B · 11 common combinations across v1, v2 and v3
+Slide 24 — Common 11 Runs
 
 Speaker: Marcelo
 
@@ -338,7 +338,7 @@ Set B covers the 11 common combinations run for v1, v2 and v3: mean CRL improved
 
 Technical report: pp. 13.
 
-Slide 25 — Set C · Robust score on the seven-scenario team bench
+Slide 25 — Robustness Ranking
 
 Speaker: Marcelo
 
@@ -348,7 +348,7 @@ Set C evaluates our internal robust score on the seven team scenarios at seed 20
 
 Technical report: pp. 13.
 
-Slide 26 — Three takeaways supported by the benchmark
+Slide 26 — Key Takeaways
 
 Speaker: Marcelo
 
@@ -358,7 +358,7 @@ Three benchmark lessons stand out: reading network structure dynamically support
 
 Technical report: pp. 5, 9, 14.
 
-Slide 27 — Evidence boundaries and remaining recovery cost
+Slide 27 — Limitations
 
 Speaker: Marcelo
 
@@ -368,7 +368,7 @@ Three limitations bound our conclusions: evidence comes from discrete-event simu
 
 Technical report: pp. 14.
 
-Slide 28 — Three proposed experiments for future validation
+Slide 28 — Next Experiments
 
 Speaker: Marcelo
 
@@ -378,7 +378,7 @@ Next, we propose sweeping the nearly empty threshold across 30 to 70 percent of 
 
 Technical report: pp. 14.
 
-Slide 29 — Simulate to sail better
+Slide 29 — Simulate, Sail Better
 
 Speaker: Marcelo
 

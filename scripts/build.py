@@ -133,6 +133,7 @@ def build():
             assert f'{{{{visual:{slide["id"]}}}}}' in body, f'{slide["id"]} omits its explanatory figure'
         for key, value in replacements.items():
             body = body.replace(key, value)
+        assert len(slide['title'].split()) <= 3, f'{slide["id"]} title exceeds 3 words: {slide["title"]}'
         title = html.escape(slide['title'])
         speaker = html.escape(slide['speaker'])
         pages = ', '.join(map(str, slide['report_pages']))

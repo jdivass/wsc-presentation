@@ -32,34 +32,34 @@ The numbers below match the deck's slide counter. Links open the corresponding s
 | Slide | Participant | Title |
 | --- | --- | --- |
 | 1 | Omar | [The Blind Round](http://localhost:8000/#/welcome) |
-| 2 | Omar | [Four controllable decisions in a discrete-event simulator](http://localhost:8000/#/challenge) |
-| 3 | Omar | [Four network characteristics shaped our design](http://localhost:8000/#/observations) |
-| 4 | Omar | [Minimize Cumulative Resilience Loss (CRL)](http://localhost:8000/#/loss) |
-| 5 | Andrés | [The Round 2 tailored strategy only recognized one scenario](http://localhost:8000/#/starting-point) |
-| 6 | Andrés | [Three design principles for an unknown network](http://localhost:8000/#/principles) |
-| 7 | Andrés | [Shared network state and independent fallback switches](http://localhost:8000/#/architecture) |
-| 8 | Andrés | [Three internal development versions for Round 3](http://localhost:8000/#/versions) |
-| 9 | Julián | [Partial berth closures versus full port closures](http://localhost:8000/#/understanding) |
-| 10 | Julián | [Proactive service detours around slowed sailing legs](http://localhost:8000/#/detours) |
-| 11 | Julián | [Live vessel prediction with an accuracy safeguard](http://localhost:8000/#/prediction) |
-| 12 | Julián | [Earliest-arrival cargo routing across services](http://localhost:8000/#/routing) |
-| 13 | Julián | [Arrival-time hysteresis for cargo replanning](http://localhost:8000/#/replanning) |
-| 14 | Julián | [Composite priority score for berth allocation](http://localhost:8000/#/berths) |
-| 15 | Julián | [Temporal headway adjustments for vessel spacing](http://localhost:8000/#/spacing) |
-| 16 | Julián | [Post-disruption recovery via light-vessel spacing](http://localhost:8000/#/recovery) |
-| 17 | Alejandro | [Ten-scenario benchmark over 500 simulation days](http://localhost:8000/#/bench) |
-| 18 | Alejandro | [Internal robust score and validation workflow](http://localhost:8000/#/method) |
-| 19 | Alejandro | [Single-scenario gains can hide losses elsewhere](http://localhost:8000/#/experiments) |
-| 20 | Alejandro | [Combined recovery mechanisms drive the v3 breakthrough](http://localhost:8000/#/accepted) |
-| 21 | Marcelo | [Reference scenario: progressive CRL reduction](http://localhost:8000/#/reference-results) |
-| 22 | Marcelo | [CRL reductions hold across contrasting disruptions](http://localhost:8000/#/scenario-results) |
-| 23 | Marcelo | [Set A · All 15 scenario–seed combinations (v2 vs v3)](http://localhost:8000/#/summary) |
-| 24 | Marcelo | [Set B · 11 common combinations across v1, v2 and v3](http://localhost:8000/#/common-results) |
-| 25 | Marcelo | [Set C · Robust score on the seven-scenario team bench](http://localhost:8000/#/robust-results) |
-| 26 | Marcelo | [Three takeaways supported by the benchmark](http://localhost:8000/#/lessons) |
-| 27 | Marcelo | [Evidence boundaries and remaining recovery cost](http://localhost:8000/#/limitations) |
-| 28 | Marcelo | [Three proposed experiments for future validation](http://localhost:8000/#/next-steps) |
-| 29 | Marcelo | [Simulate to sail better](http://localhost:8000/#/closing) |
+| 2 | Omar | [Four Decisions](http://localhost:8000/#/challenge) |
+| 3 | Omar | [Key Observations](http://localhost:8000/#/observations) |
+| 4 | Omar | [Resilience Loss (CRL)](http://localhost:8000/#/loss) |
+| 5 | Andrés | [Round 2 Limit](http://localhost:8000/#/starting-point) |
+| 6 | Andrés | [Design Principles](http://localhost:8000/#/principles) |
+| 7 | Andrés | [Modular Architecture](http://localhost:8000/#/architecture) |
+| 8 | Andrés | [Round 3 Versions](http://localhost:8000/#/versions) |
+| 9 | Julián | [Port Closures](http://localhost:8000/#/understanding) |
+| 10 | Julián | [Proactive Detours](http://localhost:8000/#/detours) |
+| 11 | Julián | [Arrival Prediction](http://localhost:8000/#/prediction) |
+| 12 | Julián | [Earliest-Arrival Routing](http://localhost:8000/#/routing) |
+| 13 | Julián | [Cargo Replanning](http://localhost:8000/#/replanning) |
+| 14 | Julián | [Berth Priority](http://localhost:8000/#/berths) |
+| 15 | Julián | [Vessel Spacing](http://localhost:8000/#/spacing) |
+| 16 | Julián | [Post-Disruption Recovery](http://localhost:8000/#/recovery) |
+| 17 | Alejandro | [Test Benchmark](http://localhost:8000/#/bench) |
+| 18 | Alejandro | [Robust Score](http://localhost:8000/#/method) |
+| 19 | Alejandro | [Rejected Trials](http://localhost:8000/#/experiments) |
+| 20 | Alejandro | [v3 Synergy](http://localhost:8000/#/accepted) |
+| 21 | Marcelo | [Reference Scenario](http://localhost:8000/#/reference-results) |
+| 22 | Marcelo | [Disruption Scenarios](http://localhost:8000/#/scenario-results) |
+| 23 | Marcelo | [All 15 Runs](http://localhost:8000/#/summary) |
+| 24 | Marcelo | [Common 11 Runs](http://localhost:8000/#/common-results) |
+| 25 | Marcelo | [Robustness Ranking](http://localhost:8000/#/robust-results) |
+| 26 | Marcelo | [Key Takeaways](http://localhost:8000/#/lessons) |
+| 27 | Marcelo | [Limitations](http://localhost:8000/#/limitations) |
+| 28 | Marcelo | [Next Experiments](http://localhost:8000/#/next-steps) |
+| 29 | Marcelo | [Simulate, Sail Better](http://localhost:8000/#/closing) |
 
 <!-- speaker-slides:end -->
 

@@ -8,7 +8,7 @@ Source: Technical Q&A script verified against Tanktorm/Winter2Sim (claude/kind-c
 
 Shared team reference: choose the relevant slide for the question; no fixed speaker order or duration.
 
-Slide 30 — Technical backup index
+Slide 30 — Backup Index
 
 Open: http://localhost:8000/#/backup-index
 
@@ -20,7 +20,7 @@ The main talk focuses on official Round 3, the blind final evaluation round. Ear
 
 Technical report: pp. 2, 5, 12.
 
-Slide 31 — Simulator callbacks, dynamics and units
+Slide 31 — Simulator Callbacks
 
 Open: http://localhost:8000/#/simulator-rules
 
@@ -34,7 +34,7 @@ Returning False in assign_associated_bookings is severely penalized operationall
 
 Technical report: pp. 3, 4.
 
-Slide 32 — Base network: 20 ports, 37 berths, 9 services, 41 vessels
+Slide 32 — Base Network
 
 Open: http://localhost:8000/#/base-network
 
@@ -48,7 +48,7 @@ All ports, capacities, distances and route identifiers shown here belong to the 
 
 Technical report: pp. 3.
 
-Slide 33 — Official Round 2 disruption schedule and tailored baseline
+Slide 33 — Round 2 Schedule
 
 Open: http://localhost:8000/#/round-two-events
 
@@ -62,7 +62,7 @@ Because an exact-context guard (is_round_two_context) disabled the custom logic 
 
 Technical report: pp. 5.
 
-Slide 34 — Delivered v3 parameters: prediction and cargo routing
+Slide 34 — Routing Parameters
 
 Open: http://localhost:8000/#/parameters-routing
 
@@ -76,7 +76,7 @@ Fleet detours search up to detour_max_legs = 8 existing legs, activate detour_le
 
 Technical report: pp. 7, 8, 10.
 
-Slide 35 — Delivered v3 parameters: berth priority and vessel spacing
+Slide 35 — Spacing Parameters
 
 Open: http://localhost:8000/#/parameters-spacing
 
@@ -90,7 +90,7 @@ Around disruptions on the service, spacing pauses if an event ended within phase
 
 Technical report: pp. 8, 9, 10.
 
-Slide 36 — Benchmark scenarios I: reference and team cases a1–a5
+Slide 36 — Scenarios I
 
 Open: http://localhost:8000/#/scenarios-a
 
@@ -104,7 +104,7 @@ Scenario a3 scales fleet count to ×0.72, vessel TEU capacity to ×0.90 and dema
 
 Technical report: pp. 10, 11.
 
-Slide 37 — Benchmark scenarios II: team cases a6–a8 and stress cases h2–h3
+Slide 37 — Scenarios II
 
 Open: http://localhost:8000/#/scenarios-b
 
@@ -118,7 +118,7 @@ Note that scenario h1 in r3_bench.py was part of the initial generality plan pri
 
 Technical report: pp. 11.
 
-Slide 38 — Ablation and rejected parameter experiments (seed 2026)
+Slide 38 — Experiment Log
 
 Open: http://localhost:8000/#/all-experiments
 
@@ -132,7 +132,7 @@ Shortening post-disruption protection to 0.25 route cycles alone yielded −25.7
 
 Technical report: pp. 12, 13.
 
-Slide 39 — Complete benchmark results I: CRL and completed TEU
+Slide 39 — Results I
 
 Open: http://localhost:8000/#/results-a
 
@@ -146,7 +146,7 @@ On a3 (scarce fleet, ×1.40 demand), v3 achieves −108.86 days of CRL (mean ATT
 
 Technical report: pp. 4, 13.
 
-Slide 40 — Complete benchmark results II: stress runs, seeds and sets A/B/C
+Slide 40 — Results II
 
 Open: http://localhost:8000/#/results-b
 
@@ -160,7 +160,7 @@ Set C (7 team scenarios a1–a3, a5–a8 at seed 2026) evaluates internal robust
 
 Technical report: pp. 11, 13.
 
-Slide 41 — Round 3 development timeline and Git traceability
+Slide 41 — Development History
 
 Open: http://localhost:8000/#/development
 
@@ -174,7 +174,7 @@ On October 21, second-seed validation on a1, a2 and a6 confirmed generalization 
 
 Technical report: pp. 12.
 
-Slide 42 — Official Round 3 submission package and reproducibility
+Slide 42 — Submission Package
 
 Open: http://localhost:8000/#/delivery
 
